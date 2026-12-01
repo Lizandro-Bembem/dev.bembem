@@ -196,21 +196,20 @@ body.saindo main, body.saindo .rodape { animation: paginaSai .35s var(--ease) fo
 /* ---------- 4. BOTÕES E CARDS ---------- */
 .botoes { display: flex; flex-wrap: wrap; gap: 12px; }
 .btn {
-  --cor: var(--laranja); --cor-base: var(--laranja-escuro);
+  --cor: var(--laranja);
   position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   min-height: 52px; padding: 14px 26px; border-radius: 99px; border: 0;
   background: var(--cor); color: var(--texto-no-laranja); font-weight: 800; font-size: 1rem;
-  box-shadow: 0 5px 0 var(--cor-base);
   transition: transform .25s var(--ease), box-shadow .25s var(--ease), background-color .25s;
 }
-.btn:hover { transform: translateY(-3px); box-shadow: 0 8px 0 var(--cor-base); }
-.btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--cor-base); }
+.btn:hover { transform: translateY(-3px); }
+.btn:active { transform: scale(.97); }
 .btn i, .btn svg { transition: transform .3s var(--ease); }
 .btn:hover i:last-child, .btn:hover svg:last-child { transform: translateX(4px); }
-.btn--indigo { --cor: var(--indigo); --cor-base: var(--indigo-escuro); color: #fff; }
-.btn--claro { --cor: var(--card); --cor-base: var(--linha); color: var(--texto); border: 1px solid var(--linha); }
-.btn--whats { --cor: #1f8f4e; --cor-base: #146637; color: #fff; }
-.btn--insta { --cor: var(--laranja); --cor-base: var(--laranja-escuro); }
+.btn--indigo { --cor: var(--indigo); color: #fff; }
+.btn--claro { --cor: var(--card); color: var(--texto); border: 1px solid var(--linha); }
+.btn--whats { --cor: #1f8f4e; color: #fff; }
+.btn--insta { --cor: var(--laranja); }
 .btn--bloco { width: 100%; }
 
 .card {
@@ -233,11 +232,10 @@ body.saindo main, body.saindo .rodape { animation: paginaSai .35s var(--ease) fo
 .icone-caixa {
   width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center;
   background: var(--indigo); color: var(--claro); margin-bottom: 18px;
-  box-shadow: 0 5px 0 var(--indigo-escuro);
   transition: transform .5s var(--ease);
 }
 .icone-caixa svg { width: 26px; height: 26px; }
-.icone-caixa--laranja { background: var(--laranja); box-shadow: 0 5px 0 var(--laranja-escuro); }
+.icone-caixa--laranja { background: var(--laranja); }
 .card:hover .icone-caixa { transform: translateY(-4px) rotate(-8deg); }
 
 /* ---------- 5. ANIMAÇÕES AO ROLAR ---------- */
@@ -252,22 +250,22 @@ body.saindo main, body.saindo .rodape { animation: paginaSai .35s var(--ease) fo
 .tilt[data-reveal].visivel { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty, 0)); }
 
 /* ---------- 6. RODAPÉ ---------- */
-.rodape { position: relative; background: var(--indigo); color: #EDEBFA; padding: 0 0 110px; overflow: hidden; }
+.rodape { position: relative; background: var(--indigo); color: #EDEBFA; padding: 0 0 96px; overflow: hidden; font-size: .92rem; }
 .rodape::before {
   content: ""; position: absolute; width: 300px; height: 300px; border-radius: 50%;
   border: 20px solid var(--laranja); border-left-color: transparent; border-bottom-color: transparent;
   top: -170px; right: -150px;
 }
-.rodape__grid { position: relative; display: grid; gap: 32px; }
-.rodape__logo { width: 170px; background: var(--branco); padding: 14px 18px; border-radius: var(--raio); transition: transform .5s var(--ease); }
+.rodape__grid { position: relative; display: grid; gap: 24px; }
+.rodape__logo { width: 64px; height: 64px; object-fit: contain; background: var(--branco); padding: 10px; border-radius: 18px; transition: transform .5s var(--ease); }
 .rodape__logo:hover { transform: rotate(-3deg) scale(1.03); }
 .rodape h4 { margin: 0 0 12px; font-size: .8rem; text-transform: uppercase; letter-spacing: .14em; color: var(--claro); }
-.rodape ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.rodape ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
 .rodape a { display: inline-flex; align-items: center; gap: 10px; transition: color .2s, transform .3s var(--ease); }
 .rodape a:hover { color: var(--claro); transform: translateX(4px); }
-.rodape__slogan { font-size: 1.25rem; font-weight: 700; color: #fff; margin-top: 16px; }
-.rodape__base { position: relative; margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .15); font-size: .85rem; color: #B9B4D9; }
-@media (min-width: 760px) { .rodape__grid { grid-template-columns: 1.4fr 1fr 1fr; } .rodape { padding-bottom: 56px; } }
+.rodape__slogan { font-size: 1.05rem; font-weight: 700; color: #fff; margin: 12px 0 0; }
+.rodape__base { position: relative; text-align: center; margin-top: 28px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .15); font-size: .85rem; color: #B9B4D9; }
+@media (min-width: 760px) { .rodape__grid { grid-template-columns: 1.4fr 1fr 1fr; } .rodape { padding-bottom: 32px; } }
 
 /* ---------- 7. MASCOTE ---------- */
 .mascote {
@@ -294,13 +292,12 @@ body.saindo main, body.saindo .rodape { animation: paginaSai .35s var(--ease) fo
 .mascote__balao {
   position: absolute; left: 70px; bottom: 150px; width: max-content; max-width: min(240px, 60vw);
   background: var(--card); color: var(--texto); border: 2px solid var(--indigo);
-  padding: 12px 16px; border-radius: 18px 18px 18px 4px; font-size: .9rem; font-weight: 600; line-height: 1.4;
-  box-shadow: 0 6px 0 var(--indigo); pointer-events: auto;
+  padding: 12px 16px; border-radius: 18px 18px 18px 4px; font-size: .9rem; font-weight: 600; line-height: 1.4; pointer-events: auto;
   opacity: 0; transform: translateY(10px) scale(.8); transform-origin: 0 100%;
   transition: opacity .35s var(--ease), transform .45s var(--ease);
 }
 .mascote__balao.visivel { opacity: 1; transform: none; }
-[data-theme="dark"] .mascote__balao { border-color: var(--claro); box-shadow: 0 6px 0 var(--laranja); }
+[data-theme="dark"] .mascote__balao { border-color: var(--claro); }
 
 .mascote__min {
   position: absolute; z-index: 2; left: 4px; bottom: 156px; width: 32px; height: 32px; border-radius: 50%;
@@ -332,7 +329,7 @@ body.saindo main, body.saindo .rodape { animation: paginaSai .35s var(--ease) fo
 /* ---------- 8. WHATSAPP FLUTUANTE / TOAST ---------- */
 .whats-flutuante {
   position: fixed; right: 16px; bottom: 16px; z-index: 55; width: 58px; height: 58px; border-radius: 50%;
-  display: grid; place-items: center; background: #1f8f4e; color: #fff; box-shadow: 0 5px 0 #146637;
+  display: grid; place-items: center; background: #1f8f4e; color: #fff;
   animation: whatsEntra .8s var(--ease) .6s both, pulo 4s ease-in-out 2s infinite;
   transition: transform .3s var(--ease);
 }
@@ -350,12 +347,11 @@ body.saindo main, body.saindo .rodape { animation: paginaSai .35s var(--ease) fo
   position: fixed; left: 50%; top: calc(var(--header-h) + 14px); z-index: 80;
   display: flex; align-items: center; gap: 10px; max-width: calc(100% - 32px);
   background: var(--indigo); color: #fff; padding: 14px 20px; border-radius: 16px; font-weight: 600;
-  box-shadow: 0 6px 0 var(--indigo-escuro);
   transform: translate(-50%, -30px); opacity: 0; pointer-events: none;
   transition: transform .45s var(--ease), opacity .3s;
 }
 .toast.visivel { transform: translate(-50%, 0); opacity: 1; }
-.toast--erro { color: var(--texto-no-laranja); background: var(--laranja); box-shadow: 0 6px 0 var(--laranja-escuro); }
+.toast--erro { color: var(--texto-no-laranja); background: var(--laranja); }
 
 /* ---------- 9. ABERTURA (SPLASH) ---------- */
 .splash {
@@ -421,10 +417,9 @@ body.saindo main, body.saindo .rodape { animation: paginaSai .35s var(--ease) fo
 .faixa {
   margin-top: 44px; padding: 34px 28px; border-radius: var(--raio); background: var(--laranja); color: #fff;
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
-  box-shadow: 0 8px 0 var(--laranja-escuro);
 }
 .faixa h3 { font-size: clamp(1.3rem, 4vw, 1.9rem); margin: 0; }
-.faixa .btn { --cor: var(--indigo); --cor-base: var(--indigo-escuro); color: #fff; }
+.faixa .btn { --cor: var(--indigo); color: #fff; }
 
 /* Números/destaques */
 .numeros { display: grid; gap: 14px; grid-template-columns: repeat(2, 1fr); margin-top: 40px; }
@@ -501,10 +496,10 @@ body.saindo main, body.saindo .rodape { animation: paginaSai .35s var(--ease) fo
 .fase__icone svg { width: 24px; height: 24px; }
 .fase__num { font-size: .7rem; font-weight: 800; letter-spacing: .1em; color: var(--texto-suave); }
 .fase__nome { font-size: .8rem; font-weight: 700; line-height: 1.25; color: var(--texto-suave); transition: color .4s; }
-.fase.acesa .fase__icone { background: var(--indigo); color: var(--claro); border-color: var(--indigo); transform: scale(1.12) translateY(-4px); box-shadow: 0 5px 0 var(--indigo-escuro); animation: acender .6s var(--ease); }
+.fase.acesa .fase__icone { background: var(--indigo); color: var(--claro); border-color: var(--indigo); transform: scale(1.12) translateY(-4px); animation: acender .6s var(--ease); }
 .fase.acesa .fase__nome { color: var(--texto); }
 .fase.acesa .fase__num { color: var(--destaque); }
-.fase--final.acesa .fase__icone { background: var(--laranja); border-color: var(--laranja); box-shadow: 0 5px 0 var(--laranja-escuro); }
+.fase--final.acesa .fase__icone { background: var(--laranja); border-color: var(--laranja); }
 @keyframes acender { 40% { transform: scale(1.3) translateY(-6px) rotate(-10deg); } }
 @media (min-width: 700px) {
   .trilha { padding-right: 60px; }
@@ -518,28 +513,33 @@ body.saindo main, body.saindo .rodape { animation: paginaSai .35s var(--ease) fo
 .arrastar__rotulo { display: flex; justify-content: center; align-items: center; gap: 8px; font-weight: 700; color: var(--texto-suave); margin-bottom: 14px; }
 .arrastar__rotulo svg { animation: empurra 1.6s ease-in-out infinite; }
 @keyframes empurra { 50% { transform: translateX(6px); } }
+/* Barra de arrastar no estilo do iPhone: trilho fino + bolinha branca */
 .slider {
   --p: 0%;
-  -webkit-appearance: none; appearance: none; width: 100%; height: 64px; border-radius: 99px; cursor: grab;
-  background: linear-gradient(to right, var(--indigo) 0 var(--p), var(--bg-alt) var(--p) 100%);
-  border: 2px solid var(--linha); padding: 0 6px; touch-action: none;
+  -webkit-appearance: none; appearance: none; width: 100%; height: 40px; margin: 0;
+  background: transparent; cursor: pointer; touch-action: none;
 }
-.slider:active { cursor: grabbing; }
+.slider::-webkit-slider-runnable-track {
+  height: 6px; border-radius: 99px;
+  background: linear-gradient(to right, var(--laranja) 0 var(--p), var(--linha) var(--p) 100%);
+}
 .slider::-webkit-slider-thumb {
-  -webkit-appearance: none; appearance: none; width: 52px; height: 52px; border-radius: 50%;
-  background: var(--laranja) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 17 5-5-5-5'/%3E%3Cpath d='m13 17 5-5-5-5'/%3E%3C/svg%3E") center / 26px no-repeat;
-  border: 3px solid var(--claro); box-shadow: 0 4px 0 var(--laranja-escuro); transition: transform .2s;
+  -webkit-appearance: none; appearance: none; width: 30px; height: 30px; margin-top: -12px; border-radius: 50%;
+  background: #fff; border: .5px solid rgba(0, 0, 0, .04);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, .15), 0 1px 1px rgba(0, 0, 0, .16), 0 3px 1px rgba(0, 0, 0, .1);
+  transition: transform .2s var(--ease);
 }
-.slider:active::-webkit-slider-thumb { transform: scale(1.1); }
+.slider:active::-webkit-slider-thumb { transform: scale(1.12); }
+.slider::-moz-range-track { height: 6px; border-radius: 99px; background: var(--linha); }
+.slider::-moz-range-progress { height: 6px; border-radius: 99px; background: var(--laranja); }
 .slider::-moz-range-thumb {
-  width: 48px; height: 48px; border-radius: 50%;
-  background: var(--laranja) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 17 5-5-5-5'/%3E%3Cpath d='m13 17 5-5-5-5'/%3E%3C/svg%3E") center / 26px no-repeat;
-  border: 3px solid var(--claro); box-shadow: 0 4px 0 var(--laranja-escuro);
+  width: 30px; height: 30px; border-radius: 50%; background: #fff; border: .5px solid rgba(0, 0, 0, .04);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, .15), 0 1px 1px rgba(0, 0, 0, .16), 0 3px 1px rgba(0, 0, 0, .1);
 }
 .parabens {
   margin: 28px auto 0; max-width: 520px; padding: 20px 24px; border-radius: var(--raio);
   background: var(--laranja); color: #fff; font-weight: 800; font-size: 1.2rem;
-  display: flex; gap: 12px; align-items: center; justify-content: center; box-shadow: 0 6px 0 var(--laranja-escuro);
+  display: flex; gap: 12px; align-items: center; justify-content: center;
   opacity: 0; transform: translateY(20px) scale(.9); transition: opacity .4s, transform .6s var(--ease);
 }
 .parabens.visivel { opacity: 1; transform: none; }
@@ -553,7 +553,7 @@ body.saindo main, body.saindo .rodape { animation: paginaSai .35s var(--ease) fo
 }
 .carrossel__trilho::-webkit-scrollbar { display: none; }
 .caixinha {
-  scroll-snap-align: center; border-radius: 26px; overflow: hidden; background: var(--card);
+  scroll-snap-align: start; border-radius: 26px; overflow: hidden; background: var(--card);
   border: 1px solid var(--linha); box-shadow: var(--sombra); display: flex; flex-direction: column;
 }
 .caixinha__topo { background: var(--laranja); color: var(--texto-no-laranja); padding: 22px 22px 18px; text-align: center; position: relative; }
@@ -581,26 +581,74 @@ body.saindo main, body.saindo .rodape { animation: paginaSai .35s var(--ease) fo
 
 /* CONTATO */
 .contato { max-width: 620px; margin: 0 auto; text-align: center; }
-.contato__card { padding: 32px 22px; text-align: left; }
-.campo { position: relative; margin-bottom: 20px; }
-.campo label { display: block; font-weight: 700; margin-bottom: 8px; }
-.campo input {
-  width: 100%; min-height: 58px; padding: 14px 18px 14px 50px; border-radius: 16px; font: inherit; font-size: 1.05rem;
-  border: 2px solid var(--linha); background: var(--bg); color: var(--texto); transition: border-color .3s, transform .3s var(--ease);
+/* Assistente (chat) */
+.chat { text-align: left; background: var(--card); border: 1px solid var(--linha); border-radius: 28px; box-shadow: var(--sombra-forte); overflow: hidden; }
+.chat__topo { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: var(--indigo); color: #fff; }
+.chat__avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--laranja); overflow: hidden; display: grid; place-items: end center; flex-shrink: 0; }
+.chat__avatar img { width: 40px; height: auto; margin-bottom: -14px; }
+.chat__quem { flex: 1; display: grid; line-height: 1.25; }
+.chat__quem span { font-size: .8rem; color: #D9D5F2; display: flex; align-items: center; gap: 6px; }
+.chat__quem span::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #3ccf7a; }
+.chat__recomecar { width: 38px; height: 38px; background: transparent; border-color: rgba(255, 255, 255, .25); color: #fff; }
+.chat__msgs { height: min(56vh, 420px); overflow-y: auto; padding: 18px 14px; display: flex; flex-direction: column; gap: 10px; background: var(--bg-alt); overscroll-behavior: contain; }
+.chat__msg { max-width: 82%; padding: 11px 15px; border-radius: 20px; font-size: .98rem; line-height: 1.45; white-space: pre-wrap; word-break: break-word; animation: msgEntra .45s var(--ease) both; }
+.chat__msg--bot { align-self: flex-start; background: var(--card); border: 1px solid var(--linha); border-bottom-left-radius: 6px; }
+.chat__msg--eu { align-self: flex-end; background: var(--indigo); color: #fff; border-bottom-right-radius: 6px; }
+.chat__msg--resumo { align-self: stretch; max-width: none; background: var(--card); border: 2px dashed var(--laranja); font-size: .92rem; }
+.chat__msg--digitando { display: flex; gap: 5px; padding: 15px 16px; }
+.chat__msg--digitando i { width: 7px; height: 7px; border-radius: 50%; background: var(--texto-suave); animation: digitando 1s ease-in-out infinite; }
+.chat__msg--digitando i:nth-child(2) { animation-delay: .15s; }
+.chat__msg--digitando i:nth-child(3) { animation-delay: .3s; }
+@keyframes msgEntra { from { opacity: 0; transform: translateY(12px) scale(.96); } }
+@keyframes digitando { 50% { transform: translateY(-4px); opacity: .5; } }
+.chat__opcoes { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 14px; background: var(--bg-alt); }
+.chat__opcoes:not(:empty) { padding-bottom: 14px; }
+.chat__opcao {
+  padding: 9px 16px; border-radius: 99px; border: 1.5px solid var(--indigo); background: var(--card); color: var(--indigo);
+  font-weight: 700; font-size: .92rem; animation: msgEntra .45s var(--ease) both;
+  transition: background-color .25s, color .25s, transform .25s var(--ease);
 }
-.campo input:focus { outline: none; border-color: var(--indigo); transform: translateY(-2px); }
-[data-theme="dark"] .campo input:focus { border-color: var(--claro); }
-[data-theme="dark"] .campo__dica { color: var(--claro); }
-.campo > svg { position: absolute; left: 18px; bottom: 19px; color: var(--texto-suave); }
-.campo.erro input { border-color: var(--laranja); animation: tremer .45s; }
+.chat__opcao:hover { background: var(--indigo); color: #fff; transform: translateY(-2px); }
+[data-theme="dark"] .chat__opcao { border-color: var(--claro); color: var(--claro); }
+[data-theme="dark"] .chat__opcao:hover { background: var(--claro); color: var(--indigo-escuro); }
+.chat__finais { display: grid; gap: 10px; width: 100%; }
+.chat__finais svg { width: 22px; height: 22px; }
+@media (min-width: 520px) { .chat__finais { grid-template-columns: 1fr 1fr; } }
+.chat__entrada { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--linha); background: var(--card); }
+.chat__entrada[hidden] { display: none; }
+.chat__entrada input {
+  flex: 1; min-width: 0; min-height: 48px; padding: 0 18px; border-radius: 99px; font: inherit; font-size: 16px;
+  border: 1.5px solid var(--linha); background: var(--bg); color: var(--texto); transition: border-color .25s;
+}
+.chat__entrada input:focus { outline: none; border-color: var(--laranja); }
+.chat__entrada input.erro { border-color: var(--laranja); animation: tremer .45s; }
 @keyframes tremer { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
-.campo__dica { font-size: .85rem; color: var(--laranja-escuro); min-height: 1.2em; margin: 6px 0 0; }
-.previa { padding: 16px; border-radius: 16px; background: var(--bg-alt); border: 1px dashed var(--linha); font-size: .92rem; color: var(--texto-suave); margin-bottom: 20px; }
-.previa strong { color: var(--texto); }
-.contato .btn span { display: grid; }
-.contato .btn span svg { width: 22px; height: 22px; }
-.contato .botoes { display: grid; grid-template-columns: 1fr; }
-@media (min-width: 520px) { .contato .botoes { grid-template-columns: 1fr 1fr; } }
+.chat__enviar { width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--laranja); color: var(--indigo-escuro); display: grid; place-items: center; transition: transform .25s var(--ease); }
+.chat__enviar:hover { transform: rotate(-12deg) scale(1.06); }
+
+/* Janela "Posso saber seu nome?" */
+.boas-vindas { position: fixed; inset: 0; z-index: 98; display: grid; place-items: center; padding: 16px; background: rgba(16, 10, 46, .55); animation: fundoEntra .35s both; }
+.boas-vindas.saindo { animation: fundoSai .4s both; }
+.boas-vindas__caixa {
+  position: relative; width: min(400px, 100%); padding: 28px 24px 20px; border-radius: 28px; text-align: center;
+  background: var(--card); color: var(--texto); box-shadow: var(--sombra-forte); animation: caixaEntra .6s var(--ease) both;
+}
+.boas-vindas.saindo .boas-vindas__caixa { animation: caixaSai .4s var(--ease) both; }
+.boas-vindas__mascote { height: 120px; width: auto; margin: -78px auto 6px; animation: balancar 3s ease-in-out infinite; transform-origin: 50% 100%; }
+.boas-vindas__caixa h2 { font-size: 1.5rem; margin-bottom: .3em; }
+.boas-vindas__caixa p { color: var(--texto-suave); margin-bottom: 16px; }
+.boas-vindas__caixa input {
+  width: 100%; min-height: 54px; padding: 0 18px; border-radius: 16px; font: inherit; font-size: 16px; text-align: center;
+  border: 2px solid var(--linha); background: var(--bg); color: var(--texto); transition: border-color .25s;
+}
+.boas-vindas__caixa input:focus { outline: none; border-color: var(--laranja); }
+.boas-vindas__erro { min-height: 1.3em; margin: 6px 0 10px !important; font-size: .85rem; color: var(--laranja-escuro) !important; }
+[data-theme="dark"] .boas-vindas__erro { color: var(--claro) !important; }
+.boas-vindas__pular { margin-top: 10px; border: 0; background: none; color: var(--texto-suave); font-weight: 600; padding: 8px; text-decoration: underline; }
+@keyframes fundoEntra { from { opacity: 0; } }
+@keyframes fundoSai { to { opacity: 0; } }
+@keyframes caixaEntra { from { opacity: 0; transform: translateY(40px) scale(.9); } }
+@keyframes caixaSai { to { opacity: 0; transform: translateY(20px) scale(.95); } }
 
 /* ---------- 12. ANIMAÇÕES NO ESTILO OHANA ---------- */
 
@@ -622,14 +670,13 @@ body::after {
 .selo-giro svg { width: 100%; height: 100%; animation: girar 26s linear infinite; }
 .selo-giro text { fill: var(--indigo); font: 800 11.5px var(--fonte); letter-spacing: 3.2px; text-transform: uppercase; }
 [data-theme="dark"] .selo-giro text { fill: var(--claro); }
-.selo-giro__centro { position: absolute; inset: 30%; border-radius: 50%; display: grid; place-items: center; background: var(--laranja); color: var(--indigo-escuro); box-shadow: 0 4px 0 var(--laranja-escuro); }
+.selo-giro__centro { position: absolute; inset: 30%; border-radius: 50%; display: grid; place-items: center; background: var(--laranja); color: var(--indigo-escuro); }
 .selo-giro__centro svg { width: 50%; height: 50%; animation: none; }
 
 /* Faixa de palavras correndo sem parar */
 .marquee { overflow: hidden; padding: 16px 0; background: var(--laranja); color: var(--indigo-escuro); border-block: 2px solid var(--indigo); }
 .marquee--indigo { background: var(--indigo-escuro); color: var(--branco); border: 0; }
 .marquee__trilho { display: flex; width: max-content; animation: marquee 38s linear infinite; }
-.marquee:hover .marquee__trilho { animation-play-state: paused; }
 .marquee__trilho span { display: inline-flex; align-items: center; gap: .8em; padding-right: .8em; white-space: nowrap; font-weight: 800; text-transform: uppercase; letter-spacing: -.01em; font-size: clamp(1.15rem, 2.6vw, 1.9rem); }
 .marquee__trilho svg { width: .9em; height: .9em; }
 @keyframes marquee { to { transform: translateX(-50%); } }
@@ -651,19 +698,76 @@ body::after {
   .card--varre:hover, .card--varre:hover h3 { color: #fff; }
   .card--varre:hover p, .card--varre:hover li { color: #D9D5F2; }
   .card--varre:hover li svg { color: var(--laranja); }
-  .card--varre:hover .icone-caixa { background: var(--laranja); color: var(--indigo-escuro); box-shadow: 0 5px 0 var(--laranja-escuro); }
+  .card--varre:hover .icone-caixa { background: var(--laranja); color: var(--indigo-escuro); }
   .card--varre:hover .servico__num { color: rgba(255, 255, 255, .18); }
   [data-theme="dark"] .card--varre::before { background: var(--laranja); }
   [data-theme="dark"] .card--varre:hover, [data-theme="dark"] .card--varre:hover h3 { color: var(--indigo-escuro); }
   [data-theme="dark"] .card--varre:hover p, [data-theme="dark"] .card--varre:hover li, [data-theme="dark"] .card--varre:hover li svg { color: var(--indigo-escuro); }
-  [data-theme="dark"] .card--varre:hover .icone-caixa { background: var(--indigo); color: var(--claro); box-shadow: 0 5px 0 var(--indigo-escuro); }
-  [data-theme="dark"] .card--varre:hover .btn { --cor: var(--indigo); --cor-base: var(--indigo-escuro); color: #fff; }
+  [data-theme="dark"] .card--varre:hover .icone-caixa { background: var(--indigo); color: var(--claro); }
+  [data-theme="dark"] .card--varre:hover .btn { --cor: var(--indigo); color: #fff; }
 }
 .card--varre h3, .card--varre p, .card--varre li { transition: color .4s; }
 
 /* Zoom leve na imagem ao passar o mouse */
 .hero__cartao img { transition: transform 1.2s var(--ease); }
 .hero__cartao:hover img { transform: scale(1.05); }
+
+/* ---------- 13. APP INSTALADO: LIQUID GLASS (estilo iPhone) ----------
+   Só vale quando o site está instalado como app (classe .app no <html>,
+   colocada pelo main.js). No navegador comum continua sem vidro/desfoque. */
+.app {
+  --vidro: rgba(255, 255, 255, .55);
+  --vidro-forte: rgba(255, 255, 255, .72);
+  --vidro-borda: rgba(255, 255, 255, .8);
+  --vidro-sombra: 0 12px 32px -14px rgba(38, 26, 102, .45), inset 0 1px 0 rgba(255, 255, 255, .95), inset 0 -1px 0 rgba(255, 255, 255, .3);
+}
+.app[data-theme="dark"] {
+  --vidro: rgba(30, 21, 82, .5);
+  --vidro-forte: rgba(30, 21, 82, .72);
+  --vidro-borda: rgba(255, 255, 255, .16);
+  --vidro-sombra: 0 12px 32px -14px rgba(0, 0, 0, .7), inset 0 1px 0 rgba(255, 255, 255, .22), inset 0 -1px 0 rgba(255, 255, 255, .06);
+}
+.app .cabecalho, .app .mascote__balao, .app .toast, .app .mascote__abrir,
+.app .boas-vindas__caixa, .app .filtro, .app .carrossel__ctrl .icone-btn {
+  background: var(--vidro);
+  -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid var(--vidro-borda); box-shadow: var(--vidro-sombra);
+}
+/* Barra do topo flutuante, em pílula de vidro */
+.app body { padding-top: calc(var(--header-h) + 18px + env(safe-area-inset-top)); }
+.app .cabecalho {
+  position: fixed; top: calc(10px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%);
+  width: min(1160px, calc(100% - 20px)); height: 60px; border-radius: 24px;
+}
+.app .cabecalho::after { /* reflexo de luz no vidro */
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, .45), rgba(255, 255, 255, 0) 55%);
+}
+.app[data-theme="dark"] .cabecalho::after { background: linear-gradient(to bottom, rgba(255, 255, 255, .1), rgba(255, 255, 255, 0) 55%); }
+.app .cabecalho.rolou { border-color: var(--vidro-borda); }
+.app .cabecalho .container { width: 100%; padding: 0 8px 0 12px; position: relative; z-index: 1; }
+.app .cabecalho .icone-btn { background: rgba(255, 255, 255, .35); border-color: var(--vidro-borda); }
+.app[data-theme="dark"] .cabecalho .icone-btn { background: rgba(255, 255, 255, .08); }
+.app .filtro[aria-pressed="true"] { background: var(--indigo); color: #fff; }
+.app .toast { color: var(--texto); }
+.app .toast--erro { background: var(--vidro-forte); color: var(--texto); }
+.app .mascote__balao { background: var(--vidro-forte); border-color: var(--vidro-borda); }
+.app .boas-vindas { background: rgba(16, 10, 46, .3); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.app .boas-vindas__caixa { background: var(--vidro-forte); }
+@media (max-width: 900px) {
+  /* menu do celular vira um painel de vidro logo abaixo da barra */
+  .app .menu {
+    inset: calc(var(--header-h) + 8px + env(safe-area-inset-top)) 0 auto 0; position: absolute;
+    margin: 0; padding: 12px; border-radius: 26px; max-height: calc(100dvh - 120px);
+    clip-path: circle(0 at calc(100% - 30px) -30px);
+    background: var(--vidro-forte); border: 1px solid var(--vidro-borda); box-shadow: var(--vidro-sombra);
+    -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%);
+  }
+  .app .menu-aberto .menu { clip-path: circle(150% at calc(100% - 30px) -30px); }
+  .app .menu a { background: rgba(255, 255, 255, .4); border-color: var(--vidro-borda); }
+  .app[data-theme="dark"] .menu a { background: rgba(255, 255, 255, .06); }
+  .app .menu a[aria-current="page"] { background: var(--indigo); }
+}
 
 /* ---------- 11. MOVIMENTO REDUZIDO ---------- */
 @media (prefers-reduced-motion: reduce) {

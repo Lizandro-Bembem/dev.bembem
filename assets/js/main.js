@@ -22,6 +22,24 @@
   };
   C.svg = SVG;
 
+  /* ---------- APP INSTALADO (PWA) → visual Liquid Glass ----------
+     "?app" na URL força o visual para testar no navegador. */
+  if (matchMedia("(display-mode: standalone)").matches || navigator.standalone || new URLSearchParams(location.search).has("app")) {
+    document.documentElement.classList.add("app");
+  }
+
+  /* ---------- NOME DO VISITANTE ----------
+     Guardado na 1ª visita (janela "Posso saber seu nome?").
+     C.fala() troca {nome} pelo primeiro nome, ou remove ", {nome}" se não houver. */
+  C.nome = () => guardar.ler("bembem-nome", "") || "";
+  C.salvarNome = (n) => guardar.salvar("bembem-nome", n);
+  C.fala = (texto, nome = C.nome().split(" ")[0]) =>
+    nome ? texto.replaceAll("{nome}", nome) : texto.replace(/,?\s*\{nome\}/g, "");
+  console.assert(
+    C.fala("Ei, {nome}, isso faz cócegas!", "Ana") === "Ei, Ana, isso faz cócegas!" &&
+    C.fala("Ei, {nome}, isso faz cócegas!", "") === "Ei, isso faz cócegas!" &&
+    C.fala("Rapaz, tu já tá aqui, {nome}! Seja bem-vindo!", "") === "Rapaz, tu já tá aqui! Seja bem-vindo!", "C.fala com problema");
+
   /* ---------- TEMA CLARO / ESCURO ---------- */
   // (o tema inicial já foi aplicado pelo script curto no <head>, sem "piscar")
   function alternarTema() {
@@ -71,10 +89,10 @@
   rodape.className = "rodape";
   rodape.innerHTML = `
     <div class="marquee marquee--indigo" data-marquee="${C.slogan}|Sites|Sistemas|Aplicativos|Tecnologia • Inovação"></div>
-    <div class="container" style="margin-top:48px">
+    <div class="container" style="margin-top:36px">
       <div class="rodape__grid">
         <div>
-          <img class="rodape__logo" src="assets/img/logo.webp" alt="Logo BemBem - Tecnologia e Inovação" width="170" height="138" loading="lazy">
+          <img class="rodape__logo" src="assets/img/simbolo.webp" alt="BemBem" width="64" height="64" loading="lazy">
           <p class="rodape__slogan">${C.slogan}</p>
         </div>
         <div>
@@ -260,7 +278,7 @@
     clearTimeout(timerBalao);
     balao.classList.remove("visivel");
     setTimeout(() => {
-      balao.textContent = texto;
+      balao.textContent = C.fala(texto);
       balao.classList.add("visivel");
     }, 120);
     timerBalao = setTimeout(() => balao.classList.remove("visivel"), ms);
@@ -286,7 +304,7 @@
     guardar.salvar("bembem-mascote-min", sim);
   }
   mascote.querySelector(".mascote__min").addEventListener("click", () => minimizar(true));
-  abrir.addEventListener("click", () => { minimizar(false); falar("Voltei! Sentiu minha falta?", 3500); });
+  abrir.addEventListener("click", () => { minimizar(false); falar(M.voltar, 3500); });
 
   function iniciarMascote() {
     if (guardar.ler("bembem-mascote-min", false)) { document.body.classList.add("mascote-min"); return; }
@@ -294,11 +312,51 @@
     setTimeout(() => falar(falaBase), reduzMovimento ? 0 : 900);
   }
 
+  /* ---------- JANELA "POSSO SABER SEU NOME?" (só na 1ª visita) ---------- */
+  function perguntarNome(depois) {
+    if (guardar.ler("bembem-nome", null) !== null) return depois(); // já respondeu (ou pulou)
+    const janela = document.createElement("div");
+    janela.className = "boas-vindas";
+    janela.innerHTML = `
+      <form class="boas-vindas__caixa" role="dialog" aria-modal="true" aria-labelledby="janela-titulo" novalidate>
+        <img class="boas-vindas__mascote" src="${img("acenando")}" alt="" width="96" height="140">
+        <h2 id="janela-titulo">Posso saber seu nome?</h2>
+        <p>Assim eu te chamo pelo nome por aqui.</p>
+        <label class="sr-only" for="janela-nome">Seu nome</label>
+        <input id="janela-nome" type="text" placeholder="Informe aqui" autocomplete="given-name" maxlength="40" required>
+        <p class="boas-vindas__erro" aria-live="polite"></p>
+        <button class="btn btn--bloco" type="submit">Continuar <i data-lucide="arrow-right"></i></button>
+        <button class="boas-vindas__pular" type="button">Agora não</button>
+      </form>`;
+    document.body.append(janela);
+    C.icones();
+    const campo = janela.querySelector("input");
+    const fechar = (nome) => {
+      C.salvarNome(nome);
+      janela.classList.add("saindo");
+      setTimeout(() => { janela.remove(); depois(); }, 400);
+    };
+    janela.querySelector("form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nome = campo.value.trim().replace(/\s+/g, " ");
+      if (nome.length < 2) {
+        janela.querySelector(".boas-vindas__erro").textContent = "Escreve seu nome aí, rapidinho.";
+        campo.focus();
+        return;
+      }
+      fechar(nome);
+    });
+    janela.querySelector(".boas-vindas__pular").addEventListener("click", () => fechar(""));
+    janela.addEventListener("keydown", (e) => { if (e.key === "Escape") fechar(""); });
+    setTimeout(() => campo.focus(), 350);
+  }
+
   /* ---------- ABERTURA (só na página inicial, 1x por sessão) ---------- */
   function abertura() {
     let viu = false;
     try { viu = sessionStorage.getItem("bembem-abertura"); sessionStorage.setItem("bembem-abertura", "1"); } catch {}
-    if (pagina !== "inicio" || viu || reduzMovimento) return iniciarMascote();
+    const seguir = () => perguntarNome(iniciarMascote);
+    if (pagina !== "inicio" || viu || reduzMovimento) return seguir();
     const splash = document.createElement("div");
     splash.className = "splash";
     splash.setAttribute("aria-hidden", "true");
@@ -313,7 +371,7 @@
       if (splash.classList.contains("saindo")) return;
       splash.classList.add("saindo");
       document.documentElement.style.overflow = "";
-      setTimeout(() => { splash.remove(); iniciarMascote(); }, 700);
+      setTimeout(() => { splash.remove(); seguir(); }, 700);
     };
     splash.addEventListener("click", fechar);
     setTimeout(fechar, 3000);

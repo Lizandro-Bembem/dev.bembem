@@ -1,30 +1,41 @@
 /* =============================================================
    DEPOIMENTOS - carrossel com rolagem nativa (arrasta no celular),
-   setas, pontinhos e troca automática (pausa ao interagir).
+   setas, bolinhas e troca automática (pausa ao interagir).
+   Uma bolinha por "página" visível: no PC cabem ~3 caixinhas por vez,
+   então 4 depoimentos = 2 bolinhas; no celular, 1 por vez = 4 bolinhas.
    ============================================================= */
 (() => {
   const trilho = document.getElementById("trilho");
   const cards = [...trilho.children];
   const pontos = document.getElementById("pontos");
-  let atual = 0, auto;
+  let paginas = [], atual = 0, auto;
 
-  pontos.innerHTML = cards.map((_, i) => `<button type="button" aria-label="Ir para o depoimento ${i + 1}"></button>`).join("");
-  const botoes = [...pontos.children];
+  /* Posições de rolagem de cada página (recalcula ao mudar o tamanho da tela) */
+  function montar() {
+    const max = trilho.scrollWidth - trilho.clientWidth;
+    const porPagina = Math.max(1, Math.floor((trilho.clientWidth + 20) / (cards[0].offsetWidth + 20)));
+    const total = Math.ceil(cards.length / porPagina);
+    paginas = Array.from({ length: total }, (_, i) =>
+      Math.min(max, cards[i * porPagina].offsetLeft - cards[0].offsetLeft));
+    pontos.innerHTML = paginas.map((_, i) => `<button type="button" aria-label="Ir para a parte ${i + 1}"></button>`).join("");
+    [...pontos.children].forEach((b, i) => b.addEventListener("click", () => ir(i)));
+    marcar();
+  }
 
   function ir(i) {
-    atual = (i + cards.length) % cards.length;
-    const c = cards[atual];
-    trilho.scrollTo({ left: c.offsetLeft - (trilho.clientWidth - c.clientWidth) / 2, behavior: "smooth" });
+    atual = (i + paginas.length) % paginas.length;
+    trilho.scrollTo({ left: paginas[atual], behavior: "smooth" });
   }
-  // marca o ponto do card mais centralizado
-  trilho.addEventListener("scroll", () => {
-    const meio = trilho.scrollLeft + trilho.clientWidth / 2;
-    atual = cards.reduce((m, c, i) => Math.abs(c.offsetLeft + c.clientWidth / 2 - meio) < Math.abs(cards[m].offsetLeft + cards[m].clientWidth / 2 - meio) ? i : m, 0);
-    botoes.forEach((b, i) => b.setAttribute("aria-current", i === atual));
-  }, { passive: true });
-  trilho.dispatchEvent(new Event("scroll"));
 
-  botoes.forEach((b, i) => b.addEventListener("click", () => ir(i)));
+  // a bolinha acesa é a página mais perto da rolagem atual
+  function marcar() {
+    const x = trilho.scrollLeft;
+    atual = paginas.reduce((m, p, i) => (Math.abs(p - x) < Math.abs(paginas[m] - x) ? i : m), 0);
+    [...pontos.children].forEach((b, i) => b.setAttribute("aria-current", i === atual));
+  }
+
+  trilho.addEventListener("scroll", marcar, { passive: true });
+  new ResizeObserver(montar).observe(trilho);
   document.getElementById("anterior").addEventListener("click", () => ir(atual - 1));
   document.getElementById("proximo").addEventListener("click", () => ir(atual + 1));
 

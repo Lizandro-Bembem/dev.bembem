@@ -25,32 +25,37 @@ window.BEMBEM = {
 
   /* ---------- MASCOTE ----------
      Imagens em assets/img/mascote/<pose>.webp
-     Para trocar uma pose, substitua o arquivo com o mesmo nome. */
+     Para trocar uma pose, substitua o arquivo com o mesmo nome.
+
+     {nome} = primeiro nome que o visitante informou na janela de boas-vindas.
+     Se ele não informar, o trecho ", {nome}" some sozinho.
+     Por isso escreva sempre ", {nome}" (com vírgula antes), nunca no começo da frase. */
   mascote: {
     // 1ª visita a cada página (chave = data-page do <body>)
     paginas: {
-      inicio:        ["boas-vindas", "Rapaz, tu já tá aqui! Seja bem-vindo!"],
-      projetos:      ["apontando", "Aqui é onde você vai conhecer meus projetos. Se divirta!"],
-      servicos:      ["notebook", "E aí, tá gostando?"],
-      "como-funciona": ["pensativo", "Arrasta aí e vê como é fácil!"],
-      depoimentos:   ["joinha", "Olha só o que o pessoal tá falando!"],
-      contato:       ["vem-ca", "Bora dar vida à sua ideia?"],
+      inicio:        ["boas-vindas", "Rapaz, tu já tá aqui, {nome}! Seja bem-vindo!"],
+      projetos:      ["apontando", "Aqui é onde você vai conhecer meus projetos, {nome}. Se divirta!"],
+      servicos:      ["notebook", "E aí, {nome}, tá gostando?"],
+      "como-funciona": ["pensativo", "Arrasta aí, {nome}, e vê como é fácil!"],
+      depoimentos:   ["joinha", "Olha só o que o pessoal tá falando, {nome}!"],
+      contato:       ["vem-ca", "Bora dar vida à sua ideia, {nome}?"],
     },
     // Quando o visitante volta a uma página (sorteia sem repetir a anterior)
     retorno: [
-      ["bracos-cruzados", "Voltou, foi? Tô gostando de ver!"],
-      ["cintura", "De novo por aqui? Já tá de casa!"],
-      ["piscando", "Eu sabia que você ia voltar..."],
-      ["acenando", "Opa, olha quem apareceu de novo!"],
+      ["bracos-cruzados", "Voltou, foi, {nome}? Tô gostando de ver, hein!"],
+      ["cintura", "De novo por aqui, {nome}? Já é de casa!"],
+      ["piscando", "Eu sabia que você ia voltar, {nome}..."],
+      ["acenando", "Opa, olha quem apareceu de novo, {nome}!"],
     ],
     // Ao tocar no mascote (pose rindo)
     cocegas: [
-      "Ei, isso faz cócegas!",
+      "Ei, {nome}, isso faz cócegas!",
+      "Peraí, {nome}, isso faz cócegas!",
       "Para, para! Hahaha!",
-      "Assim eu não consigo trabalhar!",
-      "Ô, meu rei, devagar aí!",
+      "Assim eu não consigo trabalhar, {nome}!",
     ],
-    comemorando: "Pronto! Mais um degrau que você subiu!",
+    voltar: "Voltei! Sentiu minha falta, {nome}?",
+    comemorando: "Pronto! Mais um degrau que você subiu, {nome}!",
   },
 
   /* ---------- PROJETOS ----------
