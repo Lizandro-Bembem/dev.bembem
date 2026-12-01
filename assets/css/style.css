@@ -134,6 +134,8 @@ body.saindo main, body.saindo .rodape { animation: paginaSai .35s var(--ease) fo
 .marca:hover .marca__simbolo { transform: rotate(-8deg) scale(1.08); }
 .marca b:first-child { color: var(--indigo); }
 .marca b:last-child { color: var(--laranja); }
+.marca small { font-size: .62em; font-weight: 800; letter-spacing: .04em; padding: 2px 7px; border-radius: 8px; background: var(--indigo); color: #fff; vertical-align: middle; }
+[data-theme="dark"] .marca small { background: var(--laranja); color: var(--indigo-escuro); }
 [data-theme="dark"] .marca__simbolo { background: var(--branco); }
 [data-theme="dark"] .marca b:first-child { color: var(--claro); }
 [data-theme="dark"] .marca b:last-child { color: var(--laranja); }
@@ -256,6 +258,7 @@ body.saindo main, body.saindo .rodape { animation: paginaSai .35s var(--ease) fo
   border: 20px solid var(--laranja); border-left-color: transparent; border-bottom-color: transparent;
   top: -170px; right: -150px;
 }
+.rodape__conteudo { margin-top: 36px; }
 .rodape__grid { position: relative; display: grid; gap: 24px; }
 .rodape__logo { width: 64px; height: 64px; object-fit: contain; background: var(--branco); padding: 10px; border-radius: 18px; transition: transform .5s var(--ease); }
 .rodape__logo:hover { transform: rotate(-3deg) scale(1.03); }
@@ -265,6 +268,22 @@ body.saindo main, body.saindo .rodape { animation: paginaSai .35s var(--ease) fo
 .rodape a:hover { color: var(--claro); transform: translateX(4px); }
 .rodape__slogan { font-size: 1.05rem; font-weight: 700; color: #fff; margin: 12px 0 0; }
 .rodape__base { position: relative; text-align: center; margin-top: 28px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .15); font-size: .85rem; color: #B9B4D9; }
+/* Rodapé compacto no celular: sem a lista de páginas (já está no menu) */
+@media (max-width: 759px) {
+  .rodape { padding-bottom: 84px; font-size: .85rem; }
+  .rodape .marquee { padding: 8px 0; }
+  .rodape .marquee__trilho span { font-size: .95rem; }
+  .rodape__conteudo { margin-top: 18px; }
+  .rodape__grid { gap: 12px; }
+  .rodape__paginas, .rodape h4 { display: none; }
+  .rodape__marca { display: flex; align-items: center; gap: 10px; }
+  .rodape__logo { width: 40px; height: 40px; padding: 6px; border-radius: 12px; }
+  .rodape__slogan { margin: 0; font-size: .92rem; }
+  .rodape ul { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+  .rodape a svg { width: 16px; height: 16px; }
+  .rodape__base { margin-top: 12px; padding-top: 10px; font-size: .72rem; }
+  .rodape::before { display: none; }
+}
 @media (min-width: 760px) { .rodape__grid { grid-template-columns: 1.4fr 1fr 1fr; } .rodape { padding-bottom: 32px; } }
 
 /* ---------- 7. MASCOTE ---------- */
@@ -413,6 +432,15 @@ body.saindo main, body.saindo .rodape { animation: paginaSai .35s var(--ease) fo
 @media (min-width: 980px) { .grade--3 { grid-template-columns: repeat(3, 1fr); } .grade--4 { grid-template-columns: repeat(4, 1fr); } }
 
 .publico { text-align: left; }
+/* No celular: caixinhas de 2 em 2 */
+@media (max-width: 599px) {
+  .grade--2-celular { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .grade--2-celular .card { padding: 16px 14px; border-radius: 18px; }
+  .grade--2-celular .icone-caixa { width: 44px; height: 44px; border-radius: 13px; margin-bottom: 12px; }
+  .grade--2-celular .icone-caixa svg { width: 22px; height: 22px; }
+  .grade--2-celular h3 { font-size: 1rem; margin-bottom: .3em; }
+  .grade--2-celular p { font-size: .82rem; line-height: 1.45; }
+}
 .publico p { color: var(--texto-suave); margin: 0; font-size: .95rem; }
 .faixa {
   margin-top: 44px; padding: 34px 28px; border-radius: var(--raio); background: var(--laranja); color: #fff;

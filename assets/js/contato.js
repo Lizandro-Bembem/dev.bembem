@@ -186,7 +186,7 @@
     msgs.innerHTML = "";
     opcoes.innerHTML = "";
     entrada.hidden = true;
-    const oi = r.nome ? `Oi, ${primeiro(r.nome)}! Eu sou o assistente da BemBem.` : "Oi! Eu sou o assistente da BemBem.";
+    const oi = r.nome ? `Oi, ${primeiro(r.nome)}! Eu sou o assistente da BemBem Dev.` : "Oi! Eu sou o assistente da BemBem Dev.";
     assistente(oi).then(perguntar);
   }
   document.getElementById("recomecar").addEventListener("click", comecar);

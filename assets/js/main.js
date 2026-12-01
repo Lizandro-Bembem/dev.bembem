@@ -53,9 +53,9 @@
   cabecalho.className = "cabecalho";
   cabecalho.innerHTML = `
     <div class="container">
-      <a class="marca" href="index.html" aria-label="${C.marca} - início">
+      <a class="marca" href="index.html" aria-label="${C.marca} Dev - início">
         <span class="marca__simbolo"><img src="assets/img/simbolo.webp" alt="" width="34" height="33"></span>
-        <span><b>Bem</b><b>Bem</b></span>
+        <span><b>Bem</b><b>Bem</b> <small>Dev</small></span>
       </a>
       <nav class="menu" id="menu" aria-label="Menu principal">
         <ul>${C.menu.map(([href, texto, icone], i) => `
@@ -89,13 +89,13 @@
   rodape.className = "rodape";
   rodape.innerHTML = `
     <div class="marquee marquee--indigo" data-marquee="${C.slogan}|Sites|Sistemas|Aplicativos|Tecnologia • Inovação"></div>
-    <div class="container" style="margin-top:36px">
+    <div class="container rodape__conteudo">
       <div class="rodape__grid">
-        <div>
+        <div class="rodape__marca">
           <img class="rodape__logo" src="assets/img/simbolo.webp" alt="BemBem" width="64" height="64" loading="lazy">
           <p class="rodape__slogan">${C.slogan}</p>
         </div>
-        <div>
+        <div class="rodape__paginas">
           <h4>Páginas</h4>
           <ul>${C.menu.map(([href, texto]) => `<li><a href="${href}">${texto}</a></li>`).join("")}</ul>
         </div>
