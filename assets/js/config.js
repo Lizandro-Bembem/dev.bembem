@@ -1,10 +1,10 @@
 /* =============================================================
-   BemBem - CONFIGURAÇÃO DO SITE
+   Bembem - CONFIGURAÇÃO DO SITE
    Edite aqui: contatos, menu, projetos e falas/poses do mascote.
    (As cores ficam no topo de assets/css/style.css)
    ============================================================= */
 window.BEMBEM = {
-  marca: "BemBem",
+  marca: "Bembem",
   slogan: "Sua ideia ganha vida no digital.",
 
   contato: {

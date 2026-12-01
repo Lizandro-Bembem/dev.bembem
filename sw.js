@@ -1,9 +1,9 @@
 /* =============================================================
-   BemBem - SERVICE WORKER (PWA: instalar e abrir sem internet)
+   Bembem - SERVICE WORKER (PWA: instalar e abrir sem internet)
    Ao publicar mudanças, aumente VERSAO para os visitantes
    receberem os arquivos novos.
    ============================================================= */
-const VERSAO = "bembem-v4";
+const VERSAO = "bembem-v5";
 const CDN = "bembem-cdn-v1";
 
 const ARQUIVOS = [
@@ -12,7 +12,7 @@ const ARQUIVOS = [
   "manifest.webmanifest",
   "assets/css/style.css",
   "assets/js/config.js", "assets/js/main.js", "assets/js/projetos.js",
-  "assets/js/como-funciona.js", "assets/js/depoimentos.js", "assets/js/contato.js",
+  "assets/js/como-funciona.js", "assets/js/depoimentos.js", "assets/js/catalogos.js", "assets/js/contato.js",
   "assets/img/logo.webp", "assets/img/simbolo.webp", "assets/img/favicon.png",
   "assets/img/icons/icon-192.png", "assets/img/icons/icon-512.png",
   ...["boas-vindas", "apontando", "notebook", "pensativo", "joinha", "vem-ca", "bracos-cruzados",

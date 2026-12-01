@@ -1,5 +1,5 @@
 /* =============================================================
-   BemBem - SCRIPT PRINCIPAL (todas as páginas)
+   Bembem - SCRIPT PRINCIPAL (todas as páginas)
    Monta cabeçalho, rodapé, botão do WhatsApp e mascote a partir
    de config.js, e cuida de tema, menu, animações e transições.
    ============================================================= */
@@ -55,7 +55,7 @@
     <div class="container">
       <a class="marca" href="index.html" aria-label="${C.marca} Dev - início">
         <span class="marca__simbolo"><img src="assets/img/simbolo.webp" alt="" width="34" height="33"></span>
-        <span><b>Bem</b><b>Bem</b> <small>Dev</small></span>
+        <span><b>${C.marca}</b> <b>Dev</b></span>
       </a>
       <nav class="menu" id="menu" aria-label="Menu principal">
         <ul>${C.menu.map(([href, texto, icone], i) => `
@@ -78,6 +78,7 @@
     const aberto = document.body.classList.toggle("menu-aberto");
     menuBtn.setAttribute("aria-expanded", aberto);
     menuBtn.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu");
+    acordarMascote();
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && document.body.classList.contains("menu-aberto")) menuBtn.click(); });
   addEventListener("scroll", () => cabecalho.classList.toggle("rolou", scrollY > 10), { passive: true });
@@ -92,34 +93,44 @@
     <div class="container rodape__conteudo">
       <div class="rodape__grid">
         <div class="rodape__marca">
-          <img class="rodape__logo" src="assets/img/simbolo.webp" alt="BemBem" width="64" height="64" loading="lazy">
+          <img class="rodape__logo" src="assets/img/simbolo.webp" alt="Bembem" width="64" height="64" loading="lazy">
           <p class="rodape__slogan">${C.slogan}</p>
         </div>
-        <div class="rodape__paginas">
+        <div>
           <h4>Páginas</h4>
-          <ul>${C.menu.map(([href, texto]) => `<li><a href="${href}">${texto}</a></li>`).join("")}</ul>
+          <ul class="rodape__duplas">${C.menu.map(([href, texto]) => `<li><a href="${href}">${texto}</a></li>`).join("")}</ul>
         </div>
         <div>
           <h4>Fale comigo</h4>
-          <ul>
-            <li><a href="${wa}" target="_blank" rel="noopener">${SVG.whatsapp.replace("<svg", '<svg width="20" height="20"')} WhatsApp ${C.contato.whatsappTexto}</a></li>
-            <li><a href="${ig}" target="_blank" rel="noopener">${SVG.instagram.replace("<svg", '<svg width="20" height="20"')} Instagram @${C.contato.instagram}</a></li>
+          <ul class="rodape__duplas">
+            <li><a href="${wa}" target="_blank" rel="noopener" aria-label="WhatsApp ${C.contato.whatsappTexto}">${SVG.whatsapp.replace("<svg", '<svg width="18" height="18"')} WhatsApp</a></li>
+            <li><a href="${ig}" target="_blank" rel="noopener" aria-label="Instagram @${C.contato.instagram}">${SVG.instagram.replace("<svg", '<svg width="18" height="18"')} Instagram</a></li>
           </ul>
         </div>
       </div>
-      <div class="rodape__base">© ${new Date().getFullYear()} ${C.marca} · Lizandro · Sites, sistemas e aplicativos</div>
+      <div class="rodape__base">© ${new Date().getFullYear()} ${C.marca} Dev · Lizandro · Sites, sistemas e aplicativos</div>
     </div>`;
   document.body.append(rodape);
 
-  /* ---------- BOTÃO FLUTUANTE DO WHATSAPP ---------- */
-  const whats = document.createElement("a");
-  whats.className = "whats-flutuante";
-  whats.href = wa;
-  whats.target = "_blank";
-  whats.rel = "noopener";
-  whats.setAttribute("aria-label", "Conversar no WhatsApp");
-  whats.innerHTML = SVG.whatsapp;
-  document.body.append(whats);
+  /* ---------- BOTÕES FLUTUANTES ----------
+     WhatsApp leva ao assistente (contato) e o Instagram abre o perfil. */
+  const flutuantes = document.createElement("div");
+  flutuantes.className = "flutuantes";
+  flutuantes.innerHTML = `
+    <a class="flutuante flutuante--insta" href="${ig}" target="_blank" rel="noopener" aria-label="Abrir o Instagram @${C.contato.instagram}">${SVG.instagram}</a>
+    <a class="flutuante whats-flutuante" href="contato.html#chat" aria-label="Falar com o assistente e depois no WhatsApp">${SVG.whatsapp}</a>`;
+  document.body.append(flutuantes);
+
+  /* ---------- SERVIÇOS: "Quero esse" leva o serviço escolhido ao assistente ---------- */
+  document.querySelectorAll(".servico").forEach((card) => {
+    const titulo = card.querySelector("h3").textContent.trim();
+    const botao = card.querySelector(".btn");
+    botao.href = `contato.html?servico=${encodeURIComponent(titulo)}#chat`;
+    botao.addEventListener("click", () => {
+      const itens = [...card.querySelectorAll("li")].map((li) => li.textContent.trim());
+      try { sessionStorage.setItem("bembem-servico", JSON.stringify({ titulo, itens })); } catch {}
+    });
+  });
 
   /* ---------- TOAST (aviso rápido) ---------- */
   const toast = document.createElement("div");
@@ -174,20 +185,6 @@
     el.innerHTML = `<div class="marquee__trilho">${um}${um}</div>`;
   };
   document.querySelectorAll("[data-marquee]").forEach(C.marquee);
-
-  /* ---------- PARALLAX DO PADRÃO NO TOPO ---------- */
-  const padrao = document.querySelector(".hero__padrao");
-  if (padrao && !reduzMovimento) {
-    let pedido = false;
-    addEventListener("scroll", () => {
-      if (pedido) return;
-      pedido = true;
-      requestAnimationFrame(() => {
-        padrao.style.transform = `translate3d(0, ${Math.min(scrollY, 900) * 0.12}px, 0)`;
-        pedido = false;
-      });
-    }, { passive: true });
-  }
 
   /* ---------- INCLINAÇÃO 3D (mouse) ---------- */
   C.inclinar = (raiz = document) => {
@@ -299,15 +296,81 @@
   });
   balao.addEventListener("click", () => balao.classList.remove("visivel"));
 
+  /* ---------- MASCOTE PASSEIA PELA TELA ----------
+     A rolagem da página escolhe um ponto da ROTA (cantos ligados em diagonal).
+     Ele fica parado em cada canto e só atravessa no meio de cada trecho,
+     para não ficar no meio do texto. O movimento segue o alvo com suavidade. */
+  const ROTA = [[0, 1], [1, .45], [0, .12], [1, .45], [0, 1]]; // [x, y]: 0 = esquerda/topo, 1 = direita/base
+  const passeia = !reduzMovimento && pagina !== "contato";
+  const suave = (t) => t * t * (3 - 2 * t);
+  const limite = (v, a, b) => Math.min(Math.max(v, a), b);
+  let pos = null, animando = false, apresentando = false;
+
+  function alvoMascote() {
+    const largura = document.documentElement.clientWidth;
+    const margem = parseFloat(getComputedStyle(mascote).left);
+    const w = foto.offsetWidth, h = foto.offsetHeight;
+    const topo = cabecalho.getBoundingClientRect().bottom + 12;
+    if (apresentando) {
+      // ao lado de "Bem-vindo ao Bembem Dev"
+      const titulo = document.querySelector(".hero h1");
+      const r = titulo.getBoundingClientRect();
+      let direita = 0;
+      titulo.querySelectorAll(".titulo-linha > span, .ch").forEach((el) => { direita = Math.max(direita, el.getBoundingClientRect().right); });
+      const s = limite((largura - direita - 16 - margem) / w, .55, 1);
+      const x = Math.min(direita + 16, largura - margem - w * s);
+      const base = Math.max(r.top + r.height / 2 + (h * s) / 2, topo + h * s);
+      return { x: x - margem, y: base - innerHeight, s };
+    }
+    const fora = document.body.matches(".mascote-min, .rodape-visivel, .chat-visivel, .menu-aberto");
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const p = passeia && !fora && max > 0 ? limite(scrollY / max, 0, 1) * (ROTA.length - 1) : 0;
+    const i = Math.min(Math.floor(p), ROTA.length - 2);
+    const t = suave(limite((p - i - .3) / .4, 0, 1));
+    const fx = ROTA[i][0] + (ROTA[i + 1][0] - ROTA[i][0]) * t;
+    const fy = ROTA[i][1] + (ROTA[i + 1][1] - ROTA[i][1]) * t;
+    const s = largura < 760 ? 1 - .22 * Math.min((1 - fy) * 3, 1) : 1; // no celular fica menor longe do canto
+    return { x: fx * (largura - 2 * margem - w * s), y: -(1 - fy) * (innerHeight - topo - h * s), s };
+  }
+
+  function moverMascote() {
+    const alvo = alvoMascote();
+    pos = pos || { ...alvo };
+    const dx = alvo.x - pos.x;
+    pos.x += dx * .085;
+    pos.y += (alvo.y - pos.y) * .085;
+    pos.s += (alvo.s - pos.s) * .085;
+    mascote.style.translate = `${pos.x.toFixed(1)}px ${pos.y.toFixed(1)}px`;
+    mascote.style.scale = pos.s.toFixed(3);
+    mascote.style.rotate = `${limite(dx * .03, -9, 9).toFixed(2)}deg`; // inclina na direção em que anda
+    const meio = pos.x + parseFloat(getComputedStyle(mascote).left) + (foto.offsetWidth * pos.s) / 2;
+    mascote.classList.toggle("mascote--direita", meio > document.documentElement.clientWidth / 2);
+    if (apresentando || Math.abs(dx) + Math.abs(alvo.y - pos.y) + Math.abs(alvo.s - pos.s) * 100 > .4) requestAnimationFrame(moverMascote);
+    else animando = false;
+  }
+  const acordarMascote = () => { if (!reduzMovimento && !animando) { animando = true; requestAnimationFrame(moverMascote); } };
+  addEventListener("scroll", acordarMascote, { passive: true });
+  addEventListener("resize", acordarMascote);
+
   function minimizar(sim) {
     document.body.classList.toggle("mascote-min", sim);
     guardar.salvar("bembem-mascote-min", sim);
+    acordarMascote();
   }
   mascote.querySelector(".mascote__min").addEventListener("click", () => minimizar(true));
   abrir.addEventListener("click", () => { minimizar(false); falar(M.voltar, 3500); });
 
   function iniciarMascote() {
     if (guardar.ler("bembem-mascote-min", false)) { document.body.classList.add("mascote-min"); return; }
+    // na abertura do site ele se apresenta ao lado do título e depois volta ao canto
+    let apresentou = true;
+    try { apresentou = sessionStorage.getItem("bembem-apresentou"); sessionStorage.setItem("bembem-apresentou", "1"); } catch {}
+    if (pagina === "inicio" && !apresentou && !reduzMovimento && scrollY < 120 && document.querySelector(".hero h1")) {
+      apresentando = true;
+      pos = null;
+      setTimeout(() => { apresentando = false; }, 4600);
+    }
+    acordarMascote();
     mascote.classList.add("entrando");
     setTimeout(() => falar(falaBase), reduzMovimento ? 0 : 900);
   }
@@ -362,7 +425,7 @@
     splash.setAttribute("aria-hidden", "true");
     splash.innerHTML = `
       <img class="splash__logo" src="assets/img/logo.webp" alt="">
-      <p class="splash__titulo">Bem-vindo à BemBem</p>
+      <p class="splash__titulo">Bem-vindo ao Bembem Dev</p>
       <p class="splash__slogan">${C.slogan}</p>
       <div class="splash__barra"></div>`;
     document.body.append(splash);
@@ -380,6 +443,19 @@
   /* ---------- PWA: registra o service worker (precisa de http/https) ---------- */
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch((e) => console.warn("Service worker:", e)));
+  }
+
+  /* ---------- NADA FLUTUANTE POR CIMA DO RODAPÉ OU DO CHAT ----------
+     Com o rodapé (ou o assistente, no contato) na tela, os botões flutuantes
+     e o mascote saem de cena; o CSS decide em que telas isso vale. */
+  if ("IntersectionObserver" in window) {
+    [[rodape, "rodape-visivel"], [document.getElementById("chat"), "chat-visivel"]].forEach(([el, classe]) => {
+      if (!el) return;
+      new IntersectionObserver(([it]) => {
+        document.body.classList.toggle(classe, it.isIntersecting);
+        acordarMascote();
+      }).observe(el);
+    });
   }
 
   /* ---------- INICIAR ---------- */

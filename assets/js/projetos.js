@@ -25,7 +25,7 @@
         </div>
         <div class="projeto__info">
           <span class="projeto__cat"><i data-lucide="${icone}"></i> ${nomeCat}</span>
-          <h2 style="font-size:1.6rem">${esc(p.titulo)}</h2>
+          <h2 class="projeto__titulo">${esc(p.titulo)}</h2>
           <p class="texto-suave">${esc(p.descricao)}</p>
           <ul class="tags">${p.tags.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
           <div class="botoes">
