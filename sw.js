@@ -1,0 +1,65 @@
+/* =============================================================
+   BemBem - SERVICE WORKER (PWA: instalar e abrir sem internet)
+   Ao publicar mudanças, aumente VERSAO para os visitantes
+   receberem os arquivos novos.
+   ============================================================= */
+const VERSAO = "bembem-v1";
+const CDN = "bembem-cdn-v1";
+
+const ARQUIVOS = [
+  "./",
+  "index.html", "projetos.html", "servicos.html", "como-funciona.html", "depoimentos.html", "contato.html",
+  "manifest.webmanifest",
+  "assets/css/style.css",
+  "assets/js/config.js", "assets/js/main.js", "assets/js/projetos.js",
+  "assets/js/como-funciona.js", "assets/js/depoimentos.js", "assets/js/contato.js",
+  "assets/img/logo.webp", "assets/img/simbolo.webp", "assets/img/favicon.png",
+  "assets/img/icons/icon-192.png", "assets/img/icons/icon-512.png",
+  ...["boas-vindas", "apontando", "notebook", "pensativo", "joinha", "vem-ca", "bracos-cruzados",
+      "cintura", "piscando", "acenando", "rindo", "comemorando"].map((p) => `assets/img/mascote/${p}.webp`),
+];
+// Ícones e fonte que vêm de fora (guardados quando usados)
+const EXTERNOS = ["https://cdn.jsdelivr.net", "https://fonts.googleapis.com", "https://fonts.gstatic.com"];
+
+self.addEventListener("install", (e) => {
+  e.waitUntil(caches.open(VERSAO).then((c) => c.addAll(ARQUIVOS)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener("activate", (e) => {
+  e.waitUntil(
+    caches.keys()
+      .then((nomes) => Promise.all(nomes.filter((n) => n !== VERSAO && n !== CDN).map((n) => caches.delete(n))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener("fetch", (e) => {
+  const req = e.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
+
+  // Páginas: tenta a internet primeiro (sempre atualizado); sem internet, usa a cópia
+  if (req.mode === "navigate" && url.origin === location.origin) {
+    e.respondWith(
+      fetch(req)
+        .then((r) => { const copia = r.clone(); caches.open(VERSAO).then((c) => c.put(req, copia)); return r; })
+        .catch(() => caches.match(req, { ignoreSearch: true }).then((r) => r || caches.match("index.html")))
+    );
+    return;
+  }
+
+  // Arquivos do site e CDN: entrega a cópia na hora e atualiza em segundo plano
+  // (uma edição aparece a partir da visita seguinte, mesmo sem mudar VERSAO)
+  if (url.origin === location.origin) e.respondWith(copiaEAtualiza(req, VERSAO));
+  else if (EXTERNOS.some((o) => req.url.startsWith(o))) e.respondWith(copiaEAtualiza(req, CDN));
+  // Qualquer outra coisa (ex.: sites dentro das janelas de projeto) passa direto
+});
+
+function copiaEAtualiza(req, cache) {
+  return caches.open(cache).then((c) => c.match(req).then((salvo) => {
+    const rede = fetch(req)
+      .then((r) => { if (r.ok || r.type === "opaque") c.put(req, r.clone()); return r; })
+      .catch(() => salvo || Response.error());
+    return salvo || rede;
+  }));
+}

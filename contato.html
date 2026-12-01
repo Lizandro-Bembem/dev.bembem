@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contato | BemBem - Fale com o Lizandro</title>
+  <meta name="description" content="Gostou? Fale com o Lizandro pelo WhatsApp ou Instagram e dê vida à sua ideia com um site, sistema ou aplicativo.">
+  <meta name="theme-color" content="#1B4A42">
+  <link rel="icon" href="assets/img/favicon.png">
+  <!-- PWA (instalar como app) -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/img/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="BemBem">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <script>try{var t=JSON.parse(localStorage.getItem("bembem-tema"))}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script defer src="assets/js/config.js"></script>
+  <script defer src="assets/js/main.js"></script>
+  <script defer src="assets/js/contato.js"></script>
+</head>
+<body data-page="contato">
+<main>
+  <section class="secao curvas">
+    <div class="container contato">
+      <div class="pagina-topo" data-reveal="up">
+        <span class="selo"><i data-lucide="send"></i> Contato</span>
+        <h1>Gostou? <span class="destaque">Entre em contato!</span></h1>
+        <p>Escreva seu nome e escolha por onde quer falar. A mensagem já vai prontinha.</p>
+      </div>
+
+      <form class="card contato__card" id="form-contato" data-reveal="zoom" novalidate>
+        <div class="campo">
+          <label for="nome">Escreva seu nome</label>
+          <input id="nome" name="nome" type="text" autocomplete="name" placeholder="Seu nome" maxlength="60" required>
+          <i data-lucide="user-round"></i>
+          <p class="campo__dica" id="dica" aria-live="polite"></p>
+        </div>
+        <div class="previa" aria-live="polite"><strong>Sua mensagem:</strong> <span id="previa"></span></div>
+        <div class="botoes">
+          <button class="btn btn--whats" type="button" id="btn-whats"><span id="ico-whats"></span> WhatsApp</button>
+          <button class="btn btn--insta" type="button" id="btn-insta"><span id="ico-insta"></span> Instagram</button>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+</body>
+</html>
