@@ -70,7 +70,8 @@
   const rodape = document.createElement("footer");
   rodape.className = "rodape";
   rodape.innerHTML = `
-    <div class="container">
+    <div class="marquee marquee--indigo" data-marquee="${C.slogan}|Sites|Sistemas|Aplicativos|Tecnologia • Inovação"></div>
+    <div class="container" style="margin-top:48px">
       <div class="rodape__grid">
         <div>
           <img class="rodape__logo" src="assets/img/logo.webp" alt="Logo BemBem - Tecnologia e Inovação" width="170" height="138" loading="lazy">
@@ -130,6 +131,45 @@
   }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
   C.revelar = (raiz = document) => raiz.querySelectorAll("[data-reveal]:not(.visivel)").forEach((el) =>
     observador ? observador.observe(el) : el.classList.add("visivel"));
+
+  /* ---------- LETRAS QUE SOBEM (estilo Ohana) ----------
+     Cada [data-letras] vira uma letra por <span>; a contagem continua
+     entre os [data-letras] do mesmo título, para a onda seguir em sequência. */
+  document.querySelectorAll("h1, h2").forEach((titulo) => {
+    let i = 0;
+    titulo.querySelectorAll("[data-letras]").forEach((el) => {
+      el.setAttribute("aria-label", el.textContent);
+      // cada palavra fica inteira (não quebra no meio); as letras animam dentro dela
+      el.innerHTML = el.textContent.split(" ").map((palavra) =>
+        `<span aria-hidden="true" style="display:inline-block;white-space:nowrap">${[...palavra].map((c) =>
+          `<span class="ch" style="--i:${i++}">${c}</span>`).join("")}</span>`).join(" ");
+    });
+  });
+
+  /* ---------- FAIXA DE PALAVRAS (marquee) ----------
+     <div class="marquee" data-marquee="Palavra|Outra|..."></div>
+     O conteúdo é duplicado para o loop não ter emenda. */
+  C.marquee = (el) => {
+    const palavras = el.dataset.marquee.split("|");
+    const um = [...palavras, ...palavras].map((p) => `<span>${p} <i data-lucide="code-xml"></i></span>`).join("");
+    el.setAttribute("aria-hidden", "true");
+    el.innerHTML = `<div class="marquee__trilho">${um}${um}</div>`;
+  };
+  document.querySelectorAll("[data-marquee]").forEach(C.marquee);
+
+  /* ---------- PARALLAX DO PADRÃO NO TOPO ---------- */
+  const padrao = document.querySelector(".hero__padrao");
+  if (padrao && !reduzMovimento) {
+    let pedido = false;
+    addEventListener("scroll", () => {
+      if (pedido) return;
+      pedido = true;
+      requestAnimationFrame(() => {
+        padrao.style.transform = `translate3d(0, ${Math.min(scrollY, 900) * 0.12}px, 0)`;
+        pedido = false;
+      });
+    }, { passive: true });
+  }
 
   /* ---------- INCLINAÇÃO 3D (mouse) ---------- */
   C.inclinar = (raiz = document) => {

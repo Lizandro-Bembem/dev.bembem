@@ -8,7 +8,7 @@
   <meta property="og:title" content="BemBem | Sua ideia ganha vida no digital">
   <meta property="og:description" content="Sites, sistemas e aplicativos do jeito que você quiser.">
   <meta property="og:image" content="assets/img/logo.webp">
-  <meta name="theme-color" content="#1B4A42">
+  <meta name="theme-color" content="#261A66">
   <link rel="icon" href="assets/img/favicon.png">
   <!-- PWA (instalar como app) -->
   <link rel="manifest" href="manifest.webmanifest">
@@ -32,12 +32,13 @@
 
   <!-- HERO -->
   <section class="hero curvas secao">
+    <div class="hero__padrao" aria-hidden="true"></div>
     <div class="container">
       <div class="hero__texto">
         <span class="selo"><i data-lucide="code-xml"></i> Tecnologia • Inovação</span>
         <h1>
           <span class="titulo-linha"><span style="--d:100ms">Bem-vindo à</span></span>
-          <span class="titulo-linha"><span style="--d:250ms"><span class="destaque-2">Bem</span><span class="destaque">Bem</span></span></span>
+          <span style="display:block"><span><span class="destaque-2" data-letras>Bem</span><span class="destaque" data-letras>Bem</span></span></span>
         </h1>
         <p class="hero__slogan" data-reveal="up">Sua ideia ganha vida no digital.</p>
         <p data-reveal="up" style="--d:120ms">Eu sou o Lizandro, tenho 16 anos e crio sites, sistemas e aplicativos para quem quer mostrar o seu negócio ou projeto para o mundo.</p>
@@ -46,20 +47,31 @@
         </div>
         <div class="botoes" data-reveal="up" style="--d:280ms">
           <a class="btn" href="projetos.html">Ver projetos <i data-lucide="arrow-right"></i></a>
-          <a class="btn btn--verde" href="contato.html">Entrar em contato <i data-lucide="send"></i></a>
+          <a class="btn btn--indigo" href="contato.html">Entrar em contato <i data-lucide="send"></i></a>
         </div>
       </div>
 
       <div class="hero__visual" data-reveal="zoom" style="--d:200ms">
+        <!-- Selo com texto girando -->
+        <div class="selo-giro" aria-hidden="true">
+          <svg viewBox="0 0 160 160">
+            <defs><path id="circulo" d="M80,80 m-62,0 a62,62 0 1,1 124,0 a62,62 0 1,1 -124,0"/></defs>
+            <text><textPath href="#circulo">Tecnologia • Inovação • BemBem •</textPath></text>
+          </svg>
+          <span class="selo-giro__centro"><i data-lucide="code-xml"></i></span>
+        </div>
         <div class="card hero__cartao tilt">
           <img src="assets/img/logo.webp" alt="Logo BemBem: letra B com o símbolo de código e um cursor" width="290" height="236">
+          <span class="hero__chip hero__chip--1"><i data-lucide="smartphone"></i> Feito para o celular</span>
+          <span class="hero__chip hero__chip--2"><i data-lucide="zap"></i> Rápido e moderno</span>
+          <span class="hero__chip hero__chip--3"><i data-lucide="palette"></i> Do seu jeito</span>
         </div>
-        <span class="hero__chip hero__chip--1"><i data-lucide="smartphone"></i> Feito para o celular</span>
-        <span class="hero__chip hero__chip--2"><i data-lucide="zap"></i> Rápido e moderno</span>
-        <span class="hero__chip hero__chip--3"><i data-lucide="palette"></i> Do seu jeito</span>
       </div>
     </div>
   </section>
+
+  <!-- Faixa de palavras correndo (edite as palavras separadas por |) -->
+  <div class="marquee" data-marquee="Sites|Sistemas|Aplicativos|Do seu jeito|Sua ideia ganha vida no digital"></div>
 
   <!-- PARA QUEM É -->
   <section class="secao secao--alt">
@@ -72,33 +84,33 @@
 
       <!-- Para adicionar um público, copie um bloco <article> -->
       <div class="grade grade--3" data-stagger>
-        <article class="card tilt publico" data-reveal="up">
+        <article class="card card--varre tilt publico" data-reveal="up">
           <div class="icone-caixa"><i data-lucide="store"></i></div>
           <h3>Loja própria</h3>
           <p>Catálogo bonito e pedidos direto no WhatsApp.</p>
         </article>
-        <article class="card tilt publico" data-reveal="up">
-          <div class="icone-caixa icone-caixa--vinho"><i data-lucide="sparkles"></i></div>
+        <article class="card card--varre tilt publico" data-reveal="up">
+          <div class="icone-caixa icone-caixa--laranja"><i data-lucide="sparkles"></i></div>
           <h3>Manicure e salão</h3>
           <p>Serviços, preços, fotos e agendamento fácil.</p>
         </article>
-        <article class="card tilt publico" data-reveal="up">
+        <article class="card card--varre tilt publico" data-reveal="up">
           <div class="icone-caixa"><i data-lucide="wrench"></i></div>
           <h3>Oficina</h3>
           <p>Seus serviços, endereço e horários sempre à mão.</p>
         </article>
-        <article class="card tilt publico" data-reveal="up">
-          <div class="icone-caixa icone-caixa--vinho"><i data-lucide="building-2"></i></div>
+        <article class="card card--varre tilt publico" data-reveal="up">
+          <div class="icone-caixa icone-caixa--laranja"><i data-lucide="building-2"></i></div>
           <h3>Escritório</h3>
           <p>Uma presença profissional que passa confiança.</p>
         </article>
-        <article class="card tilt publico" data-reveal="up">
+        <article class="card card--varre tilt publico" data-reveal="up">
           <div class="icone-caixa"><i data-lucide="rocket"></i></div>
           <h3>Microempreendedor</h3>
           <p>Quem vende algum produto e quer ser encontrado.</p>
         </article>
-        <article class="card tilt publico" data-reveal="up">
-          <div class="icone-caixa icone-caixa--vinho"><i data-lucide="lightbulb"></i></div>
+        <article class="card card--varre tilt publico" data-reveal="up">
+          <div class="icone-caixa icone-caixa--laranja"><i data-lucide="lightbulb"></i></div>
           <h3>Projeto pessoal</h3>
           <p>Tem uma ideia? A gente coloca ela no ar.</p>
         </article>

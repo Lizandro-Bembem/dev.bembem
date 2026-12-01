@@ -66,7 +66,7 @@
     parabens.classList.add("visivel");
     BEMBEM.mascoteDiz("comemorando", BEMBEM.mascote.comemorando, 5000);
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const cores = ["#7B1726", "#1B4A42", "#F3D3AE", "#FBF5EC", "#5a0f1b"];
+    const cores = ["#7B1726", "#261A66", "#F3D3AE", "#FFFFFF", "#5a0f1b"];
     const origem = fases[fases.length - 1].querySelector(".fase__icone").getBoundingClientRect();
     for (let i = 0; i < 70; i++) {
       const c = document.createElement("span");

@@ -31,7 +31,7 @@
           <div class="botoes">
             ${p.url
               ? `<button class="btn" type="button" data-cheia="${i}"><i data-lucide="maximize-2"></i> Ver em tela cheia</button>`
-              : `<a class="btn btn--verde" href="contato.html">Quero um assim <i data-lucide="arrow-right"></i></a>`}
+              : `<a class="btn btn--indigo" href="contato.html">Quero um assim <i data-lucide="arrow-right"></i></a>`}
           </div>
         </div>
       </article>`;
