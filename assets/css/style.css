@@ -508,10 +508,6 @@ html.abrindo::before { content: ""; position: fixed; inset: 0; z-index: 101; bac
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px; padding: 0; list-style: none; }
 .tags li { font-size: .78rem; font-weight: 600; padding: 4px 10px; border-radius: 99px; background: var(--bg-alt); border: 1px solid var(--linha); }
 .projeto__titulo { font-size: 1.5rem; }
-.acesso { display: grid; gap: 4px; margin: 0 0 18px; padding: 12px 14px; border-radius: 14px; background: var(--bg-alt); border: 1px dashed var(--linha); font-size: .9rem; }
-.acesso strong { display: inline-flex; align-items: center; gap: 6px; }
-.acesso code { font-weight: 700; user-select: all; }
-.acesso small { opacity: .75; }
 /* Janela sempre na coluna larga, mesmo quando troca de lado */
 @media (min-width: 900px) { .projeto { grid-template-columns: 1.5fr 1fr; padding: 22px; } .projeto:nth-child(even) { grid-template-columns: 1fr 1.5fr; } .projeto:nth-child(even) .janela { order: 2; } }
 /* Celular: cartões de projeto mais enxutos */
