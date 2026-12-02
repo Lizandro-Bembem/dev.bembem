@@ -168,14 +168,19 @@ body.saindo main, body.saindo .rodape { animation: paginaSai .35s var(--ease) fo
 .tema-btn .sol { display: none; }
 [data-theme="dark"] .tema-btn .sol { display: block; }
 [data-theme="dark"] .tema-btn .lua { display: none; }
-/* Voltar para a página anterior (aparece só quando há uma) */
-.voltar-btn { width: auto; padding: 0 14px 0 10px; display: inline-flex; gap: 6px; border-radius: 99px; font-weight: 600; font-size: .88rem; flex-shrink: 0; }
+/* Voltar para a página anterior (aparece só quando há uma): só a seta, discreta,
+   logo antes do "Início" no computador; no celular fica antes do botão de tema */
+.voltar-btn {
+  margin-left: auto; width: 36px; height: 36px; flex-shrink: 0; display: grid; place-items: center;
+  padding: 0; border: 0; border-radius: 50%; background: none; color: var(--texto-suave);
+  transition: color .2s, background-color .2s, transform .3s var(--ease);
+}
 .voltar-btn[hidden] { display: none; }
-.voltar-btn:hover { transform: translateX(-3px); }
-.voltar-btn svg { width: 18px; height: 18px; }
+.voltar-btn:hover { color: var(--texto); background: var(--bg-alt); transform: translateX(-2px); }
+.voltar-btn svg { width: 20px; height: 20px; }
+.voltar-btn:not([hidden]) + .menu { margin-left: 2px; }
 @media (max-width: 900px) {
-  .voltar-btn { width: 38px; height: 38px; padding: 0; justify-content: center; }
-  .voltar-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .voltar-btn:not([hidden]) ~ .tema-btn { margin-left: 0; }
 }
 .menu-btn { display: none; }
 .menu-btn span { display: block; width: 20px; height: 2px; background: currentColor; border-radius: 2px; transition: transform .35s var(--ease), opacity .2s; }
@@ -298,13 +303,7 @@ body.saindo main, body.saindo .rodape { animation: paginaSai .35s var(--ease) fo
 .mascote {
   position: fixed; left: 8px; bottom: 0; z-index: 60; width: 120px;
   pointer-events: none; transition: transform .6s var(--ease);
-  transform-origin: 0 100%; /* "translate", "scale" e "rotate" vêm do passeio (main.js) */
 }
-/* Do lado direito da tela ele vira para a esquerda e o balão troca de lado */
-.mascote__corpo { transition: scale .5s var(--ease); }
-.mascote--direita .mascote__corpo { scale: -1 1; }
-.mascote--direita .mascote__balao { left: auto; right: 70px; border-radius: 18px 18px 4px 18px; transform-origin: 100% 100%; }
-.mascote--direita .mascote__min { left: auto; right: 4px; }
 .mascote__corpo {
   pointer-events: auto; cursor: pointer; border: 0; background: none; padding: 0; display: block;
   transform-origin: 50% 100%; animation: respirar 3.6s ease-in-out infinite;
@@ -355,7 +354,6 @@ body.saindo main, body.saindo .rodape { animation: paginaSai .35s var(--ease) fo
   .mascote { left: 18px; }
   .mascote__img { height: 250px; }
   .mascote__balao { left: 110px; bottom: 220px; font-size: .98rem; max-width: 270px; }
-  .mascote--direita .mascote__balao { left: auto; right: 110px; }
   .mascote__min { bottom: 230px; }
 }
 
@@ -411,6 +409,8 @@ body.saindo main, body.saindo .rodape { animation: paginaSai .35s var(--ease) fo
   transition: clip-path .9s var(--ease); clip-path: circle(150% at 50% 50%);
 }
 .splash.saindo { clip-path: circle(0% at 50% 50%); }
+/* capa branca (mesma cor da abertura) enquanto o script da abertura carrega */
+html.abrindo::before { content: ""; position: fixed; inset: 0; z-index: 101; background: var(--branco); }
 .splash__logo { width: min(260px, 64vw); animation: logoEntra 1.1s var(--ease) both; }
 .splash__titulo { color: var(--indigo); font-size: clamp(1.4rem, 5vw, 2rem); font-weight: 800; margin: 0; animation: sobe .8s var(--ease) .7s both; }
 .splash__slogan { color: var(--laranja-escuro); font-weight: 600; margin: 0; animation: sobe .8s var(--ease) .95s both; }

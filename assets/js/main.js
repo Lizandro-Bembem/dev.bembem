@@ -53,13 +53,13 @@
   cabecalho.className = "cabecalho";
   cabecalho.innerHTML = `
     <div class="container">
-      <button class="icone-btn voltar-btn" type="button" aria-label="Voltar para a página anterior" hidden>
-        <i data-lucide="arrow-left"></i><span>Voltar</span>
-      </button>
       <a class="marca" href="index.html" aria-label="${C.marca} Dev - início">
         <span class="marca__simbolo"><img src="assets/img/simbolo.webp" alt="" width="34" height="33"></span>
         <span><b>${C.marca}</b> <b>Dev</b></span>
       </a>
+      <button class="voltar-btn" type="button" aria-label="Voltar para a página anterior" title="Voltar" hidden>
+        <i data-lucide="arrow-left"></i>
+      </button>
       <nav class="menu" id="menu" aria-label="Menu principal">
         <ul>${C.menu.map(([href, texto, icone], i) => `
           <li style="--i:${i}"><a href="${href}"${href === arquivoAtual ? ' aria-current="page"' : ""}>
@@ -100,7 +100,6 @@
     const aberto = document.body.classList.toggle("menu-aberto");
     menuBtn.setAttribute("aria-expanded", aberto);
     menuBtn.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu");
-    acordarMascote();
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && document.body.classList.contains("menu-aberto")) menuBtn.click(); });
   addEventListener("scroll", () => cabecalho.classList.toggle("rolou", scrollY > 10), { passive: true });
@@ -318,68 +317,15 @@
   });
   balao.addEventListener("click", () => balao.classList.remove("visivel"));
 
-  /* ---------- MASCOTE: APRESENTAÇÃO E CANTO FIXO ----------
-     Ele fica parado no canto inferior esquerdo. Só se move uma vez:
-     na abertura do site, sai do lado do título e volta ao canto com suavidade. */
-  const limite = (v, a, b) => Math.min(Math.max(v, a), b);
-  let pos = null, animando = false, apresentando = false;
-
-  function alvoMascote() {
-    const largura = document.documentElement.clientWidth;
-    const margem = parseFloat(getComputedStyle(mascote).left);
-    const w = foto.offsetWidth, h = foto.offsetHeight;
-    const topo = cabecalho.getBoundingClientRect().bottom + 12;
-    if (apresentando) {
-      // ao lado de "Bem-vindo ao Bembem Dev"
-      const titulo = document.querySelector(".hero h1");
-      const r = titulo.getBoundingClientRect();
-      let direita = 0;
-      titulo.querySelectorAll(".titulo-linha > span, .ch").forEach((el) => { direita = Math.max(direita, el.getBoundingClientRect().right); });
-      const s = limite((largura - direita - 16 - margem) / w, .55, 1);
-      const x = Math.min(direita + 16, largura - margem - w * s);
-      const base = Math.max(r.top + r.height / 2 + (h * s) / 2, topo + h * s);
-      return { x: x - margem, y: base - innerHeight, s };
-    }
-    return { x: 0, y: 0, s: 1 }; // canto de sempre
-  }
-
-  function moverMascote() {
-    const alvo = alvoMascote();
-    pos = pos || { ...alvo };
-    const dx = alvo.x - pos.x;
-    pos.x += dx * .085;
-    pos.y += (alvo.y - pos.y) * .085;
-    pos.s += (alvo.s - pos.s) * .085;
-    mascote.style.translate = `${pos.x.toFixed(1)}px ${pos.y.toFixed(1)}px`;
-    mascote.style.scale = pos.s.toFixed(3);
-    mascote.style.rotate = `${limite(dx * .03, -9, 9).toFixed(2)}deg`; // inclina na direção em que anda
-    const meio = pos.x + parseFloat(getComputedStyle(mascote).left) + (foto.offsetWidth * pos.s) / 2;
-    mascote.classList.toggle("mascote--direita", meio > document.documentElement.clientWidth / 2);
-    if (apresentando || Math.abs(dx) + Math.abs(alvo.y - pos.y) + Math.abs(alvo.s - pos.s) * 100 > .4) requestAnimationFrame(moverMascote);
-    else animando = false;
-  }
-  const acordarMascote = () => { if (!reduzMovimento && !animando) { animando = true; requestAnimationFrame(moverMascote); } };
-  addEventListener("resize", acordarMascote);
-
   function minimizar(sim) {
     document.body.classList.toggle("mascote-min", sim);
     guardar.salvar("bembem-mascote-min", sim);
-    acordarMascote();
   }
   mascote.querySelector(".mascote__min").addEventListener("click", () => minimizar(true));
   abrir.addEventListener("click", () => { minimizar(false); falar(M.voltar, 3500); });
 
   function iniciarMascote() {
     if (guardar.ler("bembem-mascote-min", false)) { document.body.classList.add("mascote-min"); return; }
-    // na abertura do site ele se apresenta ao lado do título e depois volta ao canto
-    let apresentou = true;
-    try { apresentou = sessionStorage.getItem("bembem-apresentou"); sessionStorage.setItem("bembem-apresentou", "1"); } catch {}
-    if (pagina === "inicio" && !apresentou && !reduzMovimento && scrollY < 120 && document.querySelector(".hero h1")) {
-      apresentando = true;
-      pos = null;
-      setTimeout(() => { apresentando = false; }, 4600);
-    }
-    acordarMascote();
     mascote.classList.add("entrando");
     setTimeout(() => falar(falaBase), reduzMovimento ? 0 : 900);
   }
@@ -428,7 +374,8 @@
     let viu = false;
     try { viu = sessionStorage.getItem("bembem-abertura"); sessionStorage.setItem("bembem-abertura", "1"); } catch {}
     const seguir = () => perguntarNome(iniciarMascote);
-    if (pagina !== "inicio" || viu || reduzMovimento) return seguir();
+    const tirarCapa = () => document.documentElement.classList.remove("abrindo"); // capa branca do <head> do index
+    if (pagina !== "inicio" || viu || reduzMovimento) { tirarCapa(); return seguir(); }
     const splash = document.createElement("div");
     splash.className = "splash";
     splash.setAttribute("aria-hidden", "true");
@@ -438,6 +385,7 @@
       <p class="splash__slogan">${C.slogan}</p>
       <div class="splash__barra"></div>`;
     document.body.append(splash);
+    tirarCapa(); // a abertura já cobre a tela
     document.documentElement.style.overflow = "hidden";
     const fechar = () => {
       if (splash.classList.contains("saindo")) return;
@@ -462,7 +410,6 @@
       if (!el) return;
       new IntersectionObserver(([it]) => {
         document.body.classList.toggle(classe, it.isIntersecting);
-        acordarMascote();
       }).observe(el);
     });
   }

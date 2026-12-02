@@ -19,6 +19,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <!-- Tema salvo (antes de desenhar a página, para não piscar) -->
   <script>try{var t=JSON.parse(localStorage.getItem("bembem-tema"))}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
+  <!-- 1ª visita da sessão: capa branca até a abertura (splash) entrar, para a página não piscar antes dela -->
+  <script>try{if(!sessionStorage.getItem("bembem-abertura")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("abrindo");setTimeout(function(){document.documentElement.classList.remove("abrindo")},5000)}}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
