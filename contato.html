@@ -17,7 +17,7 @@
   <script>try{var t=JSON.parse(localStorage.getItem("bembem-tema"))}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
   <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
   <script defer src="assets/js/config.js"></script>
@@ -40,6 +40,7 @@
         <div class="chat__topo">
           <span class="chat__avatar"><img src="assets/img/mascote/notebook.webp" alt="" width="44" height="60"></span>
           <div class="chat__quem"><strong>Assistente Bembem Dev</strong><span>online agora</span></div>
+          <button class="chat__anterior" type="button" id="anterior" disabled><i data-lucide="arrow-left"></i> Anterior</button>
           <button class="icone-btn chat__recomecar" type="button" id="recomecar" aria-label="Recomeçar conversa"><i data-lucide="rotate-ccw"></i></button>
         </div>
         <div class="chat__msgs" id="msgs" role="log" aria-live="polite"></div>

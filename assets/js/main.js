@@ -53,6 +53,9 @@
   cabecalho.className = "cabecalho";
   cabecalho.innerHTML = `
     <div class="container">
+      <button class="icone-btn voltar-btn" type="button" aria-label="Voltar para a página anterior" hidden>
+        <i data-lucide="arrow-left"></i><span>Voltar</span>
+      </button>
       <a class="marca" href="index.html" aria-label="${C.marca} Dev - início">
         <span class="marca__simbolo"><img src="assets/img/simbolo.webp" alt="" width="34" height="33"></span>
         <span><b>${C.marca}</b> <b>Dev</b></span>
@@ -73,6 +76,25 @@
   document.body.prepend(cabecalho);
 
   cabecalho.querySelector(".tema-btn").addEventListener("click", alternarTema);
+
+  /* ---------- VOLTAR (página anterior do site) ----------
+     Aparece quando o visitante chegou por outra página do site. Usa o
+     histórico do navegador, que devolve a página como estava (cache). */
+  const paginaAnterior = (() => {
+    try {
+      const u = new URL(document.referrer);
+      return u.origin === location.origin && u.pathname !== location.pathname ? u.href : "";
+    } catch { return ""; }
+  })();
+  const voltarBtn = cabecalho.querySelector(".voltar-btn");
+  if (paginaAnterior) {
+    voltarBtn.hidden = false;
+    voltarBtn.addEventListener("click", () => {
+      document.body.classList.add("saindo");
+      // aba aberta direto nesta página (sem histórico): vai pelo endereço
+      setTimeout(() => (history.length > 1 ? history.back() : location.assign(paginaAnterior)), reduzMovimento ? 0 : 300);
+    });
+  }
   const menuBtn = cabecalho.querySelector(".menu-btn");
   menuBtn.addEventListener("click", () => {
     const aberto = document.body.classList.toggle("menu-aberto");
@@ -296,13 +318,9 @@
   });
   balao.addEventListener("click", () => balao.classList.remove("visivel"));
 
-  /* ---------- MASCOTE PASSEIA PELA TELA ----------
-     A rolagem da página escolhe um ponto da ROTA (cantos ligados em diagonal).
-     Ele fica parado em cada canto e só atravessa no meio de cada trecho,
-     para não ficar no meio do texto. O movimento segue o alvo com suavidade. */
-  const ROTA = [[0, 1], [1, .45], [0, .12], [1, .45], [0, 1]]; // [x, y]: 0 = esquerda/topo, 1 = direita/base
-  const passeia = !reduzMovimento && pagina !== "contato";
-  const suave = (t) => t * t * (3 - 2 * t);
+  /* ---------- MASCOTE: APRESENTAÇÃO E CANTO FIXO ----------
+     Ele fica parado no canto inferior esquerdo. Só se move uma vez:
+     na abertura do site, sai do lado do título e volta ao canto com suavidade. */
   const limite = (v, a, b) => Math.min(Math.max(v, a), b);
   let pos = null, animando = false, apresentando = false;
 
@@ -322,15 +340,7 @@
       const base = Math.max(r.top + r.height / 2 + (h * s) / 2, topo + h * s);
       return { x: x - margem, y: base - innerHeight, s };
     }
-    const fora = document.body.matches(".mascote-min, .rodape-visivel, .chat-visivel, .menu-aberto");
-    const max = document.documentElement.scrollHeight - innerHeight;
-    const p = passeia && !fora && max > 0 ? limite(scrollY / max, 0, 1) * (ROTA.length - 1) : 0;
-    const i = Math.min(Math.floor(p), ROTA.length - 2);
-    const t = suave(limite((p - i - .3) / .4, 0, 1));
-    const fx = ROTA[i][0] + (ROTA[i + 1][0] - ROTA[i][0]) * t;
-    const fy = ROTA[i][1] + (ROTA[i + 1][1] - ROTA[i][1]) * t;
-    const s = largura < 760 ? 1 - .22 * Math.min((1 - fy) * 3, 1) : 1; // no celular fica menor longe do canto
-    return { x: fx * (largura - 2 * margem - w * s), y: -(1 - fy) * (innerHeight - topo - h * s), s };
+    return { x: 0, y: 0, s: 1 }; // canto de sempre
   }
 
   function moverMascote() {
@@ -349,7 +359,6 @@
     else animando = false;
   }
   const acordarMascote = () => { if (!reduzMovimento && !animando) { animando = true; requestAnimationFrame(moverMascote); } };
-  addEventListener("scroll", acordarMascote, { passive: true });
   addEventListener("resize", acordarMascote);
 
   function minimizar(sim) {

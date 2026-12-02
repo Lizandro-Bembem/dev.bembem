@@ -12,6 +12,7 @@
   const SEM_COR = "Ainda não sei";
   const UM_MES = "Em até 1 mês";
   const OUTRO_NICHO = "Outro nicho";
+  const PROGRESSO = "bembem-chat"; // conversa guardada na aba (sessionStorage)
   const primeiro = (n) => n.split(" ")[0];
 
   /* Serviço escolhido no botão "Quero esse" (servicos.html → contato.html?servico=...) */
@@ -27,8 +28,9 @@
      texto:     placeholder do campo (pergunta de escrever)
      opcoes:    botões de escolha única
      multi:     botões de escolha múltipla + botão "Enviar"
-     catalogo:  botão que abre um catálogo ("nichos" ou "cores")
-     sugestoes: atalhos clicáveis junto do campo ou do catálogo
+     catalogo:  botão que abre o catálogo de nichos
+     paleta:    escolha de 3 cores principais + 1 opcional
+     sugestoes: atalhos clicáveis junto do campo, do catálogo ou da paleta
      info:      só mostra uma informação e segue
      pular:     quando a pergunta não precisa ser feita */
   const ola = () => `${r.nomeNovo ? "Prazer" : "Oi"}, ${primeiro(r.nome)}! Eu sou o assistente do Bembem Dev.`;
@@ -36,12 +38,12 @@
     { chave: "nome", texto: "Seu nome", pular: () => !!r.nome,
       pergunta: () => (servico ? `Oi! Vi que você escolheu o serviço "${servico.titulo}". Qual é o seu nome?` : "Oi! Qual é o seu nome?") },
     { chave: "servico", info: true, pular: () => !servico, pergunta: () => `${ola()} Já anotei o serviço que você escolheu:` },
-    { chave: "nicho", catalogo: "nichos", pular: () => !!servico, pergunta: () => `${ola()} Qual é o seu nicho?` },
+    { chave: "nicho", catalogo: true, pular: () => !!servico, pergunta: () => `${ola()} Qual é o seu nicho?` },
     { chave: "tipos", multi: ["Site", "Aplicativo", "Sistema"], pular: () => !!servico, pergunta: () => "E o que você precisa? Pode escolher mais de um." },
     { chave: "prazo", opcoes: ["O quanto antes", UM_MES, "Sem pressa"],
       pergunta: () => (servico ? "Qual prazo você deseja para o projeto?" : "Para quando você precisa?") },
-    { chave: "cor", catalogo: "cores", sugestoes: [SEM_COR],
-      pergunta: () => (servico ? "Quais cores você imagina para o projeto?" : "Quais cores você imagina para o seu projeto?") },
+    { chave: "cor", paleta: true, sugestoes: [SEM_COR],
+      pergunta: () => `Quais cores você imagina para ${servico ? "o" : "o seu"} projeto? Escolha 3 cores principais e, se quiser, mais 1 opcional.` },
     { chave: "detalhes", texto: "Escreva aqui", sugestoes: [SEM_DETALHES], pergunta: () => "Deseja adicionar alguma sugestão ou informação?" },
   ];
 
@@ -49,6 +51,7 @@
   // 5h-11h59 bom dia | 12h-17h59 boa tarde | 18h-4h59 boa noite
   const saudacao = (h) => (h >= 5 && h < 12 ? "bom dia" : h >= 12 && h < 18 ? "boa tarde" : "boa noite");
   const juntar = (xs) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} e ${xs[xs.length - 1]}` : xs[0]);
+  const nomeCor = (c) => `${c.nome} (${c.hex})`;
   function mensagem(r, h = new Date().getHours()) {
     const oQue = /pessoal/i.test(r.nicho || "") ? "o meu projeto" : "o meu negócio";
     const pedido = r.servico
@@ -62,20 +65,26 @@
       linhas.push(`• Nicho: ${r.nicho}`, `• Serviços: ${r.tipos.join(", ")}`);
     }
     linhas.push(`• Prazo: ${r.prazo}`);
-    if (r.periodo) linhas.push(`• Período: ${r.periodo}`);
-    linhas.push(`• Cor: ${r.cor}`);
+    if (r.prazo === UM_MES && r.periodo) linhas.push(`• Período: ${r.periodo}`);
+    if (r.cor === SEM_COR || !r.paleta) linhas.push(`• Cores: ${SEM_COR}`);
+    else {
+      linhas.push(`• Cores principais: ${r.paleta.slice(0, 3).map(nomeCor).join(", ")}`);
+      if (r.paleta[3]) linhas.push(`• Cor opcional: ${nomeCor(r.paleta[3])}`);
+    }
     if (r.detalhes && r.detalhes !== SEM_DETALHES) linhas.push(`• Sugestões: ${r.detalhes}`);
     return linhas.join("\n");
   }
   const dataBR = (iso) => iso.split("-").reverse().join("/");
 
   // autoteste rápido (aparece no console se algo quebrar)
+  const azul = { nome: "Azul-marinho", hex: "#000080" }, branco = { nome: "Branco", hex: "#FFFFFF" }, laranja = { nome: "Laranja", hex: "#FFA500" };
   console.assert(saudacao(4) === "boa noite" && saudacao(5) === "bom dia" && saudacao(11) === "bom dia"
     && saudacao(12) === "boa tarde" && saudacao(17) === "boa tarde" && saudacao(18) === "boa noite" && saudacao(0) === "boa noite", "saudação errada");
-  console.assert(mensagem({ nome: "Ana Lima", nicho: "Barbearia", tipos: ["Site", "Aplicativo", "Sistema"], prazo: UM_MES, periodo: "05/12/2026 até 20/12/2026", cor: "Azul-marinho (#000080)", detalhes: SEM_DETALHES }, 9)
-    === "Oi, Lizandro, bom dia! Me chamo Ana Lima e queria criar um site, um aplicativo e um sistema para o meu negócio.\n\n• Nicho: Barbearia\n• Serviços: Site, Aplicativo, Sistema\n• Prazo: Em até 1 mês\n• Período: 05/12/2026 até 20/12/2026\n• Cor: Azul-marinho (#000080)", "mensagem errada");
-  console.assert(mensagem({ nome: "Bia", servico: { titulo: "Loja", itens: ["Catálogo", "Preços"] }, prazo: "Sem pressa", cor: SEM_COR, detalhes: "Quero logo" }, 14)
-    === "Oi, Lizandro, boa tarde! Me chamo Bia e tenho interesse no serviço \"Loja\".\n\n• Serviço: Loja\n• Inclui: Catálogo, Preços\n• Prazo: Sem pressa\n• Cor: Ainda não sei\n• Sugestões: Quero logo", "mensagem do serviço errada");
+  console.assert(mensagem({ nome: "Ana Lima", nicho: "Barbearia", tipos: ["Site", "Aplicativo", "Sistema"], prazo: UM_MES, periodo: "05/12/2026 até 20/12/2026", cor: "paleta", paleta: [azul, branco, laranja, null], detalhes: SEM_DETALHES }, 9)
+    === "Oi, Lizandro, bom dia! Me chamo Ana Lima e queria criar um site, um aplicativo e um sistema para o meu negócio.\n\n• Nicho: Barbearia\n• Serviços: Site, Aplicativo, Sistema\n• Prazo: Em até 1 mês\n• Período: 05/12/2026 até 20/12/2026\n• Cores principais: Azul-marinho (#000080), Branco (#FFFFFF), Laranja (#FFA500)", "mensagem errada");
+  console.assert(mensagem({ nome: "Bia", servico: { titulo: "Loja", itens: ["Catálogo", "Preços"] }, prazo: "Sem pressa", periodo: "antigo", cor: SEM_COR, paleta: [azul, branco, laranja, azul], detalhes: "Quero logo" }, 14)
+    === "Oi, Lizandro, boa tarde! Me chamo Bia e tenho interesse no serviço \"Loja\".\n\n• Serviço: Loja\n• Inclui: Catálogo, Preços\n• Prazo: Sem pressa\n• Cores: Ainda não sei\n• Sugestões: Quero logo", "mensagem do serviço errada");
+  console.assert(mensagem({ nome: "Cai", nicho: "Blog", tipos: ["Site"], prazo: "Sem pressa", cor: "paleta", paleta: [azul, branco, laranja, azul] }, 20).endsWith("• Cor opcional: Azul-marinho (#000080)"), "cor opcional errada");
   console.assert(dataBR("2026-12-05") === "05/12/2026", "data errada");
 
   /* ---------- TELA DO CHAT ---------- */
@@ -84,8 +93,10 @@
   const opcoes = document.getElementById("opcoes");
   const entrada = document.getElementById("entrada");
   const campo = document.getElementById("resposta");
+  const anteriorBtn = document.getElementById("anterior");
   const lento = !matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let r, passo, conversa = 0;
+  // historico: perguntas já feitas, com quantas mensagens havia antes de cada uma (para o "Anterior")
+  let r, passo, historico = [], conversa = 0;
 
   const rolar = () => msgs.scrollTo({ top: msgs.scrollHeight, behavior: lento ? "smooth" : "auto" });
 
@@ -106,7 +117,7 @@
     digitando.innerHTML = "<i></i><i></i><i></i>";
     digitando.setAttribute("aria-label", "Digitando");
     return new Promise((ok) => setTimeout(() => {
-      if (id !== conversa) return digitando.remove(); // recomeçou no meio
+      if (id !== conversa) return digitando.remove(); // recomeçou ou voltou no meio
       digitando.classList.remove("chat__msg--digitando");
       digitando.removeAttribute("aria-label");
       digitando.textContent = texto;
@@ -125,13 +136,15 @@
     return b;
   }
 
-  const mostrarOpcoes = (lista, aoClicar) => lista.forEach((t) => botao(t, "chat__opcao", () => aoClicar(t)));
+  // a resposta dada antes (ao voltar com "Anterior") fica marcada
+  const mostrarOpcoes = (lista, aoClicar, atual) =>
+    lista.forEach((t) => botao(t, `chat__opcao${t === atual ? " chat__opcao--atual" : ""}`, () => aoClicar(t)));
   const escolherPrazo = (t) => (t === UM_MES ? pedirDatas() : responder(t));
 
-  function mostrarCampo(placeholder) {
+  function mostrarCampo(placeholder, valor = "") {
     entrada.hidden = false;
     campo.placeholder = placeholder;
-    campo.value = "";
+    campo.value = valor;
     // no celular não foca sozinho, para o teclado não pular na cara da pessoa
     if (matchMedia("(pointer: fine)").matches) campo.focus({ preventScroll: true });
   }
@@ -142,34 +155,68 @@
     fecharCatalogo();
   }
 
-  function perguntar() {
-    while (passo < PASSOS.length && PASSOS[passo].pular?.()) passo++;
+  /* ---------- PROGRESSO (Anterior + guardar ao trocar de página) ---------- */
+  function marcarEtapa(extra) {
+    historico.push({ passo, marca: msgs.children.length, ...extra });
+    anteriorBtn.disabled = historico.length < 2;
+    try {
+      sessionStorage.setItem(PROGRESSO, JSON.stringify({ servico: servico?.titulo || "", r: { ...r, servico: null }, historico, html: msgs.innerHTML }));
+    } catch {}
+  }
+
+  // volta para a etapa marcada no topo do histórico, apagando as mensagens depois dela
+  function reabrirUltima() {
+    const { passo: alvo, marca, outro } = historico.pop();
+    conversa++; // cancela falas que ainda estavam "digitando"
+    while (msgs.children.length > marca) msgs.lastChild.remove();
+    passo = alvo;
+    outro ? pedirOutroNicho() : perguntar(true);
+  }
+
+  // "Outro nicho": a pessoa escreve o nicho no campo
+  function pedirOutroNicho() {
+    limpar();
+    marcarEtapa({ outro: true }); // "Anterior" daqui volta para o catálogo
+    assistente("Sem problema! Escreva aqui qual é o seu nicho.").then(() => mostrarCampo("Ex.: loja de bolos de pote", r.nicho || ""));
+  }
+
+  function voltar() {
+    if (historico.length < 2) return;
+    historico.pop();
+    reabrirUltima();
+  }
+  anteriorBtn.addEventListener("click", voltar);
+
+  function perguntar(forcar) {
+    if (!forcar) while (passo < PASSOS.length && PASSOS[passo].pular?.()) passo++;
     if (passo >= PASSOS.length) return finalizar();
     const p = PASSOS[passo];
     limpar();
+    if (!p.info) marcarEtapa();
+    const antes = typeof r[p.chave] === "string" && !(p.sugestoes || []).includes(r[p.chave]) ? r[p.chave] : "";
     assistente(p.pergunta(r)).then(() => {
       if (p.info) {
         balao([`Serviço: ${servico.titulo}`, ...servico.itens.map((i) => `✓ ${i}`)].join("\n"), "resumo");
         passo++;
         return perguntar();
       }
-      if (p.opcoes) return mostrarOpcoes(p.opcoes, escolherPrazo);
+      if (p.opcoes) return mostrarOpcoes(p.opcoes, escolherPrazo, r[p.chave]);
       if (p.multi) return escolherVarios(p.multi);
+      if (p.paleta) { montarPaleta(); return mostrarOpcoes(p.sugestoes, responder, r[p.chave]); }
       if (p.catalogo) {
-        const nichos = p.catalogo === "nichos";
-        const b = botao(nichos ? "Ver catálogo de nichos" : "Ver catálogo de cores", "btn btn--bloco chat__catalogo-btn",
-          () => (nichos ? catalogoNichos(b) : catalogoCores(b)));
-        b.insertAdjacentHTML("afterbegin", `<i data-lucide="${nichos ? "layout-grid" : "palette"}"></i>`);
+        const b = botao("Ver catálogo de nichos", "btn btn--bloco chat__catalogo-btn", () => catalogoNichos(b));
+        b.insertAdjacentHTML("afterbegin", '<i data-lucide="layout-grid"></i>');
         C.icones();
-        return mostrarOpcoes(p.sugestoes || [], responder);
+        return;
       }
-      mostrarOpcoes(p.sugestoes || [], responder);
-      mostrarCampo(p.texto);
+      mostrarOpcoes(p.sugestoes || [], responder, r[p.chave]);
+      mostrarCampo(p.texto, antes);
     });
   }
 
   // texto = o que aparece no balão; valor = o que fica guardado (padrão: o próprio texto)
-  function responder(texto, valor = texto, cor) {
+  // cores = amostras mostradas no balão
+  function responder(texto, valor = texto, cores = []) {
     const p = PASSOS[passo];
     texto = texto.trim().replace(/[ \t]+/g, " ");
     if (!texto || (p.chave === "nome" && texto.length < 2)) {
@@ -178,7 +225,7 @@
       return;
     }
     const b = balao(texto, "eu");
-    if (cor) b.insertAdjacentHTML("afterbegin", `<span class="chat__amostra" style="background:${cor}"></span>`);
+    if (cores.length) b.insertAdjacentHTML("afterbegin", `<span class="chat__amostras">${cores.map((hex) => `<span class="chat__amostra" style="background:${hex}"></span>`).join("")}</span>`);
     r[p.chave] = typeof valor === "string" ? valor.trim().replace(/\s+/g, " ") : valor;
     if (p.chave === "nome") { C.salvarNome(r.nome); r.nomeNovo = true; }
     passo++;
@@ -190,29 +237,31 @@
 
   /* ---------- ESCOLHA MÚLTIPLA (Site, Aplicativo, Sistema) ---------- */
   function escolherVarios(lista) {
-    const marcados = new Set();
+    const marcados = new Set(Array.isArray(r.tipos) ? r.tipos : []);
     const enviar = botao("", "btn btn--bloco chat__mandar", () => {
       const escolhidos = lista.filter((t) => marcados.has(t));
       if (escolhidos.length) responder(escolhidos.join(", "), escolhidos);
     });
-    enviar.hidden = true;
+    const atualizar = () => {
+      enviar.hidden = !marcados.size;
+      enviar.innerHTML = `Enviar ${marcados.size > 1 ? `${marcados.size} opções` : "opção"} <i data-lucide="send-horizontal"></i>`;
+      C.icones();
+    };
     lista.forEach((t) => {
       const b = document.createElement("button");
       b.type = "button";
       b.className = "chat__opcao chat__opcao--marcar";
-      b.setAttribute("aria-pressed", "false");
+      b.setAttribute("aria-pressed", marcados.has(t));
       b.innerHTML = '<i data-lucide="check"></i><span></span>';
       b.querySelector("span").textContent = t;
       b.addEventListener("click", () => {
         marcados.has(t) ? marcados.delete(t) : marcados.add(t);
         b.setAttribute("aria-pressed", marcados.has(t));
-        enviar.hidden = !marcados.size;
-        enviar.innerHTML = `Enviar ${marcados.size > 1 ? `${marcados.size} opções` : "opção"} <i data-lucide="send-horizontal"></i>`;
-        C.icones();
+        atualizar();
       });
       opcoes.insertBefore(b, enviar);
     });
-    C.icones();
+    atualizar();
   }
 
   /* ---------- "EM ATÉ 1 MÊS": período com duas datas ---------- */
@@ -230,6 +279,7 @@
     C.icones();
     const ini = opcoes.querySelector("#data-ini"), fim = opcoes.querySelector("#data-fim");
     const aviso = opcoes.querySelector(".chat__aviso");
+    if (r.datas) { ini.value = r.datas[0]; fim.value = r.datas[1]; fim.min = r.datas[0]; } // escolhidas antes
     ini.addEventListener("change", () => {
       fim.min = ini.value || iso(hoje);
       if (fim.value && fim.value < ini.value) fim.value = "";
@@ -240,20 +290,90 @@
       if (!ini.value || !fim.value) return (aviso.textContent = "Escolha as duas datas.");
       if (ini.value < iso(hoje)) return (aviso.textContent = "A data inicial não pode ser no passado.");
       if (fim.value < ini.value) return (aviso.textContent = "A data final não pode ser antes da inicial.");
+      r.datas = [ini.value, fim.value];
       r.periodo = `${dataBR(ini.value)} até ${dataBR(fim.value)}`;
       responder(`${UM_MES}\nComeçando de: ${dataBR(ini.value)}\nAté o dia: ${dataBR(fim.value)}`, UM_MES);
     });
     opcoes.querySelector("#datas-voltar").addEventListener("click", () => {
       opcoes.innerHTML = "";
-      mostrarOpcoes(PASSOS[passo].opcoes, escolherPrazo);
+      mostrarOpcoes(PASSOS[passo].opcoes, escolherPrazo, r.prazo);
     });
     ini.focus({ preventScroll: true });
+  }
+
+  /* ---------- PALETA: 3 cores principais + 1 opcional ----------
+     Cada espaço abre o catálogo de cores; a pré-visualização mostra a
+     combinação num mini site. Dá para trocar qualquer cor antes de enviar. */
+  const ROTULOS = ["Cor 1", "Cor 2", "Cor 3", "Opcional"];
+  function montarPaleta() {
+    const paleta = Array.isArray(r.paleta) ? r.paleta.slice() : [null, null, null, null];
+    const caixa = document.createElement("div");
+    caixa.className = "paleta";
+    caixa.innerHTML = `
+      <div class="paleta__espacos"></div>
+      <div class="paleta__previa" aria-hidden="true">
+        <span class="paleta__barra"><i></i><i></i></span>
+        <span class="paleta__titulo"></span>
+        <span class="paleta__linha"></span><span class="paleta__linha paleta__linha--curta"></span>
+        <span class="paleta__botao"></span>
+        <span class="paleta__extra"></span>
+      </div>
+      <p class="paleta__dica" aria-live="polite"></p>
+      <button class="btn btn--bloco" type="button" disabled>Enviar cores <i data-lucide="send-horizontal"></i></button>`;
+    opcoes.prepend(caixa);
+    const espacos = caixa.querySelector(".paleta__espacos");
+    const previa = caixa.querySelector(".paleta__previa");
+    const dica = caixa.querySelector(".paleta__dica");
+    const enviar = caixa.querySelector(".btn");
+
+    function desenhar() {
+      espacos.innerHTML = "";
+      paleta.forEach((c, i) => {
+        const vaga = document.createElement("div");
+        vaga.className = `paleta__vaga${c ? " paleta__vaga--cheia" : ""}${i === 3 ? " paleta__vaga--opcional" : ""}`;
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "paleta__espaco";
+        b.setAttribute("aria-label", c ? `${ROTULOS[i]}: ${c.nome} ${c.hex}. Toque para trocar` : `Escolher ${ROTULOS[i].toLowerCase()}`);
+        b.innerHTML = `<span class="paleta__cor"${c ? ` style="background:${c.hex}"` : ""}>${c ? "" : '<i data-lucide="plus"></i>'}</span><small></small><span class="paleta__nome"></span>`;
+        b.querySelector("small").textContent = ROTULOS[i];
+        b.querySelector(".paleta__nome").textContent = c ? c.hex : "Escolher";
+        b.addEventListener("click", () => catalogoCores(b, (it) => { paleta[i] = { nome: it.rotulo, hex: it.sub }; desenhar(); }, c?.nome));
+        vaga.append(b);
+        if (c && i === 3) { // a opcional pode ser tirada
+          const tirar = document.createElement("button");
+          tirar.type = "button";
+          tirar.className = "paleta__tirar";
+          tirar.setAttribute("aria-label", "Remover a cor opcional");
+          tirar.innerHTML = '<i data-lucide="x"></i>';
+          tirar.addEventListener("click", () => { paleta[3] = null; desenhar(); });
+          vaga.append(tirar);
+        }
+        espacos.append(vaga);
+      });
+      paleta.forEach((c, i) => previa.style.setProperty(`--c${i + 1}`, c ? c.hex : ""));
+      previa.classList.toggle("paleta__previa--extra", !!paleta[3]);
+      const faltam = paleta.slice(0, 3).filter((c) => !c).length;
+      enviar.disabled = !!faltam;
+      dica.textContent = faltam ? `Escolha mais ${faltam} cor${faltam > 1 ? "es" : ""} principa${faltam > 1 ? "is" : "l"}. A 4ª é opcional.` : "Tudo certo! Toque numa cor para trocar ou envie.";
+      C.icones();
+    }
+
+    enviar.addEventListener("click", () => {
+      if (paleta.slice(0, 3).some((c) => !c)) return;
+      r.paleta = paleta.slice();
+      const usadas = paleta.filter(Boolean);
+      const texto = paleta.map((c, i) => (c ? `${ROTULOS[i]}: ${c.nome} — ${c.hex}` : "")).filter(Boolean).join("\n");
+      responder(texto, usadas.map(nomeCor).join(", "), usadas.map((c) => c.hex));
+    });
+    desenhar();
   }
 
   /* ---------- CATÁLOGO (janela dentro do chat, reutilizada por nichos e cores) ----------
      grupos: [{ nome?, itens: [{ rotulo, sub?, cor?, busca?, sempre? }] }]
      aoAbrir(item): clicar no item navega (ex.: família de cor) em vez de selecionar
-     aoEscolher(item): botão de baixo, com o item selecionado (só um por vez) */
+     aoEscolher(item): botão de baixo, com o item selecionado (só um por vez)
+     selecionado: rótulo que já vem marcado (resposta dada antes) */
   const normalizar = (t) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
   console.assert(normalizar("Sobrancelhas Ótica") === "sobrancelhas otica", "busca sem acento quebrou");
   let catalogoAberto = null;
@@ -286,7 +406,8 @@
     const lista = caixa.querySelector(".catalogo__lista");
     const confirmar = caixa.querySelector(".catalogo__base .btn");
     const busca = caixa.querySelector(".catalogo__busca input");
-    let escolhido = null;
+    let escolhido = o.selecionado ? o.grupos.flatMap((g) => g.itens).find((it) => it.rotulo === o.selecionado) || null : null;
+    if (escolhido && confirmar) { confirmar.disabled = false; confirmar.textContent = `${o.botao}: ${escolhido.rotulo}`; }
 
     function desenhar() {
       const q = busca ? normalizar(busca.value.trim()) : "";
@@ -336,7 +457,7 @@
     confirmar?.addEventListener("click", () => {
       if (!escolhido) return;
       const it = escolhido;
-      fecharCatalogo();
+      fecharCatalogo(true);
       o.aoEscolher(it);
     });
     caixa.querySelector(".catalogo__fechar").addEventListener("click", () => fecharCatalogo(true));
@@ -347,6 +468,7 @@
     chat.append(caixa);
     catalogoAberto = { caixa, origem: o.origem };
     C.icones();
+    caixa.querySelector('[aria-pressed="true"]')?.scrollIntoView({ block: "center" });
     // no celular não foca a busca (o teclado cobriria o catálogo)
     const foco = matchMedia("(pointer: fine)").matches && busca ? busca : caixa.querySelector(".catalogo__fechar");
     foco.focus({ preventScroll: true });
@@ -359,38 +481,44 @@
       busca: "Pesquisar nicho (ex.: barbearia)",
       vazio: `Nada encontrado. Escolha "${OUTRO_NICHO}" e escreva o seu.`,
       botao: "Escolher Nicho",
+      selecionado: r.nicho,
       grupos: [
         ...Object.entries(NICHOS).map(([nome, itens]) => ({ nome, itens: itens.map((rotulo) => ({ rotulo })) })),
         { nome: "Não encontrou?", itens: [{ rotulo: OUTRO_NICHO, sempre: true }] },
       ],
       aoEscolher: (it) => {
         if (it.rotulo !== OUTRO_NICHO) return responder(it.rotulo);
-        limpar();
-        assistente("Sem problema! Escreva aqui qual é o seu nicho.").then(() => mostrarCampo("Ex.: loja de bolos de pote"));
+        pedirOutroNicho();
       },
     });
   }
 
-  function catalogoCores(origem) {
+  // aoEscolher(item) recebe o tom escolhido; selecionado = nome do tom que já estava no espaço
+  function catalogoCores(origem, aoEscolher, selecionado) {
+    const familiaAtual = selecionado && Object.keys(CORES).find((f) => CORES[f].some(([n]) => n === selecionado));
+    const tons = (fam) => catalogo({
+      origem,
+      titulo: `Tons: ${fam}`,
+      voltar: () => catalogoCores(origem, aoEscolher),
+      botao: "Escolher cor",
+      selecionado,
+      grupos: [{ itens: CORES[fam].map(([rotulo, hex]) => ({ rotulo, sub: hex, cor: hex })) }],
+      aoEscolher,
+    });
+    if (familiaAtual) return tons(familiaAtual); // trocar uma cor já escolhida abre direto na família dela
     catalogo({
       origem,
       titulo: "Catálogo de cores",
       busca: "Pesquisar cor (ex.: marinho)",
-      grupos: [{ itens: Object.entries(CORES).map(([familia, tons]) => ({ rotulo: familia, cor: tons[0][1], sub: `${tons.length} tons`, busca: tons.map((t) => t[0]).join(" ") })) }],
-      aoAbrir: (fam) => catalogo({
-        origem,
-        titulo: `Tons: ${fam.rotulo}`,
-        voltar: () => catalogoCores(origem),
-        botao: "Escolher cor",
-        grupos: [{ itens: CORES[fam.rotulo].map(([rotulo, hex]) => ({ rotulo, sub: hex, cor: hex })) }],
-        aoEscolher: (it) => responder(`${it.rotulo} — ${it.sub}`, `${it.rotulo} (${it.sub})`, it.sub),
-      }),
+      grupos: [{ itens: Object.entries(CORES).map(([familia, t]) => ({ rotulo: familia, cor: t[0][1], sub: `${t.length} tons`, busca: t.map((x) => x[0]).join(" ") })) }],
+      aoAbrir: (fam) => tons(fam.rotulo),
     });
   }
 
   /* ---------- FINAL ---------- */
   function finalizar() {
     limpar();
+    marcarEtapa();
     const texto = mensagem(r);
     assistente("Confira o resumo do seu pedido:")
       .then(() => { balao(texto, "resumo"); return assistente("Pronto! Agora é só entrar em contato."); })
@@ -435,19 +563,34 @@
     }
   });
 
-  /* ---------- COMEÇO / RECOMEÇO ---------- */
+  /* ---------- COMEÇO / RECOMEÇO / RETOMADA ---------- */
   function comecar() {
+    try { sessionStorage.removeItem(PROGRESSO); } catch {}
     conversa++;
     r = { nome: C.nome(), servico };
     passo = 0;
+    historico = [];
+    anteriorBtn.disabled = true;
     msgs.innerHTML = "";
     limpar();
     perguntar();
   }
   document.getElementById("recomecar").addEventListener("click", comecar);
 
+  // voltou ao contato na mesma aba: a conversa continua de onde parou (mesmo serviço)
+  function retomar() {
+    let s = null;
+    try { s = JSON.parse(sessionStorage.getItem(PROGRESSO)); } catch {}
+    if (!s || s.servico !== (servico?.titulo || "") || !Array.isArray(s.historico) || !s.historico.length) return false;
+    r = { ...s.r, servico };
+    historico = s.historico;
+    msgs.innerHTML = s.html;
+    reabrirUltima();
+    return true;
+  }
+
   // começa quando o chat aparece na tela (e depois da janela do nome, se ela abrir)
-  const iniciar = () => (document.querySelector(".boas-vindas") ? setTimeout(iniciar, 400) : comecar());
+  const iniciar = () => (document.querySelector(".boas-vindas") ? setTimeout(iniciar, 400) : retomar() || comecar());
   new IntersectionObserver((itens, obs) => {
     if (itens[0].isIntersecting) { obs.disconnect(); iniciar(); }
   }).observe(chat);

@@ -34,7 +34,9 @@
 
   --raio: 22px;
   --raio-sm: 14px;
-  --fonte: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Inter nos textos (leitura); Poppins só em títulos, marca e chamadas */
+  --fonte: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fonte-titulo: "Poppins", var(--fonte);
   --ease: cubic-bezier(.22, 1, .36, 1);
   --header-h: 68px;
   color-scheme: light;
@@ -73,6 +75,9 @@ img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; cursor: pointer; }
 h1, h2, h3 { line-height: 1.15; margin: 0 0 .5em; letter-spacing: -.02em; }
+/* Poppins só onde é título, marca ou chamada */
+h1, h2, h3, .marca, .btn, .marquee__trilho span, .splash__titulo, .hero__slogan, .numeros strong,
+.servico__num, .rodape__slogan, .parabens, .chat__quem strong, .catalogo__topo strong { font-family: var(--fonte-titulo); }
 h1 { font-size: clamp(2rem, 6.6vw, 3.7rem); font-weight: 800; }
 h2 { font-size: clamp(1.6rem, 4.8vw, 2.5rem); font-weight: 700; }
 h3 { font-size: 1.15rem; font-weight: 600; }
@@ -163,6 +168,15 @@ body.saindo main, body.saindo .rodape { animation: paginaSai .35s var(--ease) fo
 .tema-btn .sol { display: none; }
 [data-theme="dark"] .tema-btn .sol { display: block; }
 [data-theme="dark"] .tema-btn .lua { display: none; }
+/* Voltar para a página anterior (aparece só quando há uma) */
+.voltar-btn { width: auto; padding: 0 14px 0 10px; display: inline-flex; gap: 6px; border-radius: 99px; font-weight: 600; font-size: .88rem; flex-shrink: 0; }
+.voltar-btn[hidden] { display: none; }
+.voltar-btn:hover { transform: translateX(-3px); }
+.voltar-btn svg { width: 18px; height: 18px; }
+@media (max-width: 900px) {
+  .voltar-btn { width: 38px; height: 38px; padding: 0; justify-content: center; }
+  .voltar-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+}
 .menu-btn { display: none; }
 .menu-btn span { display: block; width: 20px; height: 2px; background: currentColor; border-radius: 2px; transition: transform .35s var(--ease), opacity .2s; }
 .menu-btn span + span { margin-top: 5px; }
@@ -297,7 +311,7 @@ body.saindo main, body.saindo .rodape { animation: paginaSai .35s var(--ease) fo
 }
 .mascote__img {
   height: 170px; width: auto; max-width: none; margin-left: 0;
-  transform-origin: 50% 100%; animation: balancar 6s ease-in-out infinite;
+  transform-origin: 50% 100%; /* parado: sem balançar de um lado para o outro */
   transition: opacity .3s var(--ease), transform .4s var(--ease);
   filter: drop-shadow(0 6px 0 rgba(0, 0, 0, .10));
   user-select: none; -webkit-user-drag: none;
@@ -305,7 +319,6 @@ body.saindo main, body.saindo .rodape { animation: paginaSai .35s var(--ease) fo
 .mascote__img.trocando { opacity: 0; transform: scale(.75) translateY(14px); }
 .mascote.entrando .mascote__corpo { animation: mascoteEntra .9s var(--ease) both, respirar 3.6s ease-in-out .9s infinite; }
 @keyframes respirar { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.015, 1.03); } }
-@keyframes balancar { 0%, 100% { rotate: -1.5deg; } 50% { rotate: 1.5deg; } }
 @keyframes mascoteEntra { from { transform: translateY(110%) rotate(-8deg); } 60% { transform: translateY(-6%) rotate(2deg); } }
 
 .mascote__balao {
@@ -717,7 +730,67 @@ body.saindo main, body.saindo .rodape { animation: paginaSai .35s var(--ease) fo
 .chat__enviar:hover { transform: rotate(-12deg) scale(1.06); }
 .chat { position: relative; scroll-margin-top: calc(var(--header-h) + 16px); }
 .chat__msg--resumo { line-height: 1.6; }
-.chat__amostra { display: inline-block; width: 14px; height: 14px; border-radius: 50%; margin-right: 8px; vertical-align: -2px; border: 2px solid #fff; }
+.chat__amostras { display: flex; gap: 4px; margin-bottom: 6px; }
+.chat__amostra { display: inline-block; width: 18px; height: 18px; border-radius: 50%; border: 2px solid #fff; }
+
+/* Botão "Anterior" no topo do chat */
+.chat__anterior {
+  display: inline-flex; align-items: center; gap: 4px; height: 38px; padding: 0 12px; border-radius: 99px;
+  background: transparent; border: 1px solid rgba(255, 255, 255, .25); color: #fff; font-weight: 600; font-size: .85rem;
+  transition: background-color .25s, opacity .25s;
+}
+.chat__anterior svg { width: 16px; height: 16px; }
+.chat__anterior:hover:not(:disabled) { background: rgba(255, 255, 255, .12); }
+.chat__anterior:disabled { opacity: .4; cursor: not-allowed; }
+.chat__anterior, .chat__recomecar { flex-shrink: 0; }
+@media (max-width: 480px) {
+  .chat__topo { gap: 8px; padding: 12px; }
+  .chat__avatar { width: 38px; height: 38px; }
+  .chat__avatar img { width: 34px; }
+  .chat__quem strong { font-size: .92rem; }
+  .chat__quem span { font-size: .74rem; }
+  .chat__anterior { padding: 0 10px; height: 36px; font-size: .8rem; }
+  .chat__recomecar { width: 36px; height: 36px; }
+}
+/* resposta dada antes, ao voltar uma etapa */
+.chat__opcao--atual { background: var(--indigo); color: #fff; }
+[data-theme="dark"] .chat__opcao--atual { background: var(--claro); color: var(--indigo-escuro); }
+
+/* Paleta: 3 cores principais + 1 opcional, com pré-visualização */
+.paleta { width: 100%; display: grid; gap: 12px; padding: 14px; border-radius: 18px; background: var(--card); border: 1px solid var(--linha); animation: msgEntra .4s var(--ease) both; }
+.paleta__espacos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.paleta__vaga { position: relative; }
+.paleta__espaco {
+  width: 100%; display: grid; justify-items: center; gap: 2px; padding: 8px 4px; border-radius: 14px;
+  border: 1.5px dashed var(--linha); background: var(--bg-alt); transition: border-color .2s, transform .25s var(--ease);
+}
+.paleta__espaco:hover { border-color: var(--laranja); transform: translateY(-2px); }
+.paleta__vaga--cheia .paleta__espaco { border-style: solid; }
+.paleta__cor { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--card); border: 1px solid rgba(0, 0, 0, .12); color: var(--texto-suave); margin-bottom: 4px; }
+.paleta__cor svg { width: 18px; height: 18px; }
+.paleta__espaco small { font-size: .7rem; font-weight: 700; color: var(--texto-suave); text-transform: uppercase; letter-spacing: .04em; }
+.paleta__nome { font-size: .74rem; font-weight: 600; }
+.paleta__tirar { position: absolute; top: -6px; right: -6px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; padding: 0; border: 1px solid var(--linha); background: var(--card); }
+.paleta__tirar svg { width: 13px; height: 13px; }
+/* mini site pintado com as cores escolhidas */
+.paleta__previa {
+  --c1: var(--linha); --c2: var(--linha); --c3: var(--linha); --c4: transparent;
+  position: relative; display: grid; gap: 6px; padding: 0 12px 12px; border-radius: 12px; overflow: hidden;
+  background: #fff; border: 1px solid var(--linha);
+}
+.paleta__barra { display: flex; justify-content: flex-end; gap: 5px; margin: 0 -12px 4px; padding: 8px 12px; background: var(--c1); }
+.paleta__barra i { width: 18px; height: 5px; border-radius: 3px; background: rgba(255, 255, 255, .7); }
+.paleta__titulo { width: 55%; height: 10px; border-radius: 5px; background: var(--c2); }
+.paleta__linha { width: 85%; height: 6px; border-radius: 3px; background: #E4E0F2; }
+.paleta__linha--curta { width: 60%; }
+.paleta__botao { width: 74px; height: 18px; border-radius: 99px; background: var(--c3); margin-top: 2px; }
+/* contorno leve: cor clara (ex.: branco) continua visível na prévia */
+.paleta__titulo, .paleta__botao, .paleta__extra { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .14); }
+.paleta__extra { position: absolute; right: 12px; bottom: 12px; width: 26px; height: 26px; border-radius: 50%; background: var(--c4); display: none; }
+.paleta__previa--extra .paleta__extra { display: block; }
+.paleta__dica { margin: 0; font-size: .82rem; color: var(--texto-suave); text-align: center; }
+.paleta .btn { min-height: 46px; padding: 10px 18px; font-size: .95rem; }
+.paleta .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
 
 /* Botão que abre um catálogo (no lugar do campo de digitação) */
 .chat__catalogo-btn { min-height: 48px; padding: 10px 18px; font-size: .95rem; }
@@ -790,7 +863,7 @@ body.saindo main, body.saindo .rodape { animation: paginaSai .35s var(--ease) fo
   background: var(--card); color: var(--texto); box-shadow: var(--sombra-forte); animation: caixaEntra .6s var(--ease) both;
 }
 .boas-vindas.saindo .boas-vindas__caixa { animation: caixaSai .4s var(--ease) both; }
-.boas-vindas__mascote { height: 120px; width: auto; margin: -78px auto 6px; animation: balancar 3s ease-in-out infinite; transform-origin: 50% 100%; }
+.boas-vindas__mascote { height: 120px; width: auto; margin: -78px auto 6px; }
 .boas-vindas__caixa h2 { font-size: 1.5rem; margin-bottom: .3em; }
 .boas-vindas__caixa p { color: var(--texto-suave); margin-bottom: 16px; }
 .boas-vindas__caixa input {
@@ -824,7 +897,7 @@ body::after {
 /* Selo circular com texto girando */
 .selo-giro { position: absolute; z-index: 2; width: clamp(96px, 22vw, 130px); aspect-ratio: 1; top: -4%; right: 2%; }
 .selo-giro svg { width: 100%; height: 100%; animation: girar 26s linear infinite; }
-.selo-giro text { fill: var(--indigo); font: 800 11.5px var(--fonte); letter-spacing: 3.2px; text-transform: uppercase; }
+.selo-giro text { fill: var(--indigo); font: 800 11.5px var(--fonte-titulo); letter-spacing: 3.2px; text-transform: uppercase; }
 [data-theme="dark"] .selo-giro text { fill: var(--claro); }
 .selo-giro__centro { position: absolute; inset: 30%; border-radius: 50%; display: grid; place-items: center; background: var(--laranja); color: var(--indigo-escuro); }
 .selo-giro__centro svg { width: 50%; height: 50%; animation: none; }
