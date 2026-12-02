@@ -28,6 +28,12 @@
           <h2 class="projeto__titulo">${esc(p.titulo)}</h2>
           <p class="texto-suave">${esc(p.descricao)}</p>
           <ul class="tags">${p.tags.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+          ${p.acesso ? `<div class="acesso">
+            <strong><i data-lucide="log-in"></i> Entre e teste à vontade</strong>
+            <span>E-mail: <code>${esc(p.acesso.usuario)}</code></span>
+            <span>Senha: <code>${esc(p.acesso.senha)}</code></span>
+            <small>É só demonstração: nada fica salvo, tudo é apagado depois.</small>
+          </div>` : ""}
           <div class="botoes">
             ${p.url
               ? `<button class="btn" type="button" data-cheia="${i}"><i data-lucide="maximize-2"></i> Ver em tela cheia</button>`

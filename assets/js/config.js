@@ -83,6 +83,7 @@ window.BEMBEM = {
       descricao: "Central de chamados para a sua empresa: a equipe abre pedidos com foto, o técnico assume e acompanha até resolver. Tem painel com resumo do dia, controle de equipamentos por patrimônio, base de conhecimento com checklists e acesso separado para usuário, técnico e administrador.",
       tags: ["Chamados", "Equipamentos", "Equipe"],
       url: "https://chamadosti-seven.vercel.app/",
+      acesso: { usuario: "admin@empresa.local", senha: "adm123" },
     },
     {
       categoria: "aplicativos",
