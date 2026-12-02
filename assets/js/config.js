@@ -72,10 +72,10 @@ window.BEMBEM = {
     },
     {
       categoria: "sites",
-      titulo: "Prime Tech",
-      descricao: "Loja de acessórios e tecnologia em Salvador: celulares lacrados com garantia, fones, caixas de som, carregadores, smartwatches e muito mais, com pedido direto pelo WhatsApp.",
-      tags: ["Loja", "Tecnologia", "WhatsApp"],
-      url: "https://prime-tech-pi.vercel.app/",
+      titulo: "Assembleia de Deus Boca da Mata",
+      descricao: "Site oficial da igreja: dias de culto, localização, fotos, pastores, departamentos com seus líderes e página de doações.",
+      tags: ["Igreja", "Cultos", "Doações"],
+      url: "https://adbocadamata.netlify.app/",
     },
     {
       categoria: "sistemas",
