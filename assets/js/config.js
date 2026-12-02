@@ -80,7 +80,7 @@ window.BEMBEM = {
     {
       categoria: "sistemas",
       titulo: "Sistema de Gestão",
-      descricao: "Central de chamados para a sua empresa: a equipe abre pedidos com foto, o técnico assume e acompanha até resolver. Tem painel com resumo do dia, controle de equipamentos por patrimônio, base de conhecimento com checklists e acesso separado para usuário, técnico e administrador.",
+      descricao: "Central de chamados para a sua empresa: a equipe abre pedidos com foto, o técnico assume e acompanha até resolver. Tem painel com resumo do dia, controle de equipamentos por patrimônio, base de conhecimento com checklists. Pode testar à vontade: o que você fizer fica salvo só no seu navegador.",
       tags: ["Chamados", "Equipamentos", "Equipe"],
       url: "https://chamadosti-seven.vercel.app/",    },
     {
