@@ -387,29 +387,38 @@
   document.body.append(barra);
   const alca = barra.firstChild;
   const pagina = document.documentElement;
-  function posicionarBarra() {
-    const total = pagina.scrollHeight, max = total - innerHeight, alt = barra.clientHeight;
-    const h = Math.min(56, Math.max(32, (alt * innerHeight) / total));
+  // medidas guardadas (ler o layout a cada movimento do dedo deixava a barra travando)
+  let g = { topo: 0, curso: 1, max: 0 };
+  function medir() {
+    const caixa = barra.getBoundingClientRect(), total = pagina.scrollHeight;
+    const h = Math.min(56, Math.max(32, (caixa.height * innerHeight) / total));
     alca.style.height = `${h}px`;
-    alca.style.transform = `translateY(${max > 0 ? (Math.min(scrollY, max) / max) * (alt - h) : 0}px)`;
+    g = { topo: caixa.top, curso: Math.max(1, caixa.height - h), max: Math.max(0, total - innerHeight) };
   }
-  // topo = onde o topo da alça deve ficar (em px da tela)
-  function rolarPara(topo, suave) {
-    const caixa = barra.getBoundingClientRect(), h = alca.offsetHeight;
-    const f = Math.min(1, Math.max(0, (topo - caixa.top) / (caixa.height - h)));
-    const top = f * (pagina.scrollHeight - innerHeight);
-    if (suave && lento) return scrollTo({ top, behavior: "smooth" });
-    pagina.style.scrollBehavior = "auto"; // o <html> rola suave pelo CSS; no arrasto tem que ser na hora
-    scrollTo(0, top);
-    pagina.style.scrollBehavior = "";
+  // alvo = posição da página para onde ela está deslizando (null = parada, só acompanha)
+  let alvo = null, arrastando = false, pega = 0, quadro = 0;
+  const alvoDoDedo = (y) => (Math.min(1, Math.max(0, (y - pega - g.topo) / g.curso))) * g.max;
+  // um único passo por quadro: a página desliza até o alvo e a alça acompanha
+  function acompanhar() {
+    if (alvo !== null) {
+      const d = alvo - scrollY;
+      if (Math.abs(d) < 1 || !lento) { scrollTo(0, alvo); if (!arrastando) alvo = null; }
+      else scrollTo(0, scrollY + d * (arrastando ? 0.45 : 0.2));
+    }
+    // arrastando, a alça fica colada no dedo; senão, segue a página (inclusive rolagem feita com o dedo na tela)
+    const pos = arrastando && alvo !== null ? alvo : scrollY;
+    alca.style.transform = `translateY(${g.max ? (Math.min(pos, g.max) / g.max) * g.curso : 0}px)`;
+    quadro = requestAnimationFrame(acompanhar);
   }
-  let pega = 0; // distância entre o dedo e o topo da alça, para ela não "pular" ao ser agarrada
   barra.addEventListener("pointerdown", (e) => {
     e.preventDefault();
     barra.setPointerCapture(e.pointerId);
+    medir();
     const a = alca.getBoundingClientRect();
-    if (e.clientY >= a.top - 8 && e.clientY <= a.bottom + 8) pega = e.clientY - a.top; // agarrou a alça: só arrasta
-    else { pega = a.height / 2; rolarPara(e.clientY - pega, true); } // tocou no trilho: vai até lá suave
+    // agarrou a alça: arrasta de onde pegou; tocou no trilho: a alça vai até o dedo
+    pega = e.clientY >= a.top - 8 && e.clientY <= a.bottom + 8 ? e.clientY - a.top : a.height / 2;
+    arrastando = true;
+    alvo = alvoDoDedo(e.clientY);
     barra.classList.add("arrastando");
   });
   // o iPhone às vezes ignora o touch-action:none e rola a página junto com o dedo,
@@ -417,16 +426,17 @@
   const travar = (e) => e.preventDefault();
   barra.addEventListener("touchstart", travar, { passive: false });
   barra.addEventListener("touchmove", travar, { passive: false });
-  barra.addEventListener("pointermove", (e) => { if (barra.hasPointerCapture(e.pointerId)) rolarPara(e.clientY - pega, false); });
-  barra.addEventListener("pointerup", () => barra.classList.remove("arrastando"));
-  barra.addEventListener("pointercancel", () => barra.classList.remove("arrastando"));
-  // o Safari/iPhone não avisa o "scroll" direito durante a rolagem feita pelo código:
-  // enquanto a barra está na tela, ela confere a posição da página a cada quadro
-  let quadro = 0;
-  const acompanhar = () => { posicionarBarra(); quadro = requestAnimationFrame(acompanhar); };
+  barra.addEventListener("pointermove", (e) => { if (arrastando) alvo = alvoDoDedo(e.clientY); });
+  const soltar = () => { arrastando = false; barra.classList.remove("arrastando"); };
+  barra.addEventListener("pointerup", soltar);
+  barra.addEventListener("pointercancel", soltar);
+  addEventListener("resize", () => { if (barra.classList.contains("visivel")) medir(); });
   const mostrarBarra = (sim) => {
     cancelAnimationFrame(quadro);
-    if (sim) acompanhar();
+    alvo = null; soltar();
+    // o <html> rola suave pelo CSS; com a barra, quem anima a rolagem é o passo acima
+    pagina.style.scrollBehavior = sim ? "auto" : "";
+    if (sim) { medir(); acompanhar(); }
     barra.classList.toggle("visivel", sim);
   };
 

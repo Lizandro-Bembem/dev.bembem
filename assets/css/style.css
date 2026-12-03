@@ -871,7 +871,7 @@ html.abrindo::before { content: ""; position: fixed; inset: 0; z-index: 101; bac
 .rolagem::before { content: ""; position: absolute; top: 0; bottom: 0; right: 5px; width: 3px; border-radius: 99px; background: var(--linha); }
 .rolagem i {
   position: absolute; top: 0; right: 4px; width: 5px; border-radius: 99px; background: var(--laranja);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, .2); transition: width .2s, right .2s;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .2); transition: width .2s, right .2s; will-change: transform;
 }
 /* arrastando: a alça engrossa um pouco (a posição segue a página a cada quadro, sem atraso) */
 .rolagem.arrastando i { width: 7px; right: 3px; }
