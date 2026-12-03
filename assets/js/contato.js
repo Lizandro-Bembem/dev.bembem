@@ -412,6 +412,11 @@
     else { pega = a.height / 2; rolarPara(e.clientY - pega, true); } // tocou no trilho: vai até lá suave
     barra.classList.add("arrastando");
   });
+  // o iPhone às vezes ignora o touch-action:none e rola a página junto com o dedo,
+  // no sentido contrário ao da barra (a tela fica indo e voltando): aqui ele é barrado
+  const travar = (e) => e.preventDefault();
+  barra.addEventListener("touchstart", travar, { passive: false });
+  barra.addEventListener("touchmove", travar, { passive: false });
   barra.addEventListener("pointermove", (e) => { if (barra.hasPointerCapture(e.pointerId)) rolarPara(e.clientY - pega, false); });
   barra.addEventListener("pointerup", () => barra.classList.remove("arrastando"));
   barra.addEventListener("pointercancel", () => barra.classList.remove("arrastando"));
@@ -432,7 +437,7 @@
     mostrarBarra(false);
     caixa.classList.add("saindo");
     setTimeout(() => caixa.remove(), 250);
-    if (devolverFoco && origem?.isConnected) origem.focus();
+    if (devolverFoco && origem?.isConnected) origem.focus({ preventScroll: true });
   }
 
   function catalogo(o) {
@@ -517,7 +522,9 @@
     catalogoAberto = { caixa, origem: o.origem };
     mostrarBarra(chat.offsetHeight > innerHeight * 0.7); // só quando o catálogo ocupa quase a tela
     C.icones();
-    caixa.querySelector('[aria-pressed="true"]')?.scrollIntoView({ block: "center" });
+    // centraliza o item já escolhido só dentro da lista (scrollIntoView rolaria a página inteira)
+    const marcado = caixa.querySelector('[aria-pressed="true"]');
+    if (marcado) lista.scrollTop = marcado.offsetTop - lista.offsetTop - (lista.clientHeight - marcado.offsetHeight) / 2;
     // no celular não foca a busca (o teclado cobriria o catálogo)
     const foco = matchMedia("(pointer: fine)").matches && busca ? busca : caixa.querySelector(".catalogo__fechar");
     foco.focus({ preventScroll: true });
