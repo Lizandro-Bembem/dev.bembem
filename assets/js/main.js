@@ -26,7 +26,22 @@
      "?app" na URL força o visual para testar no navegador. */
   if (matchMedia("(display-mode: standalone)").matches || navigator.standalone || new URLSearchParams(location.search).has("app")) {
     document.documentElement.classList.add("app");
+    // app instalado: tela presa, sem zoom de pinça (no navegador o zoom continua liberado)
+    document.querySelector('meta[name="viewport"]').content = "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no";
+    document.addEventListener("gesturestart", (e) => e.preventDefault());
   }
+
+  /* Vibração curta. O iPhone não tem navigator.vibrate: tocar num <input switch>
+     faz o aparelho dar um toque (iOS 18+); em aparelhos sem suporte, não faz nada. */
+  C.vibrar = (ms = 120) => {
+    if (navigator.vibrate) return navigator.vibrate(ms);
+    const l = document.createElement("label");
+    l.innerHTML = '<input type="checkbox" switch>';
+    l.style.display = "none";
+    document.body.append(l);
+    l.click();
+    l.remove();
+  };
 
   /* ---------- NOME DO VISITANTE ----------
      Guardado na 1ª visita (janela "Posso saber seu nome?").

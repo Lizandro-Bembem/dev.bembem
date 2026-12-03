@@ -57,7 +57,7 @@
     const pedido = r.servico
       ? `tenho interesse no serviço "${r.servico.titulo}"`
       : `queria criar ${juntar(r.tipos.map((t) => `um ${t.toLowerCase()}`))} para ${oQue}`;
-    const linhas = [`Oi, Lizandro, ${saudacao(h)}! Me chamo ${r.nome} e ${pedido}.`, ""];
+    const linhas = [`Olá Bembem Dev, ${saudacao(h)}! Me chamo ${r.nome} e ${pedido}.`, ""];
     if (r.servico) {
       linhas.push(`• Serviço: ${r.servico.titulo}`);
       if (r.servico.itens.length) linhas.push(`• Inclui: ${r.servico.itens.join(", ")}`);
@@ -81,9 +81,9 @@
   console.assert(saudacao(4) === "boa noite" && saudacao(5) === "bom dia" && saudacao(11) === "bom dia"
     && saudacao(12) === "boa tarde" && saudacao(17) === "boa tarde" && saudacao(18) === "boa noite" && saudacao(0) === "boa noite", "saudação errada");
   console.assert(mensagem({ nome: "Ana Lima", nicho: "Barbearia", tipos: ["Site", "Aplicativo", "Sistema"], prazo: UM_MES, periodo: "05/12/2026 até 20/12/2026", cor: "paleta", paleta: [azul, branco, laranja, null], detalhes: SEM_DETALHES }, 9)
-    === "Oi, Lizandro, bom dia! Me chamo Ana Lima e queria criar um site, um aplicativo e um sistema para o meu negócio.\n\n• Nicho: Barbearia\n• Serviços: Site, Aplicativo, Sistema\n• Prazo: Em até 1 mês\n• Período: 05/12/2026 até 20/12/2026\n• Cores principais: Azul-marinho (#000080), Branco (#FFFFFF), Laranja (#FFA500)", "mensagem errada");
+    === "Olá Bembem Dev, bom dia! Me chamo Ana Lima e queria criar um site, um aplicativo e um sistema para o meu negócio.\n\n• Nicho: Barbearia\n• Serviços: Site, Aplicativo, Sistema\n• Prazo: Em até 1 mês\n• Período: 05/12/2026 até 20/12/2026\n• Cores principais: Azul-marinho (#000080), Branco (#FFFFFF), Laranja (#FFA500)", "mensagem errada");
   console.assert(mensagem({ nome: "Bia", servico: { titulo: "Loja", itens: ["Catálogo", "Preços"] }, prazo: "Sem pressa", periodo: "antigo", cor: SEM_COR, paleta: [azul, branco, laranja, azul], detalhes: "Quero logo" }, 14)
-    === "Oi, Lizandro, boa tarde! Me chamo Bia e tenho interesse no serviço \"Loja\".\n\n• Serviço: Loja\n• Inclui: Catálogo, Preços\n• Prazo: Sem pressa\n• Cores: Ainda não sei\n• Sugestões: Quero logo", "mensagem do serviço errada");
+    === "Olá Bembem Dev, boa tarde! Me chamo Bia e tenho interesse no serviço \"Loja\".\n\n• Serviço: Loja\n• Inclui: Catálogo, Preços\n• Prazo: Sem pressa\n• Cores: Ainda não sei\n• Sugestões: Quero logo", "mensagem do serviço errada");
   console.assert(mensagem({ nome: "Cai", nicho: "Blog", tipos: ["Site"], prazo: "Sem pressa", cor: "paleta", paleta: [azul, branco, laranja, azul] }, 20).endsWith("• Cor opcional: Azul-marinho (#000080)"), "cor opcional errada");
   console.assert(dataBR("2026-12-05") === "05/12/2026", "data errada");
 
@@ -378,10 +378,43 @@
   console.assert(normalizar("Sobrancelhas Ótica") === "sobrancelhas otica", "busca sem acento quebrou");
   let catalogoAberto = null;
 
+  /* Barra de rolagem lateral: o catálogo pode cobrir quase a tela toda e prender o dedo
+     nele; enquanto estiver aberto, esta barra deixa a pessoa rolar a página. */
+  const barra = document.createElement("div");
+  barra.className = "rolagem";
+  barra.setAttribute("aria-hidden", "true"); // a página continua rolando normalmente pelo teclado/leitor
+  barra.innerHTML = "<i></i>";
+  document.body.append(barra);
+  const alca = barra.firstChild;
+  const pagina = document.documentElement;
+  function posicionarBarra() {
+    const total = pagina.scrollHeight, max = total - innerHeight, alt = barra.clientHeight;
+    const h = Math.max(44, (alt * innerHeight) / total);
+    alca.style.height = `${h}px`;
+    alca.style.transform = `translateY(${max > 0 ? (scrollY / max) * (alt - h) : 0}px)`;
+  }
+  function rolarPara(y, suave) {
+    const caixa = barra.getBoundingClientRect(), h = alca.offsetHeight;
+    const f = Math.min(1, Math.max(0, (y - caixa.top - h / 2) / (caixa.height - h)));
+    scrollTo({ top: f * (pagina.scrollHeight - innerHeight), behavior: suave && lento ? "smooth" : "instant" });
+  }
+  barra.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    barra.setPointerCapture(e.pointerId);
+    barra.classList.add("arrastando");
+    rolarPara(e.clientY, true);
+  });
+  barra.addEventListener("pointermove", (e) => { if (barra.hasPointerCapture(e.pointerId)) rolarPara(e.clientY, false); });
+  barra.addEventListener("pointerup", () => barra.classList.remove("arrastando"));
+  barra.addEventListener("pointercancel", () => barra.classList.remove("arrastando"));
+  addEventListener("scroll", () => { if (barra.classList.contains("visivel")) posicionarBarra(); }, { passive: true });
+  const mostrarBarra = (sim) => { if (sim) posicionarBarra(); barra.classList.toggle("visivel", sim); };
+
   function fecharCatalogo(devolverFoco) {
     if (!catalogoAberto) return;
     const { caixa, origem } = catalogoAberto;
     catalogoAberto = null;
+    mostrarBarra(false);
     caixa.classList.add("saindo");
     setTimeout(() => caixa.remove(), 250);
     if (devolverFoco && origem?.isConnected) origem.focus();
@@ -467,6 +500,7 @@
     desenhar();
     chat.append(caixa);
     catalogoAberto = { caixa, origem: o.origem };
+    mostrarBarra(chat.offsetHeight > innerHeight * 0.7); // só quando o catálogo ocupa quase a tela
     C.icones();
     caixa.querySelector('[aria-pressed="true"]')?.scrollIntoView({ block: "center" });
     // no celular não foca a busca (o teclado cobriria o catálogo)
@@ -549,17 +583,47 @@
     return ok;
   }
 
+  const noApp = () => document.documentElement.classList.contains("app") && matchMedia("(pointer: coarse)").matches;
+
+  // No app instalado (iPhone), abrir um link https deixa uma janela branca com "X" por cima
+  // quando a pessoa volta. Por isso: abre direto pelo link do aplicativo, quando existe,
+  // e fecha a janela extra assim que a pessoa volta para o app.
+  function abrir(web, app) {
+    if (!noApp()) return window.open(web, "_blank", "noopener");
+    if (app) {
+      location.href = app;
+      // sem o aplicativo instalado a página continua visível: usa o link normal
+      return setTimeout(() => { if (!document.hidden) location.href = web; }, 1500);
+    }
+    const janela = window.open(web, "_blank");
+    const aoVoltar = () => {
+      if (document.hidden) return;
+      try { janela?.close(); } catch {}
+      document.removeEventListener("visibilitychange", aoVoltar);
+    };
+    document.addEventListener("visibilitychange", aoVoltar);
+  }
+
   opcoes.addEventListener("click", (e) => {
     const b = e.target.closest("[data-envio]");
     if (!b) return;
     const texto = mensagem(r);
     if (b.dataset.envio === "whats") {
-      window.open(`https://wa.me/${C.contato.whatsapp}?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
+      const num = C.contato.whatsapp, txt = encodeURIComponent(texto);
+      abrir(`https://wa.me/${num}?text=${txt}`, `whatsapp://send?phone=${num}&text=${txt}`);
+    } else if (b.dataset.envio === "insta") {
+      // mostra (ou esconde) o balãozinho "Copiar mensagem" em cima do botão
+      const aberto = opcoes.querySelector(".chat__pensamento");
+      if (aberto) return aberto.remove();
+      b.parentElement.insertAdjacentHTML("beforeend", '<button class="chat__pensamento" type="button" data-envio="copiar"><i data-lucide="copy"></i> Copiar mensagem</button>');
+      C.icones();
+      opcoes.lastElementChild.scrollIntoView({ block: "nearest", behavior: lento ? "smooth" : "auto" });
     } else {
-      // o direct do Instagram não aceita texto pronto: copiamos para a pessoa colar
+      // o direct do Instagram não aceita texto pronto: copiamos para a pessoa só colar e enviar
       const ok = copiar(texto);
       C.aviso(ok ? "Mensagem copiada! Agora é só colar e enviar" : "Não deu para copiar. Escreva a mensagem no direct.", !ok);
-      window.open(`https://ig.me/m/${C.contato.instagram}`, "_blank", "noopener");
+      b.remove();
+      abrir(`https://ig.me/m/${C.contato.instagram}`);
     }
   });
 

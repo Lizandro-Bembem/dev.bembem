@@ -64,6 +64,8 @@
   /* Mini explosão de confete nas cores da marca (sem brilho) */
   function celebrar() {
     parabens.classList.add("visivel");
+    BEMBEM.vibrar([80, 50, 160]);
+    if (!navigator.vibrate) setTimeout(() => BEMBEM.vibrar(), 130); // iPhone: 2º toque
     BEMBEM.mascoteDiz("comemorando", BEMBEM.mascote.comemorando, 5000);
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const cores = ["#7B1726", "#261A66", "#F3D3AE", "#FFFFFF", "#5a0f1b"];

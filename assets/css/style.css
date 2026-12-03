@@ -855,6 +855,37 @@ html.abrindo::before { content: ""; position: fixed; inset: 0; z-index: 101; bac
 .catalogo__base .btn { min-height: 48px; padding: 10px 18px; font-size: .95rem; }
 .catalogo__base .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
 @media (max-width: 380px) { .catalogo__item { font-size: .74rem; padding: 7px 4px; } }
+.catalogo__lista { overflow-x: hidden; }
+
+/* App instalado: tela presa (sem zoom de pinça/duplo toque). Especificidade zero,
+   para não atropelar quem já usa touch-action (ex.: a barra do "Como funciona") */
+:where(html.app, html.app *) { touch-action: pan-x pan-y; }
+
+/* Barra de rolagem lateral, visível enquanto um catálogo grande está aberto */
+.rolagem {
+  position: fixed; z-index: 60; right: 2px; top: calc(var(--header-h) + 24px); bottom: 24px; width: 30px;
+  touch-action: none; cursor: pointer; opacity: 0; visibility: hidden; transform: translateX(24px);
+  transition: opacity .3s, transform .4s var(--ease), visibility 0s .4s;
+}
+.rolagem.visivel { opacity: 1; visibility: visible; transform: none; transition: opacity .3s, transform .4s var(--ease); }
+.rolagem::before { content: ""; position: absolute; top: 0; bottom: 0; right: 8px; width: 6px; border-radius: 99px; background: var(--linha); }
+.rolagem i {
+  position: absolute; top: 0; right: 5px; width: 12px; border-radius: 99px; background: var(--laranja);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .2); transition: transform .25s ease-out, width .2s, right .2s;
+}
+.rolagem.arrastando i { width: 16px; right: 3px; }
+
+/* Balão "Copiar mensagem" do Instagram, em forma de pensamento */
+.chat__pensamento {
+  grid-column: 1 / -1; justify-self: end; position: relative; margin-top: 12px; display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 20px; border-radius: 26px; border: 2px solid var(--laranja); background: var(--card); color: var(--texto);
+  font-weight: 700; font-size: .95rem; animation: pensamentoEntra .45s var(--ease) both;
+}
+.chat__pensamento svg { width: 18px; height: 18px; color: var(--laranja); }
+.chat__pensamento::before, .chat__pensamento::after { content: ""; position: absolute; border-radius: 50%; border: 2px solid var(--laranja); background: var(--card); }
+.chat__pensamento::before { width: 12px; height: 12px; top: -12px; right: 34px; }
+.chat__pensamento::after { width: 7px; height: 7px; top: -20px; right: 26px; }
+@keyframes pensamentoEntra { from { opacity: 0; transform: translateY(-10px) scale(.85); } }
 
 /* Janela "Posso saber seu nome?" */
 .boas-vindas { position: fixed; inset: 0; z-index: 98; display: grid; place-items: center; padding: 16px; background: rgba(16, 10, 46, .55); animation: fundoEntra .35s both; }
