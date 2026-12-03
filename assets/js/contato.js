@@ -397,7 +397,11 @@
   function rolarPara(topo, suave) {
     const caixa = barra.getBoundingClientRect(), h = alca.offsetHeight;
     const f = Math.min(1, Math.max(0, (topo - caixa.top) / (caixa.height - h)));
-    scrollTo({ top: f * (pagina.scrollHeight - innerHeight), behavior: suave && lento ? "smooth" : "instant" });
+    const top = f * (pagina.scrollHeight - innerHeight);
+    if (suave && lento) return scrollTo({ top, behavior: "smooth" });
+    pagina.style.scrollBehavior = "auto"; // o <html> rola suave pelo CSS; no arrasto tem que ser na hora
+    scrollTo(0, top);
+    pagina.style.scrollBehavior = "";
   }
   let pega = 0; // distância entre o dedo e o topo da alça, para ela não "pular" ao ser agarrada
   barra.addEventListener("pointerdown", (e) => {
@@ -411,8 +415,15 @@
   barra.addEventListener("pointermove", (e) => { if (barra.hasPointerCapture(e.pointerId)) rolarPara(e.clientY - pega, false); });
   barra.addEventListener("pointerup", () => barra.classList.remove("arrastando"));
   barra.addEventListener("pointercancel", () => barra.classList.remove("arrastando"));
-  addEventListener("scroll", () => { if (barra.classList.contains("visivel")) posicionarBarra(); }, { passive: true });
-  const mostrarBarra = (sim) => { if (sim) posicionarBarra(); barra.classList.toggle("visivel", sim); };
+  // o Safari/iPhone não avisa o "scroll" direito durante a rolagem feita pelo código:
+  // enquanto a barra está na tela, ela confere a posição da página a cada quadro
+  let quadro = 0;
+  const acompanhar = () => { posicionarBarra(); quadro = requestAnimationFrame(acompanhar); };
+  const mostrarBarra = (sim) => {
+    cancelAnimationFrame(quadro);
+    if (sim) acompanhar();
+    barra.classList.toggle("visivel", sim);
+  };
 
   function fecharCatalogo(devolverFoco) {
     if (!catalogoAberto) return;
