@@ -863,17 +863,18 @@ html.abrindo::before { content: ""; position: fixed; inset: 0; z-index: 101; bac
 
 /* Barra de rolagem lateral, visível enquanto um catálogo grande está aberto */
 .rolagem {
-  position: fixed; z-index: 60; right: 2px; top: calc(var(--header-h) + 24px); bottom: 24px; width: 30px;
+  position: fixed; z-index: 60; right: 0; top: calc(var(--header-h) + 40px); bottom: 40px; width: 24px;
   touch-action: none; cursor: pointer; opacity: 0; visibility: hidden; transform: translateX(24px);
   transition: opacity .3s, transform .4s var(--ease), visibility 0s .4s;
 }
 .rolagem.visivel { opacity: 1; visibility: visible; transform: none; transition: opacity .3s, transform .4s var(--ease); }
-.rolagem::before { content: ""; position: absolute; top: 0; bottom: 0; right: 8px; width: 6px; border-radius: 99px; background: var(--linha); }
+.rolagem::before { content: ""; position: absolute; top: 0; bottom: 0; right: 5px; width: 3px; border-radius: 99px; background: var(--linha); }
 .rolagem i {
-  position: absolute; top: 0; right: 5px; width: 12px; border-radius: 99px; background: var(--laranja);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, .2); transition: transform .25s ease-out, width .2s, right .2s;
+  position: absolute; top: 0; right: 4px; width: 5px; border-radius: 99px; background: var(--laranja);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .2); transition: transform .2s ease-out, width .2s, right .2s;
 }
-.rolagem.arrastando i { width: 16px; right: 3px; }
+/* arrastando: a alça segue o dedo na hora (sem atraso) e engrossa um pouco */
+.rolagem.arrastando i { width: 7px; right: 3px; transition: width .2s, right .2s; }
 
 /* Balão "Copiar mensagem" do Instagram, em forma de pensamento */
 .chat__pensamento {

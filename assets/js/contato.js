@@ -389,22 +389,26 @@
   const pagina = document.documentElement;
   function posicionarBarra() {
     const total = pagina.scrollHeight, max = total - innerHeight, alt = barra.clientHeight;
-    const h = Math.max(44, (alt * innerHeight) / total);
+    const h = Math.min(56, Math.max(32, (alt * innerHeight) / total));
     alca.style.height = `${h}px`;
-    alca.style.transform = `translateY(${max > 0 ? (scrollY / max) * (alt - h) : 0}px)`;
+    alca.style.transform = `translateY(${max > 0 ? (Math.min(scrollY, max) / max) * (alt - h) : 0}px)`;
   }
-  function rolarPara(y, suave) {
+  // topo = onde o topo da alça deve ficar (em px da tela)
+  function rolarPara(topo, suave) {
     const caixa = barra.getBoundingClientRect(), h = alca.offsetHeight;
-    const f = Math.min(1, Math.max(0, (y - caixa.top - h / 2) / (caixa.height - h)));
+    const f = Math.min(1, Math.max(0, (topo - caixa.top) / (caixa.height - h)));
     scrollTo({ top: f * (pagina.scrollHeight - innerHeight), behavior: suave && lento ? "smooth" : "instant" });
   }
+  let pega = 0; // distância entre o dedo e o topo da alça, para ela não "pular" ao ser agarrada
   barra.addEventListener("pointerdown", (e) => {
     e.preventDefault();
     barra.setPointerCapture(e.pointerId);
+    const a = alca.getBoundingClientRect();
+    if (e.clientY >= a.top - 8 && e.clientY <= a.bottom + 8) pega = e.clientY - a.top; // agarrou a alça: só arrasta
+    else { pega = a.height / 2; rolarPara(e.clientY - pega, true); } // tocou no trilho: vai até lá suave
     barra.classList.add("arrastando");
-    rolarPara(e.clientY, true);
   });
-  barra.addEventListener("pointermove", (e) => { if (barra.hasPointerCapture(e.pointerId)) rolarPara(e.clientY, false); });
+  barra.addEventListener("pointermove", (e) => { if (barra.hasPointerCapture(e.pointerId)) rolarPara(e.clientY - pega, false); });
   barra.addEventListener("pointerup", () => barra.classList.remove("arrastando"));
   barra.addEventListener("pointercancel", () => barra.classList.remove("arrastando"));
   addEventListener("scroll", () => { if (barra.classList.contains("visivel")) posicionarBarra(); }, { passive: true });
