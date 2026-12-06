@@ -3,7 +3,7 @@
    Ao publicar mudanças, aumente VERSAO para os visitantes
    receberem os arquivos novos.
    ============================================================= */
-const VERSAO = "bembem-v14";
+const VERSAO = "bembem-v15";
 const CDN = "bembem-cdn-v1";
 
 const ARQUIVOS = [
@@ -42,7 +42,8 @@ self.addEventListener("fetch", (e) => {
   if (req.mode === "navigate" && url.origin === location.origin) {
     e.respondWith(
       fetch(req)
-        .then((r) => { const copia = r.clone(); caches.open(VERSAO).then((c) => c.put(req, copia)); return r; })
+        // só guarda páginas que vieram certas (um 404/erro não vira a cópia "sem internet")
+        .then((r) => { if (r.ok) { const copia = r.clone(); caches.open(VERSAO).then((c) => c.put(req, copia)); } return r; })
         .catch(() => caches.match(req, { ignoreSearch: true }).then((r) => r || caches.match("index.html")))
     );
     return;

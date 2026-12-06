@@ -806,16 +806,17 @@ html.abrindo::before { content: ""; position: fixed; inset: 0; z-index: 101; bac
 .chat__mandar[hidden] { display: none; }
 
 /* Período (Em até 1 mês) */
-.chat__datas { width: 100%; display: grid; gap: 10px; grid-template-columns: 1fr 1fr; padding: 14px; border-radius: 18px; background: var(--card); border: 1px solid var(--linha); animation: msgEntra .4s var(--ease) both; }
-.chat__datas label { display: grid; gap: 4px; font-size: .82rem; font-weight: 600; color: var(--texto-suave); }
-.chat__datas input { min-height: 44px; padding: 0 10px; border-radius: 12px; border: 1.5px solid var(--linha); background: var(--bg); color: var(--texto); font: inherit; font-size: 16px; width: 100%; }
+.chat__datas { width: 100%; display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 14px; border-radius: 18px; background: var(--card); border: 1px solid var(--linha); animation: msgEntra .4s var(--ease) both; }
+.chat__datas label { min-width: 0; display: grid; gap: 4px; font-size: .82rem; font-weight: 600; color: var(--texto-suave); }
+.chat__datas input { min-height: 44px; padding: 0 10px; border-radius: 12px; border: 1.5px solid var(--linha); background: var(--bg); color: var(--texto); font: inherit; font-size: 16px; width: 100%; min-width: 0; }
 .chat__datas input:focus { outline: none; border-color: var(--laranja); }
 .chat__datas .chat__aviso, .chat__datas .btn, .chat__voltar { grid-column: 1 / -1; }
 .chat__aviso { margin: 0; min-height: 1.2em; font-size: .82rem; font-weight: 600; color: var(--laranja-escuro); }
 [data-theme="dark"] .chat__aviso { color: var(--claro); }
 .chat__datas .btn { min-height: 46px; padding: 10px 18px; font-size: .95rem; }
 .chat__voltar { border: 0; background: none; color: var(--texto-suave); font-weight: 600; font-size: .85rem; text-decoration: underline; padding: 4px; }
-@media (max-width: 380px) { .chat__datas { grid-template-columns: 1fr; } }
+/* no celular a data por extenso ("4 de dez. de 2026") não cabe com os dois campos lado a lado */
+@media (max-width: 480px) { .chat__datas { grid-template-columns: minmax(0, 1fr); } }
 
 /* Catálogo (nichos e cores): janela dentro do chat */
 .catalogo {
@@ -834,10 +835,12 @@ html.abrindo::before { content: ""; position: fixed; inset: 0; z-index: 101; bac
 .catalogo__lista { flex: 1; overflow-y: auto; padding: 6px 14px 14px; overscroll-behavior: contain; }
 .catalogo__grupo { margin: 12px 0 8px; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--laranja-escuro); }
 [data-theme="dark"] .catalogo__grupo { color: var(--claro); }
-.catalogo__grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+/* minmax(0, 1fr): palavra comprida ("Microempreendedor") não alarga a coluna além da lista */
+.catalogo__grade { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .catalogo__item {
   position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
   min-height: 52px; padding: 8px 6px; border-radius: 14px; text-align: center; line-height: 1.25;
+  min-width: 0; overflow-wrap: anywhere; hyphens: auto; -webkit-hyphens: auto;
   border: 1.5px solid var(--linha); background: var(--bg-alt); color: var(--texto); font-size: .8rem; font-weight: 600;
   transition: border-color .2s, background-color .2s, color .2s, transform .25s var(--ease);
 }
