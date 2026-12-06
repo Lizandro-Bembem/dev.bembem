@@ -75,6 +75,12 @@
     return linhas.join("\n");
   }
   const dataBR = (iso) => iso.split("-").reverse().join("/");
+  // mesma data 1 mês depois; se o mês seguinte não tem esse dia, vai para o último dia dele (31/01 → 28/02)
+  function maisUmMes(iso) {
+    const [a, m, d] = iso.split("-").map(Number); // m: 1-12; Date.UTC(a, m, ...) já é o mês seguinte
+    const ultimo = new Date(Date.UTC(a, m + 1, 0)).getUTCDate();
+    return new Date(Date.UTC(a, m, Math.min(d, ultimo))).toISOString().slice(0, 10);
+  }
 
   // autoteste rápido (aparece no console se algo quebrar)
   const azul = { nome: "Azul-marinho", hex: "#000080" }, branco = { nome: "Branco", hex: "#FFFFFF" }, laranja = { nome: "Laranja", hex: "#FFA500" };
@@ -86,6 +92,9 @@
     === "Olá Bembem Dev, boa tarde! Me chamo Bia e tenho interesse no serviço \"Loja\".\n\n• Serviço: Loja\n• Inclui: Catálogo, Preços\n• Prazo: Sem pressa\n• Cores: Ainda não sei\n• Sugestões: Quero logo", "mensagem do serviço errada");
   console.assert(mensagem({ nome: "Cai", nicho: "Blog", tipos: ["Site"], prazo: "Sem pressa", cor: "paleta", paleta: [azul, branco, laranja, azul] }, 20).endsWith("• Cor opcional: Azul-marinho (#000080)"), "cor opcional errada");
   console.assert(dataBR("2026-12-05") === "05/12/2026", "data errada");
+  console.assert(maisUmMes("2026-12-06") === "2027-01-06" && maisUmMes("2026-12-31") === "2027-01-31"
+    && maisUmMes("2027-01-31") === "2027-02-28" && maisUmMes("2028-01-31") === "2028-02-29"
+    && maisUmMes("2026-03-31") === "2026-04-30" && maisUmMes("2026-02-28") === "2026-03-28", "1 mês errado");
 
   /* ---------- TELA DO CHAT ---------- */
   const chat = document.getElementById("chat");
@@ -271,7 +280,7 @@
     opcoes.innerHTML = `
       <div class="chat__datas">
         <label>Começando de: <input type="date" id="data-ini" min="${iso(hoje)}" required></label>
-        <label>Até o dia: <input type="date" id="data-fim" min="${iso(hoje)}" required></label>
+        <label>Até o dia: <input type="date" id="data-fim" min="${maisUmMes(iso(hoje))}" required></label>
         <p class="chat__aviso" aria-live="polite"></p>
         <button class="btn btn--bloco" type="button" id="datas-ok">Confirmar datas <i data-lucide="calendar-check"></i></button>
         <button class="chat__voltar" type="button" id="datas-voltar">Escolher outro prazo</button>
@@ -279,17 +288,20 @@
     C.icones();
     const ini = opcoes.querySelector("#data-ini"), fim = opcoes.querySelector("#data-fim");
     const aviso = opcoes.querySelector(".chat__aviso");
-    if (r.datas) { ini.value = r.datas[0]; fim.value = r.datas[1]; fim.min = r.datas[0]; } // escolhidas antes
+    // prazo mínimo de 1 mês: a data final vai de (inicial + 1 mês) em diante
+    const minimo = () => maisUmMes(ini.value || iso(hoje));
+    const regra = () => `A data final deve ser ${dataBR(minimo())} ou depois (prazo mínimo de 1 mês).`;
+    if (r.datas) { ini.value = r.datas[0]; fim.value = r.datas[1]; fim.min = minimo(); } // escolhidas antes
     ini.addEventListener("change", () => {
-      fim.min = ini.value || iso(hoje);
-      if (fim.value && fim.value < ini.value) fim.value = "";
-      aviso.textContent = "";
+      fim.min = minimo();
+      if (fim.value && fim.value < fim.min) fim.value = ""; // ficou menor que 1 mês: escolher de novo
+      aviso.textContent = ini.value ? regra() : "";
     });
-    fim.addEventListener("change", () => { aviso.textContent = ""; });
+    fim.addEventListener("change", () => { aviso.textContent = fim.value && fim.value < minimo() ? regra() : ""; });
     opcoes.querySelector("#datas-ok").addEventListener("click", () => {
       if (!ini.value || !fim.value) return (aviso.textContent = "Escolha as duas datas.");
       if (ini.value < iso(hoje)) return (aviso.textContent = "A data inicial não pode ser no passado.");
-      if (fim.value < ini.value) return (aviso.textContent = "A data final não pode ser antes da inicial.");
+      if (fim.value < minimo()) return (aviso.textContent = regra());
       r.datas = [ini.value, fim.value];
       r.periodo = `${dataBR(ini.value)} até ${dataBR(fim.value)}`;
       responder(`${UM_MES}\nComeçando de: ${dataBR(ini.value)}\nAté o dia: ${dataBR(fim.value)}`, UM_MES);
