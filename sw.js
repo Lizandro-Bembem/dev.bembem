@@ -3,7 +3,7 @@
    Ao publicar mudanças, aumente VERSAO para os visitantes
    receberem os arquivos novos.
    ============================================================= */
-const VERSAO = "bembem-v24";
+const VERSAO = "bembem-v25";
 const CDN = "bembem-cdn-v1";
 
 const ARQUIVOS = [
@@ -41,13 +41,15 @@ self.addEventListener("fetch", (e) => {
   // vídeos chegam em pedaços (Range): o cache não guarda resposta parcial, então passam direto
   if (req.headers.has("range") || url.pathname.endsWith(".mp4")) return;
 
-  // Páginas: tenta a internet primeiro (sempre atualizado); sem internet, usa a cópia
-  if (req.mode === "navigate" && url.origin === location.origin) {
+  // Páginas, estilos e scripts: tenta a internet primeiro (sempre atualizados e da mesma versão;
+  // uma página nova com script antigo do cache deixava de criar partes da tela); sem internet, usa a cópia
+  if (url.origin === location.origin && (req.mode === "navigate" || /\.(css|js|webmanifest)$/.test(url.pathname))) {
     e.respondWith(
-      fetch(req)
+      // "no-cache": confere com o servidor se mudou (o GitHub Pages deixa o navegador guardar por 10 min)
+      fetch(req, { cache: "no-cache" })
         // só guarda páginas que vieram certas (um 404/erro não vira a cópia "sem internet")
         .then((r) => { if (r.ok) { const copia = r.clone(); caches.open(VERSAO).then((c) => c.put(req, copia)); } return r; })
-        .catch(() => caches.match(req, { ignoreSearch: true }).then((r) => r || caches.match("index.html")))
+        .catch(() => caches.match(req, { ignoreSearch: true }).then((r) => r || (req.mode === "navigate" ? caches.match("index.html") : Response.error())))
     );
     return;
   }

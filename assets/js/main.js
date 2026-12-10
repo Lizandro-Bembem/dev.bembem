@@ -222,7 +222,11 @@
   topo.title = "Voltar ao início";
   topo.innerHTML = '<i data-lucide="arrow-up"></i>';
   document.body.append(topo);
-  const mostrarTopo = () => document.body.classList.toggle("topo-visivel", scrollY > innerHeight * 0.6);
+  topo.addEventListener("click", (e) => {
+    e.preventDefault(); // rolagem suave feita aqui: o Safari nem sempre anima o pulo pela âncora
+    scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  });
+  const mostrarTopo = () => document.body.classList.toggle("topo-visivel", scrollY > 300);
   addEventListener("scroll", mostrarTopo, { passive: true }); mostrarTopo();
 
   /* ---------- SERVIÇOS: "Quero esse" leva o serviço escolhido ao assistente ----------

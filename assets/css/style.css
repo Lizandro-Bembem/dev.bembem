@@ -373,12 +373,15 @@ body.saindo main, body.saindo .rodape { animation: paginaSai .35s var(--ease) fo
    Quando eles saem de cena (rodapé, chat, menu), a seta desce para o lugar deles. */
 .topo-btn {
   --base: calc(16px + 54px * 2 + 12px * 2);
-  position: fixed; right: 20px; bottom: var(--base); z-index: 55; width: 46px; height: 46px; color: var(--texto);
+  position: fixed; right: 20px; bottom: var(--base); z-index: 61; width: 46px; height: 46px; color: #fff;
   box-shadow: var(--sombra); opacity: 0; visibility: hidden; transform: translateY(14px);
   transition: opacity .3s, visibility .3s, transform .35s var(--ease), bottom .5s var(--ease), background-color .3s;
 }
 .topo-btn svg { width: 22px; height: 22px; }
 .topo-visivel .topo-btn { opacity: 1; visibility: visible; transform: none; }
+/* cor da marca (índigo no claro, laranja no escuro): a seta se destaca em qualquer seção */
+.topo-btn, .topo-btn:hover { background-color: var(--indigo) !important; border-color: rgba(255, 255, 255, .35) !important; }
+[data-theme="dark"] .topo-btn, [data-theme="dark"] .topo-btn:hover { background-color: var(--laranja) !important; color: var(--texto-no-laranja); }
 .topo-visivel .topo-btn:hover { transform: translateY(-3px); }
 .rodape-visivel .topo-btn { bottom: 16px; }
 .menu-aberto .topo-btn { opacity: 0; visibility: hidden; }
@@ -1195,38 +1198,27 @@ h1 .destaque, h2 .destaque, .destaque .ch, .destaque .palavra {
   .valor__lado--dir { align-self: end; margin-bottom: 12vh; }
 }
 
-/* Uma composição só, em camadas do mesmo tamanho (1000 x 1000), sempre alinhadas (fotos reais):
-   pedra > costas da carteira (forro) > nota > sombra da boca > frente da carteira.
-   A nota fica DENTRO da carteira: à frente do forro e atrás do couro da frente, então começa
-   parcialmente encoberta e vai aparecendo conforme sobe pela abertura.
-   --entrada (0 a 1) faz o conjunto inteiro subir e aparecer; --nota (0 a 1) puxa a nota para fora. */
+/* Uma composição só (fotos reais): pedra, nota de R$ 100 e carteira preta em pé e levemente aberta.
+   A carteira e a nota usam o mesmo quadro (1000 x 900); a pedra, um quadro 1000 x 1000 que passa
+   um pouco por baixo. --entrada (0 a 1) faz o conjunto subir e aparecer; --nota (0 a 1) puxa a nota
+   de dentro da carteira: começa encaixada na abertura, só com a ponta à vista. */
 .carteira {
-  --entrada: 0; position: relative; width: min(460px, 90vw); aspect-ratio: 1; margin: clamp(10px, 3vw, 40px) auto 0;
+  --entrada: 0; position: relative; width: min(460px, 90vw); aspect-ratio: 1000 / 900; margin: clamp(30px, 5vw, 60px) auto 0;
   opacity: var(--entrada); transform: translateY(calc((1 - var(--entrada)) * 70px)) scale(calc(.94 + var(--entrada) * .06));
   will-change: transform, opacity;
 }
-.carteira__brilho { position: absolute; inset: 0 -12% 26%; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--laranja) 40%, transparent), transparent); opacity: calc(.3 + var(--nota) * .5); }
-.carteira__apoio, .carteira__fundo, .carteira__foto { position: absolute; inset: 0; width: 100%; height: 100%; }
-.carteira__apoio { z-index: 1; }
-.carteira__fundo { z-index: 2; }
-.carteira__foto { z-index: 5; }
-/* a nota só aparece pela abertura: nunca ao lado da carteira nem abaixo dela */
-.carteira__bolso { position: absolute; inset: 0; z-index: 3; clip-path: polygon(0 -100%, 100% -100%, 100% 21%, 82.8% 21%, 82.8% 66%, 18.4% 66%, 18.4% 23.5%, 0 23.5%); }
+.carteira__brilho { position: absolute; inset: -4% -12% 20%; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--laranja) 40%, transparent), transparent); opacity: calc(.3 + var(--nota) * .5); }
+.carteira__apoio { position: absolute; left: 0; top: 0; width: 100%; height: auto; z-index: 1; }
+.carteira__foto { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; }
+/* a nota fica atrás da carteira: aparece só pela abertura, nunca ao lado nem por baixo dela */
+.carteira__bolso { position: absolute; inset: 0; z-index: 2; clip-path: polygon(0 -100%, 100% -100%, 100% 25%, 82.6% 25%, 82.6% 73%, 18.6% 73%, 18.6% 27%, 0 27%); }
 .carteira__nota {
-  position: absolute; left: 30%; width: 54%; height: auto; top: 25%; border-radius: 3px;
-  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, .45));
-  transform: translateY(calc(-28% - var(--nota) * 70%)) rotate(calc(-5deg - var(--nota) * 7deg));
+  position: absolute; left: 30%; width: 54%; height: auto; top: 28%; border-radius: 3px;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, .45));
+  transform: translateY(calc(-26% - var(--nota) * 74%)) rotate(calc(-5deg - var(--nota) * 7deg));
   will-change: transform;
 }
-/* sombra logo acima da borda do couro da frente: a parte da nota que ainda está dentro fica no escuro */
-.carteira__boca {
-  position: absolute; inset: 0; z-index: 4; pointer-events: none;
-  clip-path: polygon(18.1% 24.6%, 19.9% 25.2%, 22.5% 25.900000000000002%, 31.4% 26.2%, 40.3% 25.8%, 49.2% 25.6%, 55.9% 25.1%, 62.5% 24.5%, 66.1% 23.900000000000002%, 75.9% 23.400000000000002%, 80.3% 23.2%, 82.1% 23.6%, 83.1% 24.400000000000002%, 83.1% 18.1%, 82.1% 17.3%, 80.3% 16.9%, 75.9% 17.1%, 66.1% 17.6%, 62.5% 18.2%, 55.9% 18.8%, 49.2% 19.3%, 40.3% 19.5%, 31.4% 19.9%, 22.5% 19.6%, 19.9% 18.9%, 18.1% 18.3%);
-  background: linear-gradient(180deg, transparent 17%, rgba(6, 4, 18, .62) 25.5%);
-  /* só onde existe o interior da carteira (forro e nota), nunca no fundo da seção */
-  -webkit-mask: url("../img/valor/carteira-fundo.webp") 0 0 / 100% 100% no-repeat; mask: url("../img/valor/carteira-fundo.webp") 0 0 / 100% 100% no-repeat;
-}
-@media (hover: hover) { .carteira:hover .carteira__nota { transform: translateY(calc(-28% - var(--nota) * 70% - 8px)) rotate(calc(-5deg - var(--nota) * 7deg)); transition: transform .5s var(--ease); } }
+@media (hover: hover) { .carteira:hover .carteira__nota { transform: translateY(calc(-26% - var(--nota) * 74% - 8px)) rotate(calc(-5deg - var(--nota) * 7deg)); transition: transform .5s var(--ease); } }
 
 /* ---------- CÉU com nuvens ---------- */
 /* Sem borda no fim: o céu (cores e nuvens) se dissolve aos poucos na cor de fundo da
