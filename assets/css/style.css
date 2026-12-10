@@ -1098,7 +1098,7 @@ html:not(.app) .cabecalho.rolou::before {
   box-shadow: 0 24px 50px -28px color-mix(in srgb, var(--laranja) 90%, transparent);
 }
 .parabens { background: linear-gradient(135deg, var(--laranja) 45%, var(--laranja-escuro)); }
-.rodape { background: var(--indigo-escuro); }
+.rodape { background: linear-gradient(180deg, var(--indigo), var(--indigo-escuro)); }
 .flutuante { box-shadow: 0 14px 28px -12px rgba(23, 15, 69, .55); }
 .mascote__balao { box-shadow: var(--sombra-forte); }
 
@@ -1158,8 +1158,18 @@ h1 .destaque, h2 .destaque, .destaque .ch, .destaque .palavra {
 .valor {
   --nota: 0; /* 0 a 1, vem de efeitos.js conforme a rolagem */
   position: relative; overflow: hidden; color: #fff; padding: clamp(80px, 11vw, 140px) 0 clamp(40px, 6vw, 70px);
-  /* sem degradê vindo de Serviços: os testes deixavam o título branco sobre um tom acinzentado */
+  /* a 1ª camada liga com Serviços: começa no mesmo lilás em que Serviços termina e desce
+     pelo índigo da marca até o índigo escuro (paradas explícitas: sem passar por cinza) */
+  --emenda: clamp(170px, 20vw, 280px);
   background:
+    linear-gradient(180deg, var(--fim-servicos) 0, color-mix(in srgb, var(--indigo) 28%, var(--fim-servicos)) 22%,
+      color-mix(in srgb, var(--indigo) 75%, var(--fim-servicos)) 50%, var(--indigo) 76%, var(--indigo-escuro) 100%) top / 100% var(--emenda) no-repeat,
+    radial-gradient(55% 45% at 50% 62%, color-mix(in srgb, var(--laranja) 26%, transparent), transparent 70%),
+    radial-gradient(40% 50% at 10% 10%, color-mix(in srgb, var(--indigo) 80%, transparent), transparent 70%),
+    var(--indigo-escuro);
+  background:
+    linear-gradient(in oklab 180deg, var(--fim-servicos) 0, color-mix(in oklab, var(--indigo) 28%, var(--fim-servicos)) 22%,
+      color-mix(in oklab, var(--indigo) 75%, var(--fim-servicos)) 50%, var(--indigo) 76%, var(--indigo-escuro) 100%) top / 100% var(--emenda) no-repeat,
     radial-gradient(55% 45% at 50% 62%, color-mix(in srgb, var(--laranja) 26%, transparent), transparent 70%),
     radial-gradient(40% 50% at 10% 10%, color-mix(in srgb, var(--indigo) 80%, transparent), transparent 70%),
     var(--indigo-escuro);
@@ -1176,27 +1186,28 @@ h1 .destaque, h2 .destaque, .destaque .ch, .destaque .palavra {
   .valor__lado--dir { align-self: end; margin-bottom: 12vh; }
 }
 
-/* Uma composição só, em três camadas do mesmo tamanho (1000 x 900), sempre alinhadas:
-   rocha escura, nota de R$ 100 e carteira preta em pé e levemente aberta (fotos reais).
-   --entrada (0 a 1) faz o conjunto inteiro subir e aparecer; --nota faz a nota sair pela abertura. */
+/* Uma composição só, em três camadas do mesmo tamanho (1000 x 860), sempre alinhadas:
+   bloco de concreto, nota de R$ 100 e carteira deitada na horizontal (fotos reais).
+   --entrada (0 a 1) faz o conjunto inteiro subir e aparecer; --nota faz a nota sair de dentro. */
 .carteira {
-  --entrada: 0; position: relative; width: min(460px, 90vw); aspect-ratio: 1000 / 900; margin: clamp(30px, 5vw, 60px) auto 0;
+  --entrada: 0; position: relative; width: min(440px, 88vw); aspect-ratio: 1000 / 860; margin: clamp(56px, 8vw, 84px) auto 0;
   opacity: var(--entrada); transform: translateY(calc((1 - var(--entrada)) * 70px)) scale(calc(.94 + var(--entrada) * .06));
   will-change: transform, opacity;
 }
-.carteira__brilho { position: absolute; inset: -4% -12% 20%; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--laranja) 40%, transparent), transparent); opacity: calc(.3 + var(--nota) * .5); }
+.carteira__brilho { position: absolute; inset: -6% -14% 30%; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--laranja) 40%, transparent), transparent); opacity: calc(.3 + var(--nota) * .5); }
 .carteira__apoio, .carteira__foto { position: absolute; inset: 0; width: 100%; height: 100%; }
 .carteira__apoio { z-index: 1; }
 .carteira__foto { z-index: 3; }
-/* a nota fica atrás da carteira: aparece acima da abertura e nunca ao lado nem por baixo dela */
-.carteira__bolso { position: absolute; inset: 0; z-index: 2; clip-path: polygon(0 -100%, 100% -100%, 100% 25%, 82.6% 25%, 82.6% 73%, 18.6% 73%, 18.6% 27%, 0 27%); }
+/* a nota fica atrás da carteira e só aparece acima da borda de baixo dela (o "bolso"),
+   então nunca surge por baixo da carteira enquanto sobe */
+.carteira__bolso { position: absolute; inset: 0; z-index: 2; clip-path: polygon(0 -60%, 100% -60%, 100% 29.1%, 79% 30.2%, 76% 31.9%, 71% 35.9%, 66% 39.9%, 61% 43.8%, 56% 48.3%, 51% 52.1%, 46% 51.5%, 41% 46.6%, 36% 40.9%, 31% 35.1%, 26% 29.3%, 22.5% 26.7%, 0% 26.7%); }
 .carteira__nota {
-  position: absolute; left: 30%; width: 54%; height: auto; top: 28%; border-radius: 3px;
-  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, .45));
-  transform: translateY(calc(-30% - var(--nota) * 60%)) rotate(-12deg);
+  position: absolute; left: 31%; width: 46%; height: auto; top: 23%; border-radius: 3px;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .4));
+  transform: translateY(calc(var(--nota) * -125%)) rotate(-6deg);
   will-change: transform;
 }
-@media (hover: hover) { .carteira:hover .carteira__nota { transform: translateY(calc(-30% - var(--nota) * 60% - 8px)) rotate(-12deg); transition: transform .5s var(--ease); } }
+@media (hover: hover) { .carteira:hover .carteira__nota { transform: translateY(calc(var(--nota) * -125% - 8px)) rotate(-6deg); transition: transform .5s var(--ease); } }
 
 /* ---------- CÉU com nuvens ---------- */
 /* Sem borda no fim: o céu (cores e nuvens) se dissolve aos poucos na cor de fundo da
@@ -1365,29 +1376,8 @@ h1 .destaque, h2 .destaque, .destaque .ch, .destaque .palavra {
   --faixa: clamp(56px, 7vw, 96px); padding-top: var(--faixa);
   background:
     linear-gradient(180deg, var(--bg), var(--indigo-escuro)) top / 100% var(--faixa) no-repeat,
-    var(--indigo-escuro) bottom / 100% calc(100% - var(--faixa) + 1px) no-repeat; /* bloco do rodapé: cor sólida, a mesma da faixa */
+    linear-gradient(180deg, var(--indigo), var(--indigo-escuro)) bottom / 100% calc(100% - var(--faixa) + 1px) no-repeat;
 }
-/* Bloco do rodapé (abaixo da faixa de palavras): marca e frase à esquerda, links em colunas,
-   linha de direitos embaixo. Fundo sólido, espaçamento folgado, hierarquia clara. */
-.rodape__conteudo { margin-top: 0; padding-top: clamp(36px, 5vw, 56px); }
-.rodape__grid { gap: 32px; }
-.rodape__marca { flex-direction: column; align-items: flex-start; gap: 14px; }
-.rodape__nome { display: inline-flex; align-items: center; gap: 12px; min-height: 0; font-family: var(--fonte-titulo); font-weight: 800; font-size: 1.3rem; letter-spacing: -.02em; color: #fff; }
-.rodape__nome:hover { transform: none; color: #fff; }
-.rodape__nome b:last-child { color: var(--laranja); }
-.rodape__logo { width: 44px; height: 44px; padding: 7px; border-radius: 13px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .12); }
-.rodape__slogan { font-family: inherit; font-weight: 400; font-size: .95rem; line-height: 1.6; color: rgba(237, 235, 250, .72); max-width: 32ch; }
-.rodape h4 { margin-bottom: 14px; font-size: .7rem; letter-spacing: .16em; color: rgba(237, 235, 250, .55); }
-.rodape__duplas { gap: 4px 28px; }
-.rodape__duplas a { color: rgba(237, 235, 250, .88); }
-.rodape__duplas a:hover { color: var(--laranja); }
-.rodape__base { margin-top: clamp(32px, 4vw, 44px); padding: 18px 0 6px; border-top-color: rgba(255, 255, 255, .1); color: rgba(237, 235, 250, .5); letter-spacing: .01em; }
-@media (max-width: 759px) {
-  .rodape__grid { gap: 26px; }
-  .rodape h4 { display: block; margin-bottom: 8px; }
-  .rodape__duplas { grid-template-columns: 1fr 1fr; gap: 0 16px; }
-}
-@media (min-width: 760px) { .rodape__grid { grid-template-columns: 1.4fr auto auto; gap: clamp(40px, 6vw, 88px); } }
 
 /* Troca de tema e de idioma: a página inteira passa de uma versão para a outra num
    esmaecer curto (View Transitions). Durante a troca as transições de cada elemento
@@ -1427,21 +1417,19 @@ html.trocando *, html.trocando *::before, html.trocando *::after { transition: n
   #como-funciona.fixa .encerramento { margin-top: 2.5vh; }
 }
 
-#como-funciona .encerramento .btn, #como-funciona .encerramento .btn:hover { box-shadow: none; }
-
 /* ---------- 17. VIDRO DISCRETO: SÓ BARRAS E BOTÕES (site e app instalado) ----------
    Cabeçalho, menu do celular, seletor de idioma e botões ganham um vidro leve: a cor da
    marca quase sólida (o texto mantém o contraste), um reflexo suave em cima, borda clara e
    desfoque do que passa por trás. Cards, textos e seções continuam sólidos.
    Sem suporte a backdrop-filter, ou com "reduzir transparência", fica o fundo sólido de antes. */
 :root {
-  --vidro-reflexo: linear-gradient(180deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 75%); /* contínuo: sem linha no meio */
+  --vidro-reflexo: linear-gradient(180deg, rgba(255, 255, 255, .24), rgba(255, 255, 255, .05) 50%, rgba(255, 255, 255, 0) 56%);
   --vidro-borda-clara: rgba(255, 255, 255, .42);
   --vidro-brilho: inset 0 1px 0 rgba(255, 255, 255, .45), inset 0 -1px 0 rgba(255, 255, 255, .06);
   --vidro-desfoque: blur(12px) saturate(160%);
 }
 :root[data-theme="dark"] {
-  --vidro-reflexo: linear-gradient(180deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, 0) 75%);
+  --vidro-reflexo: linear-gradient(180deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .03) 50%, rgba(255, 255, 255, 0) 56%);
   --vidro-borda-clara: rgba(255, 255, 255, .16);
   --vidro-brilho: inset 0 1px 0 rgba(255, 255, 255, .18), inset 0 -1px 0 rgba(255, 255, 255, .04);
 }
@@ -1477,8 +1465,6 @@ html.trocando *, html.trocando *::before, html.trocando *::after { transition: n
     .btn:hover { box-shadow: var(--vidro-brilho), 0 2px 4px rgba(38, 26, 102, .08), 0 18px 34px -14px color-mix(in srgb, var(--cor) 85%, transparent); }
   }
   .btn--claro { border-color: color-mix(in srgb, var(--linha) 70%, var(--vidro-borda-clara)); }
-  /* "Começar agora" em Como funciona: cor uniforme, sem reflexo e sem a sombra que fazia uma faixa embaixo */
-  #como-funciona .encerramento .btn, #como-funciona .encerramento .btn:hover { background-image: none; background-color: var(--cor); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14); }
 
   /* botões claros: ícones, filtros, opções, "Mostrar o Lizandro", idioma ativo */
   .icone-btn, .filtro, .mascote__abrir, .chat__opcao {

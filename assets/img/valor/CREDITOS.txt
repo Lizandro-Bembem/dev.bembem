@@ -1,14 +1,14 @@
 Fotos da seção "Um bom site pode fazer sua empresa vender muito mais"
-(composição inspirada na referência enviada; as imagens abaixo são fotos de licença livre)
 
-carteira-preta.webp (carteira recortada; a mão que a segurava foi removida e o couro reconstruído)
-  - "Leather bi-fold wallet by Eugene Pik (2021) 06" - Eugene Pik - CC BY-SA 4.0
-    https://commons.wikimedia.org/wiki/File:Leather_bi-fold_wallet_by_Eugene_Pik_(2021)_06.jpg
+carteira.webp (carteira recortada do fundo branco; o texto gravado na plaqueta foi apagado)
+  - "A men's wallet" - Pixloom - CC BY-SA 4.0
+    https://commons.wikimedia.org/wiki/File:A_men's_wallet.jpg
   Segue a mesma licença CC BY-SA 4.0.
 
-apoio-rocha.webp (rocha recortada, com luz e sombra de contato da carteira)
-  - "Basaltic Andesite from Paricutin volcano in Mexico - Smithsonian Rock Sample" - Smithsonian Institution - CC0
-    https://commons.wikimedia.org/wiki/File:Basaltic_Andesite_from_Paricutin_volcano_in_Mexico_-_Smithsonian_Rock_Sample.jpg
+apoio-concreto.webp (bloco montado a partir da textura, com sombra de contato da carteira)
+  - "Concrete texture" - Daniel Schwen - CC BY-SA 4.0
+    https://commons.wikimedia.org/wiki/File:Concrete_texture.jpg
+  Segue a mesma licença CC BY-SA 4.0.
 
 nota-100.webp
   - "100 Brazil real Second Obverse" - domínio público (Wikimedia Commons)
