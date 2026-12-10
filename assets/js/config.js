@@ -61,8 +61,9 @@ window.BEMBEM = {
 
   /* ---------- PROJETOS ----------
      categoria: "sites" | "sistemas" | "aplicativos"
-     url: link do projeto. Deixe "" para mostrar "Em breve".
+     url: endereço do projeto (só aparece como texto na barra da janela; não vira link).
      video/poster: gravação real do projeto (assets/video) e a imagem de capa.
+     Sem poster, a capa mostra "Em breve".
      formato: "tela" (janela de navegador) ou "celular" (moldura de celular).
      Para adicionar, copie um bloco { ... } e edite. */
   projetos: [

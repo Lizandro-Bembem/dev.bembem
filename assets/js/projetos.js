@@ -1,7 +1,8 @@
 /* =============================================================
    PROJETOS - monta os cards a partir de BEMBEM.projetos (config.js),
    filtro por categoria e a demonstração em vídeo (janela sobreposta).
-   O vídeo é uma gravação real do projeto; "Visitar projeto" abre o site.
+   O vídeo é uma gravação real do projeto e abre aqui mesmo: nenhum link
+   leva ao site externo (a pessoa não sai da página).
    ============================================================= */
 (() => {
   const C = BEMBEM;
@@ -31,10 +32,9 @@
           <p class="texto-suave">${esc(p.descricao)}</p>
           <ul class="tags">${p.tags.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
           <div class="botoes">
-            ${p.video ? `<button class="btn" type="button" data-demo="${i}"><i data-lucide="play"></i> Ver demonstração</button>` : ""}
-            ${p.url
-              ? `<a class="btn btn--claro" href="${esc(p.url)}" target="_blank" rel="noopener">Visitar projeto <i data-lucide="external-link"></i></a>`
-              : `<a class="btn btn--indigo" href="#contato">Quero um assim <i data-lucide="arrow-right"></i></a>`}
+            ${p.video
+              ? `<button class="btn" type="button" data-demo="${i}"><i data-lucide="play"></i> Ver demonstração</button>`
+              : `<a class="btn" href="#contato">Quero um assim <i data-lucide="arrow-right"></i></a>`}
           </div>
         </div>
       </article>`;
@@ -71,9 +71,6 @@
     demo.querySelector(".demo__cat").innerHTML = `<i data-lucide="${icone}"></i> ${nomeCat}`;
     demo.querySelector(".demo__titulo").textContent = p.titulo;
     demo.querySelector(".demo__descricao").textContent = p.descricao;
-    const visitar = demo.querySelector(".demo__visitar");
-    visitar.hidden = !p.url;
-    if (p.url) visitar.href = p.url;
     C.icones();
     demo.showModal();
     document.documentElement.classList.add("demo-aberta");

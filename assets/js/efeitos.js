@@ -1,7 +1,8 @@
 /* =============================================================
    EFEITOS LIGADOS À ROLAGEM (sem prender a página)
-   - Seção "valor": o título acende palavra por palavra e a nota
-     sobe da carteira conforme a seção passa pela tela.
+   - Seção "valor": o título acende palavra por palavra (todas acesas
+     antes de o título chegar ao meio da tela), o conjunto carteira + toco
+     sobe junto e a nota sai da carteira conforme a seção passa pela tela.
    - Céu: camadas de nuvens andam em velocidades diferentes (profundidade).
    Tudo com transform/opacity, calculado no máximo 1x por quadro e só
    enquanto a parte está perto da tela. Com "reduzir movimento", fica parado.
@@ -34,6 +35,8 @@
   /* ---------- Quanto cada parte já passou pela tela (0 a 1) ---------- */
   const valor = document.querySelector(".valor");
   const titulo = valor?.querySelector("[data-palavras]");
+  const carteira = valor?.querySelector(".carteira");
+  const entre = (v) => Math.min(1, Math.max(0, v));
   const ceu = document.querySelector(".ceu");
   const camadas = ceu ? [...ceu.querySelectorAll("[data-nuvem]")] : [];
   // 0 quando o topo do elemento entra por baixo da tela; 1 quando a base sai por cima
@@ -55,9 +58,17 @@
     pedido = 0;
     if (valor && (perto.has(valor) || parado)) {
       const p = parado ? 1 : passagem(valor);
-      // a nota sobe entre 20% e 55% da passagem; o título acende entre 15% e 50%
-      valor.style.setProperty("--nota", Math.min(1, Math.max(0, (p - 0.2) / 0.35)).toFixed(3));
-      const luz = Math.min(1, Math.max(0, (p - 0.15) / 0.35));
+      const h = innerHeight;
+      // a nota sobe entre 20% e 55% da passagem da seção
+      valor.style.setProperty("--nota", entre((p - 0.2) / 0.35).toFixed(3));
+      // o título acende enquanto sobe de baixo da tela até 60% da altura dela: todas as palavras
+      // ficam acesas com o título ainda inteiro à vista
+      const luz = parado || !titulo ? 1 : entre((h - titulo.getBoundingClientRect().top) / (h * 0.4));
+      // carteira e toco (uma imagem só) entram juntos: prontos quando 55% deles já está na tela
+      if (carteira) {
+        const r = carteira.getBoundingClientRect();
+        carteira.style.setProperty("--entrada", parado ? 1 : entre((h - r.top) / (r.height * 0.55)).toFixed(3));
+      }
       const lista = titulo?._palavras || [];
       lista.forEach((w, i) => {
         const a = Math.min(1, Math.max(0, luz * lista.length - i));

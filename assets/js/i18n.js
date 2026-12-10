@@ -149,7 +149,7 @@
 
   C.trocarIdioma = (para = C.idioma() === "en" ? "pt" : "en") => {
     try { localStorage.setItem("bembem-idioma", JSON.stringify(para)); } catch {}
-    aplicar(para);
+    (C.transicao || ((mudar) => mudar()))(() => aplicar(para)); // esmaecer curto entre os textos (main.js)
   };
 
   // tudo o que for criado depois (menu, balões, chat) entra já no idioma certo

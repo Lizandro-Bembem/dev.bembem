@@ -1158,7 +1158,8 @@ h1 .destaque, h2 .destaque, .destaque .ch, .destaque .palavra {
 .valor {
   --nota: 0; /* 0 a 1, vem de efeitos.js conforme a rolagem */
   position: relative; overflow: hidden; color: #fff; padding: clamp(80px, 11vw, 140px) 0 clamp(40px, 6vw, 70px);
-  background:
+  background: /* a 1ª camada faz a passagem suave da seção de cima (sem linha marcada) */
+    linear-gradient(180deg, var(--bg) 0, color-mix(in srgb, var(--bg) 0%, transparent) clamp(110px, 14vw, 190px)),
     radial-gradient(55% 45% at 50% 62%, color-mix(in srgb, var(--laranja) 26%, transparent), transparent 70%),
     radial-gradient(40% 50% at 10% 10%, color-mix(in srgb, var(--indigo) 80%, transparent), transparent 70%),
     var(--indigo-escuro);
@@ -1175,40 +1176,43 @@ h1 .destaque, h2 .destaque, .destaque .ch, .destaque .palavra {
   .valor__lado--dir { align-self: end; margin-bottom: 12vh; }
 }
 
-.carteira { position: relative; width: min(330px, 74vw); aspect-ratio: 33 / 30; margin: 0 auto; }
-.carteira__brilho { position: absolute; inset: 18% -20% -6%; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--laranja) 45%, transparent), transparent); opacity: calc(.35 + var(--nota) * .5); }
+/* Fotos reais: carteira em pé sobre o toco (uma imagem só) e a nota de R$ 100 atrás dela.
+   --entrada (0 a 1) faz o conjunto subir e aparecer; --nota faz a nota sair de dentro. */
+.carteira {
+  --entrada: 0; position: relative; width: min(290px, 64vw); aspect-ratio: 633 / 781; margin: clamp(48px, 7vw, 70px) auto 0;
+  opacity: var(--entrada); transform: translateY(calc((1 - var(--entrada)) * 70px)) scale(calc(.94 + var(--entrada) * .06));
+  will-change: transform, opacity;
+}
+.carteira__brilho { position: absolute; inset: 0 -24% 18%; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--laranja) 42%, transparent), transparent); opacity: calc(.3 + var(--nota) * .5); }
+.carteira__foto { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; filter: drop-shadow(0 28px 34px rgba(0, 0, 0, .55)); }
 .carteira__nota {
-  position: absolute; left: 9%; right: 9%; top: 14%; z-index: 1; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .35));
-  transform: translateY(calc(48% - var(--nota) * 70%)) rotate(calc(-7deg + var(--nota) * 4deg));
+  /* fica atrás da carteira (que ocupa de 28% a 92% da largura) e sobe pela abertura de cima */
+  position: absolute; left: 31%; width: 58%; height: auto; top: 4%; z-index: 1; border-radius: 3px;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .45));
+  transform: translateY(calc(30% - var(--nota) * 120%)) rotate(calc(-6deg + var(--nota) * 4deg));
   transform-origin: 50% 100%; will-change: transform;
 }
-.carteira__nota svg { width: 100%; height: auto; display: block; }
-.carteira__corpo {
-  position: absolute; left: 0; right: 0; bottom: 8%; height: 62%; z-index: 2; border-radius: 22px 22px 26px 26px;
-  background: linear-gradient(160deg, #2E2178 0%, var(--indigo) 38%, #120B3A 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), inset 0 -18px 30px rgba(0, 0, 0, .35), 0 30px 60px -20px rgba(0, 0, 0, .7);
-}
-.carteira__costura { position: absolute; inset: 9px; border-radius: 16px 16px 20px 20px; border: 1.5px dashed rgba(255, 227, 211, .28); }
-.carteira__aba {
-  position: absolute; right: -2px; top: 34%; width: 34%; height: 32%; border-radius: 14px 0 0 14px;
-  background: linear-gradient(160deg, #362889, #1A1150); box-shadow: -6px 6px 16px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .15);
-}
-.carteira__aba::after { content: ""; position: absolute; left: 14px; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; background: var(--laranja); box-shadow: 0 0 0 3px rgba(255, 255, 255, .12); }
-.carteira::before { /* parte de trás da carteira (a nota sai de dentro dela) */
-  content: ""; position: absolute; left: 3%; right: 3%; bottom: 46%; height: 26%; border-radius: 20px 20px 0 0; z-index: 0;
-  background: linear-gradient(180deg, #24196A, #150D45);
-}
-.carteira__base { position: absolute; left: 6%; right: 6%; bottom: 0; height: 12%; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .55), transparent); }
-@media (hover: hover) { .carteira:hover .carteira__nota { transform: translateY(calc(48% - var(--nota) * 70% - 6px)) rotate(calc(-7deg + var(--nota) * 4deg)); transition: transform .5s var(--ease); } }
+@media (hover: hover) { .carteira:hover .carteira__nota { transform: translateY(calc(30% - var(--nota) * 120% - 8px)) rotate(calc(-6deg + var(--nota) * 4deg)); transition: transform .5s var(--ease); } }
 
 /* ---------- CÉU com nuvens ---------- */
+/* Sem borda no fim: o céu (cores e nuvens) se dissolve aos poucos na cor de fundo da
+   seção seguinte, e as nuvens de baixo invadem um pouco os projetos antes de sumir. */
 .ceu {
-  position: relative; height: clamp(360px, 58vw, 640px); overflow: hidden; pointer-events: none; margin-bottom: -1px;
+  position: relative; z-index: 0; height: clamp(420px, 66vw, 760px); margin-bottom: clamp(-160px, -12vw, -90px); overflow: hidden; pointer-events: none;
   background: linear-gradient(180deg,
-    var(--indigo-escuro) 0%, var(--indigo) 28%,
-    color-mix(in srgb, var(--indigo) 60%, var(--claro)) 55%,
-    var(--claro) 78%, var(--bg) 100%);
+    var(--indigo-escuro) 0%, var(--indigo) 24%,
+    color-mix(in srgb, var(--indigo) 60%, var(--claro)) 46%,
+    color-mix(in srgb, var(--claro) 70%, var(--bg)) 66%,
+    color-mix(in srgb, var(--claro) 25%, var(--bg)) 82%, var(--bg) 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%); mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
 }
+[data-theme="dark"] .ceu {
+  background: linear-gradient(180deg,
+    var(--indigo-escuro) 0%, var(--indigo) 30%,
+    color-mix(in srgb, var(--indigo) 78%, var(--claro)) 52%,
+    color-mix(in srgb, var(--indigo) 55%, var(--bg)) 76%, var(--bg) 100%);
+}
+.ceu + .secao { z-index: 1; } /* os projetos ficam por cima do fim das nuvens */
 .ceu__estrelas {
   position: absolute; inset: 0 0 55% 0; opacity: .7;
   background-image: radial-gradient(1.4px 1.4px at 12% 22%, #fff 50%, transparent), radial-gradient(1px 1px at 28% 60%, #fff 50%, transparent),
@@ -1231,12 +1235,18 @@ h1 .destaque, h2 .destaque, .destaque .ch, .destaque .palavra {
 .n6 { width: 62vw; left: -18%; bottom: -14%; --t: 60s; }
 .n7 { width: 54vw; left: 26%; bottom: -20%; --t: 70s; animation-direction: alternate-reverse; }
 .n8 { width: 58vw; right: -22%; bottom: -12%; --t: 65s; }
+/* nuvens extras, mais baixas: fazem a passagem para a seção seguinte */
+.n9 { width: 70vw; left: -30%; bottom: -26%; --t: 85s; opacity: .9; }
+.n10 { width: 64vw; left: 18%; bottom: -30%; --t: 72s; opacity: .85; animation-direction: alternate-reverse; }
+.n11 { width: 66vw; right: -28%; bottom: -24%; --t: 78s; opacity: .9; }
+.n12 { width: 46vw; left: 30%; top: 52%; --t: 92s; }
 [data-theme="dark"] .nuvem { filter: brightness(.62) saturate(1.2); }
 [data-theme="dark"] .ceu__camada--fundo .nuvem { filter: brightness(.55) blur(1.5px); }
 @media (max-width: 700px) {
   .n1, .n3 { width: 44vw; } .n2 { display: none; }
   .n4, .n5 { width: 64vw; } .n6, .n7, .n8 { width: 96vw; }
   .n7 { left: 10%; }
+  .n9, .n10, .n11 { width: 120vw; } .n10 { left: 0; } .n12 { width: 80vw; left: 10%; }
 }
 
 /* ---------- PROJETOS: capa + demonstração em vídeo ---------- */
@@ -1299,7 +1309,6 @@ h1 .destaque, h2 .destaque, .destaque .ch, .destaque .palavra {
 .demo__info > div { flex: 1 1 320px; }
 .demo__titulo { font-size: clamp(1.2rem, 2.4vw, 1.5rem); margin-bottom: .3em; }
 .demo__descricao { margin: 0; font-size: .93rem; max-width: 70ch; }
-.demo__visitar[hidden] { display: none; }
 @media (max-width: 600px) { .demo__caixa { padding: 10px; border-radius: 20px; } .demo__fechar { top: 16px; right: 16px; } .demo__info .btn { width: 100%; } }
 
 /* ---------- COMO FUNCIONA: linha do tempo editorial ---------- */
@@ -1319,6 +1328,62 @@ h1 .destaque, h2 .destaque, .destaque .ch, .destaque .palavra {
   font-weight: 500; font-size: 1.05rem; box-shadow: var(--sombra);
 }
 .parabens svg { color: var(--laranja); }
+
+/* ---------- 16. TRANSIÇÕES SUAVES (seções, tema, idioma) E LINHA DO TEMPO PRESA ---------- */
+/* Letras com gradiente: a caixa de cada letra ganha uma folga à direita para o
+   gradiente cobrir a letra inteira (a ponta do "v" de "Dev" não é mais cortada). */
+.destaque .ch { padding-right: .09em; margin-right: -.09em; }
+
+/* Passagem entre seções sem linha marcada: gradientes nas cores da marca (a da .valor fica na própria regra) */
+.secao--alt {
+  --cor-alt: color-mix(in srgb, var(--bg-alt) 82%, transparent);
+  background: linear-gradient(180deg, transparent, var(--cor-alt) 110px, var(--cor-alt) calc(100% - 110px), transparent);
+}
+/* rodapé: uma faixa no topo vai da cor da página até o índigo da faixa de palavras */
+.rodape {
+  --faixa: clamp(56px, 7vw, 96px); padding-top: var(--faixa);
+  background:
+    linear-gradient(180deg, var(--bg), var(--indigo-escuro)) top / 100% var(--faixa) no-repeat,
+    linear-gradient(180deg, var(--indigo), var(--indigo-escuro)) bottom / 100% calc(100% - var(--faixa) + 1px) no-repeat;
+}
+
+/* Troca de tema e de idioma: a página inteira passa de uma versão para a outra num
+   esmaecer curto (View Transitions). Durante a troca as transições de cada elemento
+   ficam desligadas, para o navegador não recalcular centenas de cores quadro a quadro. */
+html.trocando *, html.trocando *::before, html.trocando *::after { transition: none !important; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .32s; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+/* sem View Transitions: o tema ainda muda gradualmente pelas transições de cor */
+@supports not (view-transition-name: none) {
+  .card, .cabecalho::before, .secao, .marquee, .btn, .selo, .chat, .caixinha, .rodape { transition: background-color .45s var(--ease), color .45s, border-color .45s; }
+}
+
+/* COMO FUNCIONA presa na tela: a seção fica mais alta e o conteúdo gruda no topo
+   (position: sticky). A rolagem normal da página avança as fases; nada é bloqueado.
+   como-funciona.js só liga isso quando o conteúdo cabe inteiro na tela. */
+#como-funciona.fixa {
+  --curso: 150vh; /* quanto se rola com a seção parada */
+  height: calc(100svh - var(--header-h) + var(--curso)); padding: 0;
+  overflow: visible; overflow: clip;
+}
+#como-funciona.fixa > .container {
+  position: sticky; top: var(--header-h); height: calc(100svh - var(--header-h));
+  display: flex; flex-direction: column; justify-content: center; padding-block: 12px;
+}
+#como-funciona.fixa .pagina-topo { padding: 0 0 clamp(14px, 4vh, 40px); }
+#como-funciona.fixa .encerramento { margin-top: clamp(18px, 4vh, 48px); }
+#como-funciona.fixa .encerramento .botoes { margin-top: clamp(14px, 2.5vh, 28px) !important; }
+@media (max-height: 820px) {
+  #como-funciona.fixa h2 { font-size: clamp(1.9rem, 6vh, 3.4rem); margin-bottom: .3em; }
+  #como-funciona.fixa .pagina-topo .selo { margin-bottom: 10px; }
+  #como-funciona.fixa .pagina-topo p { margin-block: 0; }
+}
+@media (max-height: 820px) and (min-width: 700px) {
+  #como-funciona.fixa .fase__icone { width: 58px; height: 58px; }
+  #como-funciona.fixa .fase__icone svg { width: 26px; height: 26px; }
+  #como-funciona.fixa .trilha__linha-baixo { margin-top: 44px; }
+  #como-funciona.fixa .pagina-topo { padding-bottom: 2.5vh; }
+  #como-funciona.fixa .encerramento { margin-top: 2.5vh; }
+}
 
 /* ---------- 11. MOVIMENTO REDUZIDO ---------- */
 @media (prefers-reduced-motion: reduce) {

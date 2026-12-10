@@ -54,11 +54,21 @@
     C.fala("Ei, {nome}, isso faz cócegas!", "") === "Ei, isso faz cócegas!" &&
     C.fala("Rapaz, tu já tá aqui, {nome}! Seja bem-vindo!", "") === "Rapaz, tu já tá aqui! Seja bem-vindo!", "C.fala com problema");
 
+  /* ---------- TROCA SUAVE (tema e idioma) ----------
+     A página passa da versão antiga para a nova num esmaecer curto (View Transitions).
+     Sem suporte ou com "reduzir movimento", troca na hora. */
+  C.transicao = (mudar) => {
+    if (reduzMovimento || !document.startViewTransition) return mudar();
+    const html = document.documentElement;
+    html.classList.add("trocando");
+    document.startViewTransition(mudar).finished.finally(() => html.classList.remove("trocando"));
+  };
+
   /* ---------- TEMA CLARO / ESCURO ---------- */
   // (o tema inicial já foi aplicado pelo script curto no <head>, sem "piscar")
   function alternarTema() {
     const novo = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = novo;
+    C.transicao(() => { document.documentElement.dataset.theme = novo; });
     guardar.salvar("bembem-tema", novo);
   }
 
@@ -153,7 +163,7 @@
   const rodape = document.createElement("footer");
   rodape.className = "rodape";
   rodape.innerHTML = `
-    <div class="marquee marquee--indigo" data-marquee="${C.slogan}|Sites|Sistemas|Aplicativos|Tecnologia • Inovação"></div>
+    <div class="marquee marquee--indigo" data-marquee="${C.slogan.replace(/\.$/, "")}|Sites|Sistemas|Aplicativos|Tecnologia • Inovação"></div>
     <div class="container rodape__conteudo">
       <div class="rodape__grid">
         <div class="rodape__marca">
@@ -261,6 +271,20 @@
     el.innerHTML = `<div class="marquee__trilho">${um}${um}</div>`;
   };
   document.querySelectorAll("[data-marquee]").forEach(C.marquee);
+
+  /* ---------- SELO GIRANDO: o texto fecha o círculo exatamente ----------
+     Mede o texto sem espaçamento (o Safari mede sempre assim) e reparte o que
+     falta da volta entre as letras: sem buraco nem sobreposição, em PT e EN. */
+  const seloTexto = document.querySelector(".selo-giro text");
+  C.ajustarSelo = () => {
+    if (!seloTexto) return;
+    seloTexto.style.letterSpacing = "0px";
+    const largura = seloTexto.getComputedTextLength();
+    const volta = document.getElementById("circulo").getTotalLength();
+    seloTexto.style.letterSpacing = largura ? `${(volta - largura) / [...seloTexto.textContent].length}px` : "";
+  };
+  document.fonts?.ready.then(C.ajustarSelo);
+  document.addEventListener("bembem:idioma", C.ajustarSelo);
 
   /* ---------- INCLINAÇÃO 3D (mouse) ---------- */
   C.inclinar = (raiz = document) => {
@@ -468,6 +492,51 @@
     };
     splash.addEventListener("click", fechar);
     setTimeout(fechar, 3000);
+  }
+
+  /* ---------- ROLAGEM SUAVE DO MOUSE ----------
+     Só a roda do mouse/touchpad: cada giro vira um alvo e a página desliza até ele
+     (sem saltos nem aceleração). Teclado, barra de rolagem, toque e links usam a
+     rolagem normal do navegador; caixas com rolagem própria (chat, catálogo, vídeo)
+     e o zoom (Ctrl + roda) também. Com "reduzir movimento", fica desligada. */
+  if (!reduzMovimento && matchMedia("(pointer: fine)").matches) {
+    const html = document.documentElement;
+    let alvo = scrollY, atual = scrollY, rodando = false, antes = 0;
+    const maximo = () => html.scrollHeight - innerHeight;
+    const rolaSozinho = (el, dy) => {
+      for (; el && el !== document.body && el !== html; el = el.parentElement) {
+        if (el.scrollHeight <= el.clientHeight + 1) continue;
+        if (!/(auto|scroll)/.test(getComputedStyle(el).overflowY)) continue;
+        if (dy > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 1 : el.scrollTop > 0) return true;
+      }
+      return false;
+    };
+    const parar = () => { rodando = false; alvo = atual = scrollY; };
+    function passo(agora) {
+      if (!rodando) return;
+      const dt = Math.min(64, agora - (antes || agora - 16.7)); antes = agora;
+      alvo = Math.min(Math.max(alvo, 0), maximo());
+      atual += (alvo - atual) * (1 - Math.pow(1 - 0.13, dt / 16.7)); // ~0,4 s até parar, igual em 60 ou 144 Hz
+      if (Math.abs(alvo - atual) < 0.5) atual = alvo;
+      scrollTo({ top: atual, behavior: "instant" });
+      if (atual === alvo) { rodando = false; return; }
+      requestAnimationFrame(passo);
+    }
+    addEventListener("wheel", (e) => {
+      if (e.ctrlKey || e.defaultPrevented || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      if (html.classList.contains("demo-aberta") || document.body.classList.contains("menu-aberto") || getComputedStyle(html).overflowY === "hidden") return;
+      const dy = e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerHeight : 1);
+      if (rolaSozinho(e.target, dy)) return;
+      e.preventDefault();
+      if (!rodando) { alvo = atual = scrollY; antes = 0; rodando = true; requestAnimationFrame(passo); }
+      alvo = Math.min(Math.max(alvo + dy, 0), maximo());
+    }, { passive: false });
+    // qualquer outra forma de rolar assume na hora
+    addEventListener("keydown", parar);
+    addEventListener("pointerdown", parar);
+    addEventListener("touchstart", parar, { passive: true });
+    addEventListener("hashchange", parar);
+    addEventListener("scroll", () => { if (!rodando) alvo = atual = scrollY; }, { passive: true });
   }
 
   /* ---------- PWA: registra o service worker (precisa de http/https) ---------- */

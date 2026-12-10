@@ -63,11 +63,11 @@
       </div>
 
       <div class="hero__visual" data-reveal="zoom" style="--d:200ms">
-        <!-- Selo com texto girando -->
+        <!-- Selo com texto girando (main.js ajusta o espaçamento para o texto fechar o círculo, sem buraco) -->
         <div class="selo-giro" aria-hidden="true">
           <svg viewBox="0 0 160 160">
             <defs><path id="circulo" d="M80,80 m-62,0 a62,62 0 1,1 124,0 a62,62 0 1,1 -124,0"/></defs>
-            <text><textPath href="#circulo">Tecnologia • Inovação • Bembem •</textPath></text>
+            <text><textPath href="#circulo">Tecnologia • Inovação • Bembem Dev • </textPath></text>
           </svg>
           <span class="selo-giro__centro"><i data-lucide="code-xml"></i></span>
         </div>
@@ -232,40 +232,18 @@
     </div>
   </section>
 
-  <!-- VALOR: carteira com a nota (ilustração; sem números nem promessas de resultado) -->
+  <!-- VALOR: carteira com a nota (fotos reais; sem números nem promessas de resultado) -->
   <section class="valor" id="valor" aria-labelledby="valor-titulo">
     <div class="container valor__grade">
       <p class="valor__lado valor__lado--esq" data-reveal="left">Seu negócio passa mais confiança desde a primeira visita.</p>
       <div class="valor__centro">
         <h2 class="valor__titulo" id="valor-titulo" data-palavras>Um bom site pode fazer sua empresa <span class="destaque">vender muito mais</span></h2>
+        <!-- Fotos reais: carteira de couro em pé sobre um toco (uma imagem só: os dois se movem juntos)
+             e a nota de R$ 100 (2ª família), que sobe de dentro da carteira. Créditos em assets/img/valor/CREDITOS.txt -->
         <div class="carteira" aria-hidden="true">
           <div class="carteira__brilho"></div>
-          <div class="carteira__nota">
-            <svg viewBox="0 0 320 150" role="presentation">
-              <defs>
-                <linearGradient id="notaCor" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#9CC1DE"/><stop offset=".55" stop-color="#6E9BC4"/><stop offset="1" stop-color="#4E78A6"/>
-                </linearGradient>
-                <pattern id="notaLinhas" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
-                  <path d="M0 4h8" stroke="#fff" stroke-opacity=".14" stroke-width="1"/>
-                </pattern>
-              </defs>
-              <rect x="1" y="1" width="318" height="148" rx="10" fill="url(#notaCor)"/>
-              <rect x="1" y="1" width="318" height="148" rx="10" fill="url(#notaLinhas)"/>
-              <rect x="10" y="10" width="300" height="130" rx="7" fill="none" stroke="#fff" stroke-opacity=".45"/>
-              <circle cx="232" cy="75" r="44" fill="#fff" fill-opacity=".16"/>
-              <circle cx="232" cy="75" r="34" fill="none" stroke="#fff" stroke-opacity=".5" stroke-dasharray="2 4"/>
-              <text x="26" y="52" fill="#fff" font-family="Poppins, sans-serif" font-weight="600" font-size="34">100</text>
-              <text x="26" y="72" fill="#fff" fill-opacity=".85" font-family="Poppins, sans-serif" font-size="11" letter-spacing="3">REAIS</text>
-              <text x="294" y="132" text-anchor="end" fill="#fff" font-family="Poppins, sans-serif" font-weight="600" font-size="22">100</text>
-              <text x="232" y="83" text-anchor="middle" fill="#fff" font-family="Poppins, sans-serif" font-weight="300" font-size="24">R$</text>
-            </svg>
-          </div>
-          <div class="carteira__corpo">
-            <span class="carteira__costura"></span>
-            <span class="carteira__aba"></span>
-          </div>
-          <div class="carteira__base"></div>
+          <img class="carteira__nota" src="assets/img/valor/nota-100.webp" alt="" width="600" height="269" loading="lazy" decoding="async">
+          <img class="carteira__foto" src="assets/img/valor/carteira-toco.webp" alt="" width="633" height="781" loading="lazy" decoding="async">
         </div>
       </div>
       <div class="valor__lado valor__lado--dir" data-reveal="right">
@@ -286,11 +264,15 @@
     <div class="ceu__camada ceu__camada--meio" data-nuvem="0.5">
       <img class="nuvem n4" src="assets/img/nuvens/nuvem-3.webp" alt="" loading="lazy" decoding="async">
       <img class="nuvem n5" src="assets/img/nuvens/nuvem-1.webp" alt="" loading="lazy" decoding="async">
+      <img class="nuvem n12" src="assets/img/nuvens/nuvem-2.webp" alt="" loading="lazy" decoding="async">
     </div>
     <div class="ceu__camada ceu__camada--frente" data-nuvem="0.9">
       <img class="nuvem n6" src="assets/img/nuvens/nuvem-1.webp" alt="" loading="lazy" decoding="async">
       <img class="nuvem n7" src="assets/img/nuvens/nuvem-2.webp" alt="" loading="lazy" decoding="async">
       <img class="nuvem n8" src="assets/img/nuvens/nuvem-3.webp" alt="" loading="lazy" decoding="async">
+      <img class="nuvem n9" src="assets/img/nuvens/nuvem-2.webp" alt="" loading="lazy" decoding="async">
+      <img class="nuvem n10" src="assets/img/nuvens/nuvem-3.webp" alt="" loading="lazy" decoding="async">
+      <img class="nuvem n11" src="assets/img/nuvens/nuvem-1.webp" alt="" loading="lazy" decoding="async">
     </div>
   </div>
 
@@ -300,7 +282,7 @@
       <div class="pagina-topo" data-reveal="up">
         <span class="selo"><i data-lucide="layout-grid"></i> Portfólio</span>
         <h2>Conheça meus <span class="destaque" data-letras>projetos</span></h2>
-        <p>Assista à demonstração de cada projeto ou visite o site de verdade.</p>
+        <p>Assista à demonstração de cada projeto aqui mesmo, sem sair da página.</p>
       </div>
 
       <div class="filtros" role="group" aria-label="Filtrar projetos" data-reveal="up">
@@ -464,7 +446,7 @@
 
 </main>
 
-<!-- Demonstração em vídeo de um projeto (montada pelo projetos.js) -->
+<!-- Demonstração em vídeo de um projeto (montada pelo projetos.js); a pessoa não sai da página -->
 <dialog class="demo" id="demo" aria-labelledby="demo-titulo">
   <div class="demo__caixa">
     <button class="icone-btn demo__fechar" type="button" aria-label="Fechar demonstração"><i data-lucide="x"></i></button>
@@ -475,7 +457,6 @@
         <h3 id="demo-titulo" class="demo__titulo"></h3>
         <p class="demo__descricao texto-suave"></p>
       </div>
-      <a class="btn btn--indigo demo__visitar" target="_blank" rel="noopener">Visitar projeto <i data-lucide="external-link"></i></a>
     </div>
   </div>
 </dialog>

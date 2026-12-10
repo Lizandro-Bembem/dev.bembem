@@ -34,7 +34,7 @@
     "Sua ideia ganha vida no digital.": "Your idea comes to life online.",
     "Sua ideia ganha vida no digital": "Your idea comes to life online",
     "Tecnologia • Inovação": "Technology • Innovation",
-    "Tecnologia • Inovação • Bembem •": "Technology • Innovation • Bembem •",
+    "Tecnologia • Inovação • Bembem Dev •": "Technology • Innovation • Bembem Dev •",
     "Bem-vindo ao Bembem Dev": "Welcome to Bembem Dev",
 
     /* ---------- Início ---------- */
@@ -118,7 +118,7 @@
     "Portfólio": "Portfolio",
     "Conheça meus": "Explore my",
     "projetos": "projects",
-    "Assista à demonstração de cada projeto ou visite o site de verdade.": "Watch a demo of each project or visit the live site.",
+    "Assista à demonstração de cada projeto aqui mesmo, sem sair da página.": "Watch a demo of each project right here, without leaving the page.",
     "Filtrar projetos": "Filter projects",
     "Todos": "All",
     "Site": "Website",
@@ -127,7 +127,6 @@
     "Em breve": "Coming soon",
     "Este projeto vai aparecer aqui.": "This project will show up here.",
     "Ver demonstração": "Watch demo",
-    "Visitar projeto": "Visit project",
     "Quero um assim": "I want one like this",
     "Fechar demonstração": "Close demo",
     "Demonstração gravada do projeto": "Recorded demo of the project",
