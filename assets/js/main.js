@@ -462,15 +462,16 @@
   }
 
   /* ---------- JANELA "POSSO SABER SEU NOME?" (só na 1ª visita) ---------- */
-  function perguntarNome(depois) {
-    if (guardar.ler("bembem-nome", null) !== null) return depois(); // já respondeu (ou pulou)
+  function perguntarNome(depois, forcar = false) {
+    if (!forcar && guardar.ler("bembem-nome", null) !== null) return depois(); // já respondeu (ou pulou)
+    if (document.querySelector(".boas-vindas")) return;
     const janela = document.createElement("div");
     janela.className = "boas-vindas";
     janela.innerHTML = `
       <form class="boas-vindas__caixa" role="dialog" aria-modal="true" aria-labelledby="janela-titulo" novalidate>
         <img class="boas-vindas__mascote" src="${img("acenando")}" alt="" width="96" height="140">
-        <h2 id="janela-titulo">Posso saber seu nome?</h2>
-        <p>Assim eu te chamo pelo nome por aqui.</p>
+        <h2 id="janela-titulo">Olá, seja muito bem-vindo ao Bembem Dev,</h2>
+        <p>para nossa melhor comunicação, digite aqui o seu nome.</p>
         <label class="sr-only" for="janela-nome">Seu nome</label>
         <input id="janela-nome" type="text" placeholder="Informe aqui" autocomplete="given-name" maxlength="40" required>
         <p class="boas-vindas__erro" aria-live="polite"></p>
@@ -481,7 +482,7 @@
     C.icones();
     const campo = janela.querySelector("input");
     const fechar = (nome) => {
-      C.salvarNome(nome);
+      if (nome || !C.nome()) C.salvarNome(nome);
       janela.classList.add("saindo");
       setTimeout(() => { janela.remove(); depois(); }, 400);
     };
@@ -499,6 +500,16 @@
     janela.addEventListener("keydown", (e) => { if (e.key === "Escape") fechar(""); });
     setTimeout(() => campo.focus(), 350);
   }
+
+  /* Sem nome, não há contato por nenhum caminho (WhatsApp ou Instagram): a janela do nome abre de novo.
+     O assistente também só mostra os botões de contato depois do nome. */
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest('a[href*="wa.me"], a[href*="whatsapp"], a[href*="instagram.com"], a[href*="ig.me"]');
+    if (!link || C.nome()) return;
+    e.preventDefault();
+    C.aviso(C.t("Para entrar em contato, primeiro digite o seu nome."), true);
+    perguntarNome(() => {}, true);
+  }, true);
 
   /* ---------- ABERTURA (só na página inicial, 1x por sessão) ---------- */
   function abertura() {

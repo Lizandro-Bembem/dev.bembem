@@ -1230,6 +1230,12 @@ h1 .destaque, h2 .destaque, .destaque .ch, .destaque .palavra {
 .carteira__nota--50  { --x: 24%; --y: 19.5%; --l: 57%; --r: 7deg; }
 @media (hover: hover) { .carteira:hover .carteira__nota { transform: translateY(calc((1 - var(--nota)) * 38% - 6px)) rotate(var(--r)); transition: transform .5s var(--ease); } }
 
+/* No celular a carteira fica sem a pedra embaixo; o espaço que era dela some */
+@media (max-width: 759px) {
+  .carteira__apoio { display: none; }
+  .carteira { margin-bottom: calc(min(520px, 92vw) * -.3); }
+}
+
 /* ---------- CÉU com nuvens ---------- */
 /* Sem borda no fim: o céu (cores e nuvens) se dissolve aos poucos na cor de fundo da
    seção seguinte, e as nuvens de baixo invadem um pouco os projetos antes de sumir. */

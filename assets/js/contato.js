@@ -12,7 +12,7 @@
   const SEM_COR = "Ainda não sei";
   const UM_MES = "Em até 1 mês";
   const OUTRO_NICHO = "Outro nicho";
-  const PROGRESSO = "bembem-chat"; // conversa guardada na aba (sessionStorage)
+  const PROGRESSO = "bembem-chat2"; // conversa guardada na aba (sessionStorage)
   const primeiro = (n) => n.split(" ")[0];
 
   /* Serviço escolhido no botão "Quero esse" (na seção Serviços, via C.escolherServico)
@@ -34,10 +34,8 @@
      sugestoes: atalhos clicáveis junto do campo, do catálogo ou da paleta
      info:      só mostra uma informação e segue
      pular:     quando a pergunta não precisa ser feita */
-  const ola = () => `${r.nomeNovo ? "Prazer" : "Oi"}, ${primeiro(r.nome)}! Eu sou o assistente do Bembem Dev.`;
+  const ola = () => (r.nome ? `${r.nomeNovo ? "Prazer" : "Oi"}, ${primeiro(r.nome)}!` : "Oi!") + " Eu sou o assistente do Bembem Dev.";
   const PASSOS = [
-    { chave: "nome", texto: "Seu nome", pular: () => !!r.nome,
-      pergunta: () => (servico ? `Oi! Vi que você escolheu o serviço "${servico.titulo}". Qual é o seu nome?` : "Oi! Qual é o seu nome?") },
     { chave: "servico", info: true, pular: () => !servico, pergunta: () => `${ola()} Já anotei o serviço que você escolheu:` },
     { chave: "nicho", catalogo: true, pular: () => !!servico, pergunta: () => `${ola()} Qual é o seu nicho?` },
     { chave: "tipos", multi: ["Site", "Aplicativo", "Sistema"], pular: () => !!servico, pergunta: () => "E o que você precisa? Pode escolher mais de um." },
@@ -45,7 +43,10 @@
       pergunta: () => (servico ? "Qual prazo você deseja para o projeto?" : "Para quando você precisa?") },
     { chave: "cor", paleta: true, sugestoes: [SEM_COR],
       pergunta: () => `Quais cores você imagina para ${servico ? "o" : "o seu"} projeto? Escolha 3 cores principais e, se quiser, mais 1 opcional.` },
-    { chave: "detalhes", texto: "Escreva aqui", sugestoes: [SEM_DETALHES], pergunta: () => "Deseja adicionar alguma sugestão ou informação?" },
+    { chave: "detalhes", texto: "Escreva aqui", sugestoes: [SEM_DETALHES], pergunta: () => "Deseja adicionar alguma sugestão ou informação?",
+      aviso: "Antes de você escrever, um pedido: use palavras com respeito e honestidade. Assim a gente conversa melhor!" },
+    // sem nome não há contato: quem pulou a janela de boas-vindas informa o nome aqui, no fim
+    { chave: "nome", texto: "Seu nome", pular: () => !!r.nome, pergunta: () => "Coloque aqui o seu nome para finalizarmos o atendimento." },
   ];
 
   /* ---------- MENSAGEM ---------- */
@@ -204,7 +205,7 @@
     limpar();
     if (!p.info) marcarEtapa();
     const antes = typeof r[p.chave] === "string" && !(p.sugestoes || []).includes(r[p.chave]) ? r[p.chave] : "";
-    assistente(p.pergunta(r)).then(() => {
+    assistente(p.pergunta(r)).then(() => (p.aviso ? assistente(p.aviso) : null)).then(() => {
       if (p.info) {
         balao([`Serviço: ${servico.titulo}`, ...servico.itens.map((i) => `✓ ${i}`)].join("\n"), "resumo");
         passo++;
