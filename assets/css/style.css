@@ -1185,7 +1185,7 @@ h1 .destaque, h2 .destaque, .destaque .ch, .destaque .palavra {
   /* ambiente escuro (preto, grafite e azul-marinho) com luz azul difusa atrás da carteira;
      termina no índigo escuro, onde começa o céu das nuvens */
   background:
-    radial-gradient(44% 36% at 50% 58%, rgba(30, 115, 255, .42), transparent 72%),
+    radial-gradient(44% 36% at 50% 58%, rgba(40, 100, 200, .26), transparent 72%),
     radial-gradient(70% 40% at 50% 100%, rgba(0, 170, 255, .08), transparent 70%),
     linear-gradient(180deg, #05070f 0%, #070d1f 45%, #0a1430 75%, var(--indigo-escuro) 100%);
 }
@@ -1211,21 +1211,24 @@ h1 .destaque, h2 .destaque, .destaque .ch, .destaque .palavra {
   opacity: var(--entrada); transform: translateY(calc((1 - var(--entrada)) * 70px)) scale(calc(.94 + var(--entrada) * .06));
   will-change: transform, opacity;
 }
-.carteira__brilho { position: absolute; inset: 2% -8% 22%; border-radius: 50%; background: radial-gradient(closest-side, rgba(40, 130, 255, .55), rgba(0, 120, 255, .12) 60%, transparent); opacity: calc(.55 + var(--nota) * .45); }
+.carteira__brilho { position: absolute; inset: 2% -8% 22%; border-radius: 50%; background: radial-gradient(closest-side, rgba(70, 120, 200, .32), rgba(40, 90, 180, .08) 60%, transparent); opacity: calc(.55 + var(--nota) * .45); }
 .carteira__apoio, .carteira__fundo, .carteira__foto { position: absolute; inset: 0; width: 100%; height: 100%; }
 .carteira__apoio { z-index: 1; }
 .carteira__fundo { z-index: 2; }
 .carteira__foto { z-index: 4; filter: drop-shadow(0 -5px 7px rgba(0, 4, 14, .6)); }
 /* dentro da carteira a nota só aparece pela abertura de cima: nunca pelas laterais nem por baixo */
-.carteira__bolso { position: absolute; inset: 0; z-index: 3; clip-path: polygon(0 -100%, 100% -100%, 100% 27.8%, 84.5% 27.8%, 84.5% 70%, 18.5% 70%, 18.5% 27.8%, 0 27.8%); }
+.carteira__bolso { position: absolute; inset: 0; z-index: 3; clip-path: polygon(0 -100%, 100% -100%, 100% 27.8%, 81.8% 27.8%, 81.8% 70%, 18.5% 70%, 18.5% 27.8%, 0 27.8%); }
+/* três notas em leque (R$ 200 atrás, 100 no meio, 50 na frente): começam mais fundo e sobem com --nota */
 .carteira__nota {
-  position: absolute; left: 18%; width: 64%; height: auto; top: 20.5%; border-radius: 3px;
-  /* luz azul na cédula e um pouco mais escura enquanto está dentro */
-  filter: saturate(1.2) brightness(calc(.72 + var(--nota) * .28)) drop-shadow(0 6px 10px rgba(0, 6, 20, .55));
-  transform: translate(calc(var(--nota) * 5%), calc(var(--nota) * -62%)) rotate(calc(-12deg - var(--nota) * 8deg));
+  position: absolute; height: auto; border-radius: 3px; left: var(--x); top: var(--y); width: var(--l);
+  filter: brightness(calc(.78 + var(--nota) * .22)) drop-shadow(0 4px 8px rgba(0, 0, 0, .45));
+  transform: translateY(calc((1 - var(--nota)) * 38%)) rotate(var(--r));
   will-change: transform;
 }
-@media (hover: hover) { .carteira:hover .carteira__nota { transform: translate(calc(var(--nota) * 5%), calc(var(--nota) * -62% - 6px)) rotate(calc(-12deg - var(--nota) * 8deg)); transition: transform .5s var(--ease); } }
+.carteira__nota--200 { --x: 15%; --y: 11.5%; --l: 56%; --r: -8deg; }
+.carteira__nota--100 { --x: 20%; --y: 15.5%; --l: 60%; --r: 1deg; }
+.carteira__nota--50  { --x: 24%; --y: 19.5%; --l: 57%; --r: 7deg; }
+@media (hover: hover) { .carteira:hover .carteira__nota { transform: translateY(calc((1 - var(--nota)) * 38% - 6px)) rotate(var(--r)); transition: transform .5s var(--ease); } }
 
 /* ---------- CÉU com nuvens ---------- */
 /* Sem borda no fim: o céu (cores e nuvens) se dissolve aos poucos na cor de fundo da
