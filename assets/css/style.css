@@ -7,7 +7,8 @@
    5. Animações                   como funciona, depoimentos, contato)
    6. Rodapé                 11. Movimento reduzido
                              12. Animações no estilo Ohana
-   Regra da marca: cores sólidas, sem glow, sem blur, sem glassmorphism.
+   Regra da marca: cores sólidas da paleta; gradiente, transparência e desfoque
+   só de leve e nas próprias cores (ver seção 14).
    ============================================================= */
 
 /* ---------- 1. CORES ---------- */
@@ -1043,6 +1044,104 @@ body::before {
   .app[data-theme="dark"] .menu a { background: rgba(255, 255, 255, .06); }
   .app .menu a[aria-current="page"] { background: var(--indigo); }
 }
+
+/* ---------- 14. REFINAMENTO VISUAL (acabamento editorial) ----------
+   Camada por cima de tudo: só tipografia, espaçamento, sombras e microinterações.
+   Mesmas cores da marca (laranja, índigo, branco); nada de cor nova. */
+:root {
+  --fonte-serif: "Instrument Serif", Georgia, serif;
+  --sombra: 0 1px 1px rgba(38, 26, 102, .04), 0 2px 6px -2px rgba(38, 26, 102, .06), 0 18px 40px -22px rgba(38, 26, 102, .30);
+  --sombra-forte: 0 2px 4px rgba(38, 26, 102, .05), 0 12px 24px -10px rgba(38, 26, 102, .12), 0 36px 64px -28px rgba(38, 26, 102, .42);
+}
+:root[data-theme="dark"] {
+  --sombra: inset 0 1px 0 rgba(255, 255, 255, .05), 0 2px 6px -2px rgba(0, 0, 0, .4), 0 18px 40px -22px rgba(0, 0, 0, .7);
+  --sombra-forte: inset 0 1px 0 rgba(255, 255, 255, .07), 0 12px 24px -10px rgba(0, 0, 0, .45), 0 36px 64px -28px rgba(0, 0, 0, .85);
+}
+body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+::selection { background: var(--laranja); color: var(--indigo-escuro); }
+
+/* Tipografia: títulos maiores e mais justos; palavra de destaque em serifa itálica */
+h1 { font-size: clamp(2.3rem, 7.4vw, 4.6rem); line-height: 1.02; letter-spacing: -.035em; }
+h2 { font-size: clamp(1.85rem, 5vw, 3.1rem); line-height: 1.08; letter-spacing: -.03em; }
+h3 { letter-spacing: -.015em; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+h2 .destaque, .pagina-topo h1:not(.titulo-feedback) .destaque {
+  font-family: var(--fonte-serif); font-style: italic; font-weight: 400; font-size: 1.14em; letter-spacing: -.01em; padding-right: .04em;
+}
+.titulo-feedback { letter-spacing: -.035em; line-height: 1.06; }
+.texto-suave, .pagina-topo p, .hero__texto p { line-height: 1.7; }
+.selo {
+  font-size: .72rem; font-weight: 600; letter-spacing: .2em; padding: 7px 16px 7px 14px; margin-bottom: 20px;
+  box-shadow: 0 1px 2px rgba(38, 26, 102, .05);
+}
+.hero__slogan { letter-spacing: -.02em; }
+.hero__palavras span { border: 1px solid color-mix(in srgb, var(--laranja) 25%, transparent); letter-spacing: .02em; }
+
+/* Respiro entre seções e cabeçalhos de página */
+.secao { padding: clamp(72px, 10vw, 120px) 0; }
+.secao__topo { margin-bottom: clamp(44px, 6vw, 64px); }
+.pagina-topo { padding: clamp(56px, 8vw, 96px) 0 clamp(24px, 4vw, 40px); }
+.pagina-topo p { font-size: clamp(1.05rem, 1.6vw, 1.18rem); }
+
+/* Cabeçalho: vira translúcido com desfoque ao rolar. O desfoque fica num ::before
+   (e não no próprio cabeçalho) para o menu fixo do celular não mudar de referência. */
+html:not(.app) .cabecalho { background: transparent; }
+html:not(.app) .cabecalho::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; background: var(--bg);
+  transition: background-color .4s var(--ease);
+}
+html:not(.app) .cabecalho.rolou::before {
+  background: color-mix(in srgb, var(--bg) 76%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%);
+}
+.cabecalho.rolou { box-shadow: 0 10px 30px -24px rgba(38, 26, 102, .5); }
+
+/* Botões: sombra na cor do próprio botão e um brilho que atravessa no hover */
+.btn {
+  overflow: hidden; isolation: isolate; letter-spacing: -.005em;
+  box-shadow: 0 1px 2px rgba(38, 26, 102, .08), 0 10px 22px -12px color-mix(in srgb, var(--cor) 75%, transparent);
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease), background-color .25s;
+}
+.btn::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .32) 50%, transparent 70%);
+  transform: translateX(-120%); transition: transform .9s var(--ease);
+}
+@media (hover: hover) {
+  .btn:hover { box-shadow: 0 2px 4px rgba(38, 26, 102, .08), 0 18px 34px -14px color-mix(in srgb, var(--cor) 85%, transparent); }
+  .btn:hover::after { transform: translateX(120%); }
+}
+.btn--claro { box-shadow: var(--sombra); }
+
+/* Cards: sombras em camadas, contorno que esquenta no hover */
+@media (hover: hover) { .card:hover { border-color: color-mix(in srgb, var(--laranja) 30%, var(--linha)); } }
+.icone-caixa { background-image: linear-gradient(145deg, rgba(255, 255, 255, .16), transparent 60%); box-shadow: 0 8px 18px -10px rgba(38, 26, 102, .6); }
+.hero__cartao { box-shadow: var(--sombra-forte); }
+.hero__chip { box-shadow: var(--sombra-forte); letter-spacing: -.005em; }
+.numeros strong { font-size: 1.25rem; letter-spacing: -.02em; }
+.janela, .caixinha { transition: box-shadow .5s var(--ease), transform .5s var(--ease); }
+@media (hover: hover) {
+  .janela:hover { box-shadow: var(--sombra-forte); }
+  .caixinha:hover { transform: translateY(-6px); box-shadow: var(--sombra-forte); }
+}
+.filtro { transition: background-color .3s, color .3s, transform .3s var(--ease), box-shadow .3s var(--ease); }
+.filtro[aria-pressed="true"] { box-shadow: 0 10px 22px -12px rgba(38, 26, 102, .7); }
+
+/* Gradientes sutis, sempre nas cores da marca */
+.hero {
+  background:
+    radial-gradient(55% 60% at 88% 18%, color-mix(in srgb, var(--laranja) 9%, transparent), transparent 70%),
+    radial-gradient(45% 55% at 0% 100%, color-mix(in srgb, var(--indigo) 7%, transparent), transparent 70%);
+}
+.faixa {
+  background: linear-gradient(135deg, var(--laranja) 45%, var(--laranja-escuro));
+  box-shadow: 0 24px 50px -28px color-mix(in srgb, var(--laranja) 90%, transparent);
+}
+.parabens { background: linear-gradient(135deg, var(--laranja) 45%, var(--laranja-escuro)); }
+.rodape { background: linear-gradient(180deg, var(--indigo), var(--indigo-escuro)); }
+.flutuante { box-shadow: 0 14px 28px -12px rgba(23, 15, 69, .55); }
+.mascote__balao { box-shadow: var(--sombra-forte); }
 
 /* ---------- 11. MOVIMENTO REDUZIDO ---------- */
 @media (prefers-reduced-motion: reduce) {
