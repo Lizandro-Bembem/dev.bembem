@@ -1179,12 +1179,15 @@ h1 .destaque, h2 .destaque, .destaque .ch, .destaque .palavra {
 /* ---------- VALOR: carteira com a nota ---------- */
 .valor {
   --nota: 0; /* 0 a 1, vem de efeitos.js (na .carteira) conforme a rolagem */
-  position: relative; overflow: hidden; color: #fff; padding: clamp(80px, 11vw, 140px) 0 clamp(40px, 6vw, 70px);
+  position: relative; z-index: 1; /* cobre a ponta do anel decorativo de Serviços, que passa do fim daquela seção */
+  overflow: hidden; color: #fff; padding: clamp(80px, 11vw, 140px) 0 clamp(40px, 6vw, 70px);
   /* sem degradê vindo de Serviços: os testes deixavam o título branco sobre um tom acinzentado */
+  /* ambiente escuro (preto, grafite e azul-marinho) com luz azul difusa atrás da carteira;
+     termina no índigo escuro, onde começa o céu das nuvens */
   background:
-    radial-gradient(55% 45% at 50% 62%, color-mix(in srgb, var(--laranja) 26%, transparent), transparent 70%),
-    radial-gradient(40% 50% at 10% 10%, color-mix(in srgb, var(--indigo) 80%, transparent), transparent 70%),
-    var(--indigo-escuro);
+    radial-gradient(44% 36% at 50% 58%, rgba(30, 115, 255, .42), transparent 72%),
+    radial-gradient(70% 40% at 50% 100%, rgba(0, 170, 255, .08), transparent 70%),
+    linear-gradient(180deg, #05070f 0%, #070d1f 45%, #0a1430 75%, var(--indigo-escuro) 100%);
 }
 .valor__grade { display: grid; gap: 28px; align-items: center; text-align: center; }
 .valor__titulo { color: #fff; max-width: 15ch; margin: 0 auto 10px; font-size: clamp(2.2rem, 6vw, 4.4rem); }
@@ -1198,27 +1201,31 @@ h1 .destaque, h2 .destaque, .destaque .ch, .destaque .palavra {
   .valor__lado--dir { align-self: end; margin-bottom: 12vh; }
 }
 
-/* Uma composição só (fotos reais): pedra, nota de R$ 100 e carteira preta em pé e levemente aberta.
-   A carteira e a nota usam o mesmo quadro (1000 x 900); a pedra, um quadro 1000 x 1000 que passa
-   um pouco por baixo. --entrada (0 a 1) faz o conjunto subir e aparecer; --nota (0 a 1) puxa a nota
-   de dentro da carteira: começa encaixada na abertura, só com a ponta à vista. */
+/* Uma composição só (fotos reais com luz azul), no estilo da referência: todas as camadas usam o mesmo
+   quadro 1000 x 1150. Ordem: rocha > costas da carteira > nota > frente da carteira.
+   A nota fica DENTRO da carteira, entre as costas e a frente: começa encaixada na abertura, inclinada,
+   e é puxada para fora conforme a rolagem; a frente projeta sombra nela (profundidade).
+   --entrada (0 a 1) faz o conjunto subir e aparecer; --nota (0 a 1), vinda de efeitos.js, puxa a nota. */
 .carteira {
-  --entrada: 0; position: relative; width: min(460px, 90vw); aspect-ratio: 1000 / 900; margin: clamp(30px, 5vw, 60px) auto 0;
+  --entrada: 0; position: relative; width: min(520px, 92vw); aspect-ratio: 1000 / 1150; margin: clamp(10px, 3vw, 40px) auto 0;
   opacity: var(--entrada); transform: translateY(calc((1 - var(--entrada)) * 70px)) scale(calc(.94 + var(--entrada) * .06));
   will-change: transform, opacity;
 }
-.carteira__brilho { position: absolute; inset: -4% -12% 20%; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--laranja) 40%, transparent), transparent); opacity: calc(.3 + var(--nota) * .5); }
-.carteira__apoio { position: absolute; left: 0; top: 0; width: 100%; height: auto; z-index: 1; }
-.carteira__foto { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; }
-/* a nota fica atrás da carteira: aparece só pela abertura, nunca ao lado nem por baixo dela */
-.carteira__bolso { position: absolute; inset: 0; z-index: 2; clip-path: polygon(0 -100%, 100% -100%, 100% 25%, 82.6% 25%, 82.6% 73%, 18.6% 73%, 18.6% 27%, 0 27%); }
+.carteira__brilho { position: absolute; inset: 2% -8% 22%; border-radius: 50%; background: radial-gradient(closest-side, rgba(40, 130, 255, .55), rgba(0, 120, 255, .12) 60%, transparent); opacity: calc(.55 + var(--nota) * .45); }
+.carteira__apoio, .carteira__fundo, .carteira__foto { position: absolute; inset: 0; width: 100%; height: 100%; }
+.carteira__apoio { z-index: 1; }
+.carteira__fundo { z-index: 2; }
+.carteira__foto { z-index: 4; filter: drop-shadow(0 -5px 7px rgba(0, 4, 14, .6)); }
+/* dentro da carteira a nota só aparece pela abertura de cima: nunca pelas laterais nem por baixo */
+.carteira__bolso { position: absolute; inset: 0; z-index: 3; clip-path: polygon(0 -100%, 100% -100%, 100% 27.8%, 84.5% 27.8%, 84.5% 70%, 18.5% 70%, 18.5% 27.8%, 0 27.8%); }
 .carteira__nota {
-  position: absolute; left: 30%; width: 54%; height: auto; top: 28%; border-radius: 3px;
-  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, .45));
-  transform: translateY(calc(-26% - var(--nota) * 74%)) rotate(calc(-5deg - var(--nota) * 7deg));
+  position: absolute; left: 18%; width: 64%; height: auto; top: 20.5%; border-radius: 3px;
+  /* luz azul na cédula e um pouco mais escura enquanto está dentro */
+  filter: saturate(1.2) brightness(calc(.72 + var(--nota) * .28)) drop-shadow(0 6px 10px rgba(0, 6, 20, .55));
+  transform: translate(calc(var(--nota) * 5%), calc(var(--nota) * -62%)) rotate(calc(-12deg - var(--nota) * 8deg));
   will-change: transform;
 }
-@media (hover: hover) { .carteira:hover .carteira__nota { transform: translateY(calc(-26% - var(--nota) * 74% - 8px)) rotate(calc(-5deg - var(--nota) * 7deg)); transition: transform .5s var(--ease); } }
+@media (hover: hover) { .carteira:hover .carteira__nota { transform: translate(calc(var(--nota) * 5%), calc(var(--nota) * -62% - 6px)) rotate(calc(-12deg - var(--nota) * 8deg)); transition: transform .5s var(--ease); } }
 
 /* ---------- CÉU com nuvens ---------- */
 /* Sem borda no fim: o céu (cores e nuvens) se dissolve aos poucos na cor de fundo da

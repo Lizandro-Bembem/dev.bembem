@@ -1,17 +1,18 @@
 Fotos da seção "Um bom site pode fazer sua empresa vender muito mais"
-(composição inspirada na referência enviada; as imagens abaixo são fotos de licença livre)
+(composição feita a partir da imagem de referência enviada, com fotos de licença livre e luz azul aplicada)
 
-carteira-preta.webp (carteira recortada; a mão que a segurava foi removida e o couro reconstruído)
-  - "Leather bi-fold wallet by Eugene Pik (2021) 06" - Eugene Pik - CC BY-SA 4.0
-    https://commons.wikimedia.org/wiki/File:Leather_bi-fold_wallet_by_Eugene_Pik_(2021)_06.jpg
-  Segue a mesma licença CC BY-SA 4.0.
+carteira-fundo.webp e carteira-frente.webp (metade de uma carteira aberta, endireitada, com cantos arredondados,
+camadas da lateral, luz azul e contorno ciano; a mesma carteira em duas camadas, costas e frente)
+  - "Mens Black Bi-Fold Wallet" - Across Leather - CC BY 2.0
+    https://www.flickr.com/photos/41469556@N05/4996665289
+    https://creativecommons.org/licenses/by/2.0/
 
-apoio-pedra.webp (pedra recortada, com contorno e superfície suavizados, luz e sombra de contato da carteira)
-  - "Basalt Volcanic Bomb from Eldfell volcano on Heimaey in Iceland - Smithsonian Rock Sample NMNH-EO 045268"
-    Andoni Alvarez, Smithsonian Institution - CC0
-    https://commons.wikimedia.org/wiki/File:Basalt_Volcanic_Bomb_from_Eldfell_volcano_on_Heimaey_in_Iceland_-_Smithsonian_Rock_Sample_NMNH-EO_045268.jpg
+apoio-pedra.webp (rocha recortada e girada, com a fenda preenchida, luz azul, reflexos ciano e sombra de contato da carteira)
+  - "Basalt boulder near Needle Rock" - Rudi Winter (geograph.org.uk) - CC BY-SA 2.0
+    https://commons.wikimedia.org/wiki/File:Basalt_boulder_near_Needle_Rock_-_geograph.org.uk_-_6535876.jpg
+  Segue a mesma licença CC BY-SA 2.0.
 
-nota-100.webp
+nota-100.webp (com a luz azul da cena)
   - "100 Brazil real Second Obverse" - domínio público (Wikimedia Commons)
     https://commons.wikimedia.org/wiki/File:100_Brazil_real_Second_Obverse.jpg
   Exibida reduzida e em parte, como ilustração (não é reprodução em tamanho real).
