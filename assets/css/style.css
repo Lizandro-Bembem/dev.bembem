@@ -1225,8 +1225,8 @@ h1 .destaque, h2 .destaque, .destaque .ch, .destaque .palavra {
   transform: translateY(calc((1 - var(--nota)) * 38%)) rotate(var(--r));
   will-change: transform;
 }
-.carteira__nota--200 { --x: 15%; --y: 11.5%; --l: 56%; --r: -8deg; }
-.carteira__nota--100 { --x: 20%; --y: 15.5%; --l: 60%; --r: 1deg; }
+.carteira__nota--200 { --x: 20.5%; --y: 12.5%; --l: 56%; --r: -6deg; }
+.carteira__nota--100 { --x: 21%; --y: 15.5%; --l: 60%; --r: 1deg; }
 .carteira__nota--50  { --x: 24%; --y: 19.5%; --l: 57%; --r: 7deg; }
 @media (hover: hover) { .carteira:hover .carteira__nota { transform: translateY(calc((1 - var(--nota)) * 38% - 6px)) rotate(var(--r)); transition: transform .5s var(--ease); } }
 
