@@ -167,7 +167,10 @@
     <div class="container rodape__conteudo">
       <div class="rodape__grid">
         <div class="rodape__marca">
-          <img class="rodape__logo" src="assets/img/simbolo.webp" alt="Bembem" width="64" height="64" loading="lazy">
+          <a class="rodape__nome" href="#inicio" aria-label="${C.marca} Dev - início">
+            <img class="rodape__logo" src="assets/img/simbolo.webp" alt="" width="64" height="64" loading="lazy">
+            <span><b>${C.marca}</b> <b>Dev</b></span>
+          </a>
           <p class="rodape__slogan">${C.slogan}</p>
         </div>
         <div>
