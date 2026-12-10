@@ -157,6 +157,21 @@
   marcarSecao("inicio");
   addEventListener("scroll", () => cabecalho.classList.toggle("rolou", scrollY > 10), { passive: true });
 
+  /* ---------- VIDRO: o reflexo dos botões acompanha o ponteiro (só com mouse) ---------- */
+  if (matchMedia("(pointer: fine)").matches) {
+    const vidros = ".btn, .icone-btn, .filtro, .idioma, .chat__opcao, .chat__enviar, .mascote__abrir";
+    document.addEventListener("pointermove", (e) => {
+      const el = e.target.closest?.(vidros); if (!el) return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", `${((e.clientX - r.left) / r.width) * 100}%`);
+      el.style.setProperty("--my", `${((e.clientY - r.top) / r.height) * 100}%`);
+    }, { passive: true });
+    document.addEventListener("pointerout", (e) => {
+      const el = e.target.closest?.(vidros);
+      if (el && !el.contains(e.relatedTarget)) { el.style.removeProperty("--mx"); el.style.removeProperty("--my"); }
+    }, { passive: true });
+  }
+
   /* ---------- RODAPÉ ---------- */
   const wa = `https://wa.me/${C.contato.whatsapp}`;
   const ig = `https://instagram.com/${C.contato.instagram}`;

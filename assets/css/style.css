@@ -1429,32 +1429,38 @@ html.trocando *, html.trocando *::before, html.trocando *::after { transition: n
 
 #como-funciona .encerramento .btn, #como-funciona .encerramento .btn:hover { box-shadow: none; }
 
-/* ---------- 17. VIDRO DISCRETO: SÓ BARRAS E BOTÕES (site e app instalado) ----------
-   Cabeçalho, menu do celular, seletor de idioma e botões ganham um vidro leve: a cor da
-   marca quase sólida (o texto mantém o contraste), um reflexo suave em cima, borda clara e
-   desfoque do que passa por trás. Cards, textos e seções continuam sólidos.
-   Sem suporte a backdrop-filter, ou com "reduzir transparência", fica o fundo sólido de antes. */
+/* ---------- 17. VIDRO NO ESTILO "LIQUID GLASS": SÓ BARRAS E BOTÕES (site e app instalado) ----------
+   Imita em CSS o vidro do iOS (o mesmo que o Expo Glass mostra no app):
+   - pouca cor própria e desfoque forte, que deixa as cores de trás mais vivas;
+   - borda de luz desigual (mais forte no alto à esquerda) e brilho interno embaixo, que dão espessura;
+   - um reflexo que acompanha o ponteiro (--mx/--my vêm de main.js) e o botão "afunda" ao apertar.
+   A refração (o vidro entortar o fundo) fica de fora: só o Chrome faria, e no Safari apagaria o efeito.
+   Botões coloridos ficam quase sólidos, para o texto manter o contraste. Cards, textos e seções continuam sólidos.
+   Sem suporte a backdrop-filter, ou com "reduzir transparência", fica o fundo sólido. */
 :root {
-  --vidro-reflexo: linear-gradient(180deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 75%); /* contínuo: sem linha no meio */
-  --vidro-borda-clara: rgba(255, 255, 255, .42);
-  --vidro-brilho: inset 0 1px 0 rgba(255, 255, 255, .45), inset 0 -1px 0 rgba(255, 255, 255, .06);
-  --vidro-desfoque: blur(12px) saturate(160%);
+  --vidro-reflexo: radial-gradient(120% 140% at var(--mx, 28%) var(--my, 0%), rgba(255, 255, 255, .34), rgba(255, 255, 255, .08) 45%, rgba(255, 255, 255, 0) 70%);
+  --vidro-borda-clara: rgba(255, 255, 255, .55);
+  --vidro-brilho: inset 1px 1px 0 rgba(255, 255, 255, .75), inset -1px -1px 0 rgba(255, 255, 255, .22), inset 0 -8px 14px -10px rgba(255, 255, 255, .55);
+  --vidro-desfoque: blur(16px) saturate(190%) brightness(1.04);
+  --vidro-sombra: 0 6px 20px -8px rgba(20, 12, 60, .28);
 }
 :root[data-theme="dark"] {
-  --vidro-reflexo: linear-gradient(180deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, 0) 75%);
-  --vidro-borda-clara: rgba(255, 255, 255, .16);
-  --vidro-brilho: inset 0 1px 0 rgba(255, 255, 255, .18), inset 0 -1px 0 rgba(255, 255, 255, .04);
+  --vidro-reflexo: radial-gradient(120% 140% at var(--mx, 28%) var(--my, 0%), rgba(255, 255, 255, .18), rgba(255, 255, 255, .04) 45%, rgba(255, 255, 255, 0) 70%);
+  --vidro-borda-clara: rgba(255, 255, 255, .2);
+  --vidro-brilho: inset 1px 1px 0 rgba(255, 255, 255, .32), inset -1px -1px 0 rgba(255, 255, 255, .08), inset 0 -8px 14px -10px rgba(255, 255, 255, .22);
+  --vidro-desfoque: blur(16px) saturate(170%);
+  --vidro-sombra: 0 6px 20px -8px rgba(0, 0, 0, .5);
 }
 @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
   /* barras */
   html:not(.app) .cabecalho::before, html:not(.app) .cabecalho.rolou::before {
-    background: color-mix(in srgb, var(--bg) 74%, transparent);
-    -webkit-backdrop-filter: blur(18px) saturate(170%); backdrop-filter: blur(18px) saturate(170%);
-    box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--linha) 70%, transparent);
+    background: color-mix(in srgb, var(--bg) 62%, transparent);
+    -webkit-backdrop-filter: blur(22px) saturate(190%); backdrop-filter: blur(22px) saturate(190%);
+    box-shadow: inset 0 -1px 0 var(--vidro-borda-clara), inset 0 1px 0 rgba(255, 255, 255, .25), 0 8px 24px -16px rgba(20, 12, 60, .35);
   }
   .idioma {
-    background: var(--vidro-reflexo), color-mix(in srgb, var(--card) 60%, transparent);
-    border-color: var(--vidro-borda-clara); box-shadow: var(--vidro-brilho);
+    background: var(--vidro-reflexo), color-mix(in srgb, var(--card) 42%, transparent);
+    border-color: var(--vidro-borda-clara); box-shadow: var(--vidro-brilho), var(--vidro-sombra);
     -webkit-backdrop-filter: var(--vidro-desfoque); backdrop-filter: var(--vidro-desfoque);
   }
   @media (max-width: 900px) {
@@ -1464,30 +1470,31 @@ html.trocando *, html.trocando *::before, html.trocando *::after { transition: n
     }
   }
 
-  /* botões coloridos: 90% da cor (contraste do texto continua acima de 4,5:1 em qualquer fundo) */
+  /* botões coloridos: 88% da cor (contraste do texto continua acima de 4,5:1 em qualquer fundo) */
   .btn, .chat__enviar {
-    background-color: color-mix(in srgb, var(--cor, var(--laranja)) 90%, transparent);
+    background-color: color-mix(in srgb, var(--cor, var(--laranja)) 88%, transparent);
     background-image: var(--vidro-reflexo);
     border: 1px solid var(--vidro-borda-clara);
     -webkit-backdrop-filter: var(--vidro-desfoque); backdrop-filter: var(--vidro-desfoque);
   }
-  .btn { box-shadow: var(--vidro-brilho), 0 1px 2px rgba(38, 26, 102, .08), 0 10px 22px -12px color-mix(in srgb, var(--cor) 75%, transparent); }
-  .chat__enviar { box-shadow: var(--vidro-brilho); }
+  .btn { box-shadow: var(--vidro-brilho), var(--vidro-sombra); }
+  .chat__enviar { box-shadow: var(--vidro-brilho), var(--vidro-sombra); }
   @media (hover: hover) {
-    .btn:hover { box-shadow: var(--vidro-brilho), 0 2px 4px rgba(38, 26, 102, .08), 0 18px 34px -14px color-mix(in srgb, var(--cor) 85%, transparent); }
+    .btn:hover { box-shadow: var(--vidro-brilho), 0 10px 26px -10px rgba(20, 12, 60, .32); }
   }
+  /* ao apertar, o vidro "afunda" e acende um pouco, como no iOS */
+  .btn:active, .icone-btn:active, .filtro:active, .chat__opcao:active, .chat__enviar:active, .mascote__abrir:active { transform: scale(.96); filter: brightness(1.08); }
   .btn--claro { border-color: color-mix(in srgb, var(--linha) 70%, var(--vidro-borda-clara)); }
   /* "Começar agora" em Como funciona: cor uniforme, sem reflexo e sem a sombra que fazia uma faixa embaixo */
   #como-funciona .encerramento .btn, #como-funciona .encerramento .btn:hover { background-image: none; background-color: var(--cor); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14); }
 
   /* botões claros: ícones, filtros, opções, "Mostrar o Lizandro", idioma ativo */
   .icone-btn, .filtro, .mascote__abrir, .chat__opcao {
-    background-color: color-mix(in srgb, var(--card) 64%, transparent);
+    background-color: color-mix(in srgb, var(--card) 46%, transparent);
     background-image: var(--vidro-reflexo);
     -webkit-backdrop-filter: var(--vidro-desfoque); backdrop-filter: var(--vidro-desfoque);
   }
-  .icone-btn, .filtro, .mascote__abrir { border-color: color-mix(in srgb, var(--linha) 60%, var(--vidro-borda-clara)); box-shadow: var(--vidro-brilho); }
-  .mascote__abrir { box-shadow: var(--vidro-brilho), var(--sombra); }
+  .icone-btn, .filtro, .mascote__abrir { border-color: var(--vidro-borda-clara); box-shadow: var(--vidro-brilho), var(--vidro-sombra); }
   /* botões de ícone branco sobre fundo escuro (topo do chat, catálogo, fechar a demonstração): vidro escuro */
   .chat__recomecar, .catalogo__topo .icone-btn { background-color: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .25); }
   .demo__fechar { background-color: rgba(16, 10, 46, .6); border-color: rgba(255, 255, 255, .25); }
@@ -1495,7 +1502,7 @@ html.trocando *, html.trocando *::before, html.trocando *::after { transition: n
     background-color: color-mix(in srgb, var(--indigo) 92%, transparent); background-image: var(--vidro-reflexo);
   }
   [data-theme="dark"] .idioma__opcao[aria-pressed="true"], [data-theme="dark"] .chat__opcao--atual { background-color: color-mix(in srgb, var(--claro) 94%, transparent); }
-  .filtro[aria-pressed="true"] { box-shadow: var(--vidro-brilho), 0 10px 22px -12px rgba(38, 26, 102, .7); }
+  .filtro[aria-pressed="true"] { box-shadow: var(--vidro-brilho), var(--vidro-sombra); }
   .chat__anterior { background-image: var(--vidro-reflexo); -webkit-backdrop-filter: var(--vidro-desfoque); backdrop-filter: var(--vidro-desfoque); box-shadow: var(--vidro-brilho); }
   /* WhatsApp e Instagram mantêm as cores próprias: só ganham a borda e o reflexo do vidro */
   .flutuante { border: 1px solid rgba(255, 255, 255, .35); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 14px 28px -12px rgba(23, 15, 69, .55); }
@@ -1518,6 +1525,7 @@ html.trocando *, html.trocando *::before, html.trocando *::after { transition: n
   .filtro[aria-pressed="true"], .idioma__opcao[aria-pressed="true"], .chat__opcao--atual { background-color: var(--indigo); }
   [data-theme="dark"] .idioma__opcao[aria-pressed="true"], [data-theme="dark"] .chat__opcao--atual { background-color: var(--claro); }
   .flutuante::before { display: none; }
+  .btn:active, .icone-btn:active, .filtro:active, .chat__opcao:active, .chat__enviar:active, .mascote__abrir:active { filter: none; }
   .chat__recomecar, .catalogo__topo .icone-btn { background-color: transparent; }
   .demo__fechar { background-color: var(--indigo-escuro); }
 }
