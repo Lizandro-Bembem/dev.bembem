@@ -1160,15 +1160,24 @@ h1 .destaque, h2 .destaque, .destaque .ch, .destaque .palavra {
 .hero__slogan { font-weight: 500 !important; }
 
 /* Seletor de idioma: bandeira + sigla (nome completo para leitores de tela e no title) */
-.idioma { display: flex; gap: 2px; padding: 3px; border-radius: 99px; border: 1px solid var(--linha); background: var(--card); margin-left: 8px; }
+.idioma { position: relative; display: flex; gap: 2px; padding: 3px; border-radius: 99px; border: 1px solid var(--linha); background: var(--card); margin-left: 8px; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+/* Indicador do idioma atual: desliza para o outro idioma (main.js posiciona e deixa arrastar) */
+.idioma__indicador {
+  position: absolute; left: 0; top: 3px; bottom: 3px; width: 0; border-radius: 99px; background: var(--indigo); pointer-events: none;
+  box-shadow: 0 2px 8px -3px rgba(0, 0, 0, .35); transition: transform .3s var(--ease), width .3s var(--ease);
+}
+[data-theme="dark"] .idioma__indicador { background: var(--claro); }
+.idioma.arrastando .idioma__indicador { transition: none; }
+.idioma.arrastando, .idioma.arrastando .idioma__opcao { cursor: grabbing; }
 .idioma__opcao {
   display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 10px 0 7px; border: 0; border-radius: 99px;
   background: none; color: var(--texto-suave); font: 600 .78rem/1 var(--fonte); letter-spacing: .06em;
   transition: background-color .3s var(--ease), color .3s;
 }
 .idioma__opcao:hover { color: var(--texto); }
-.idioma__opcao[aria-pressed="true"] { background: var(--indigo); color: #fff; }
-[data-theme="dark"] .idioma__opcao[aria-pressed="true"] { background: var(--claro); color: var(--indigo-escuro); }
+.idioma__opcao { position: relative; z-index: 1; }
+.idioma__opcao[aria-pressed="true"] { color: #fff; cursor: grab; }
+[data-theme="dark"] .idioma__opcao[aria-pressed="true"] { color: var(--indigo-escuro); }
 .bandeira { width: 20px; height: 14px; border-radius: 3px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .08); flex-shrink: 0; }
 @media (max-width: 900px) { .idioma { margin-left: auto; } .tema-btn { margin-left: 0; } }
 @media (max-width: 420px) { .idioma__opcao { padding: 0 7px; gap: 4px; } .idioma__opcao > span:not(.sr-only) { font-size: .7rem; } .marca > span:last-child { display: none; } }
@@ -1398,13 +1407,8 @@ h1 .destaque, h2 .destaque, .destaque .ch, .destaque .palavra {
   --cor-alt: color-mix(in srgb, var(--bg-alt) 82%, transparent);
   background: linear-gradient(180deg, transparent, var(--cor-alt) 110px, var(--cor-alt) calc(100% - 110px), transparent);
 }
-/* rodapé: uma faixa no topo vai da cor da página até o índigo da faixa de palavras */
-.rodape {
-  --faixa: clamp(56px, 7vw, 96px); padding-top: var(--faixa);
-  background:
-    linear-gradient(180deg, var(--bg), var(--indigo-escuro)) top / 100% var(--faixa) no-repeat,
-    var(--indigo-escuro) bottom / 100% calc(100% - var(--faixa) + 1px) no-repeat; /* bloco do rodapé: cor sólida, a mesma da faixa */
-}
+/* rodapé: cor sólida, a mesma da faixa de palavras (sem degradê de transição no topo) */
+.rodape { background: var(--indigo-escuro); }
 /* Bloco do rodapé (abaixo da faixa de palavras): marca e frase à esquerda, links em colunas,
    linha de direitos embaixo. Fundo sólido, espaçamento folgado, hierarquia clara. */
 .rodape__conteudo { margin-top: 0; padding-top: clamp(36px, 5vw, 56px); }
@@ -1575,3 +1579,21 @@ html.trocando *, html.trocando *::before, html.trocando *::after { transition: n
   .marquee__trilho { animation: none; }
   body::after { display: none; }
 }
+
+/* ---------- PÁGINA DO ASSISTENTE (chat.html) ----------
+   O chat ocupa a tela toda abaixo do cabeçalho. Sem menu, rodapé, mascote nem botões flutuantes;
+   no cabeçalho ficam "Voltar ao site", idioma e tema. */
+body[data-page="chat"] { height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+body[data-page="chat"] :is(.menu, .menu-btn, .rodape, .flutuantes, .topo-btn, .mascote, .mascote__abrir, .rolagem) { display: none; }
+body[data-page="chat"] .voltar-btn { width: auto; display: inline-flex; gap: 6px; padding: 0 14px 0 10px; border: 1px solid var(--linha); border-radius: 99px; color: var(--texto); font-weight: 600; font-size: .9rem; }
+body[data-page="chat"] .voltar-btn:not([hidden]) ~ .idioma { margin-left: 8px; }
+.chat-pagina { flex: 1; min-height: 0; display: flex; padding: 16px 16px max(16px, env(safe-area-inset-bottom)); }
+.chat-pagina .chat { flex: 1; min-height: 0; width: 100%; max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; }
+.chat-pagina .chat__msgs { flex: 1; height: auto; min-height: 0; }
+.chat-pagina .chat__opcoes { flex-shrink: 0; max-height: 50%; overflow-y: auto; overscroll-behavior: contain; }
+@media (max-width: 759px) {
+  .chat-pagina { padding: 0; }
+  .chat-pagina .chat { margin: 0; border: 0; border-radius: 0; box-shadow: none; }
+  .chat-pagina .chat__entrada { padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+}
+@media (max-width: 420px) { body[data-page="chat"] .voltar-btn span { display: none; } body[data-page="chat"] .voltar-btn { padding: 0; width: 36px; justify-content: center; } }

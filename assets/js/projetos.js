@@ -34,7 +34,7 @@
           <div class="botoes">
             ${p.video
               ? `<button class="btn" type="button" data-demo="${i}"><i data-lucide="play"></i> Ver demonstração</button>`
-              : `<a class="btn" href="#contato">Quero um assim <i data-lucide="arrow-right"></i></a>`}
+              : `<a class="btn" href="chat.html">Quero um assim <i data-lucide="arrow-right"></i></a>`}
           </div>
         </div>
       </article>`;

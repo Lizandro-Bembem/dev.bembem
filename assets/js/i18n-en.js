@@ -194,6 +194,11 @@
     "Responda algumas perguntas rápidas para o meu assistente. Isso facilita nosso trabalho e nos ajuda a economizar tempo.":
       "Answer a few quick questions for my assistant. It makes our work easier and saves us both time.",
     "Assistente Bembem Dev": "Bembem Dev Assistant",
+    "Assistente | Bembem Dev": "Assistant | Bembem Dev",
+    "Converse com o assistente do Bembem Dev e mande sua ideia de site, sistema ou aplicativo direto pelo WhatsApp.":
+      "Chat with the Bembem Dev assistant and send your website, system or app idea straight to WhatsApp.",
+    "Conversar com o assistente": "Chat with the assistant",
+    "Voltar ao site": "Back to the site",
     "online agora": "online now",
     "Anterior": "Previous",
     "Recomeçar conversa": "Restart conversation",

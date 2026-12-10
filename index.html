@@ -17,6 +17,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Bembem">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <!-- Link antigo com serviço escolhido (index.html?servico=...): o assistente agora fica em chat.html -->
+  <script>if(new URLSearchParams(location.search).has("servico"))location.replace("chat.html"+location.search)</script>
   <!-- Tema salvo (antes de desenhar a página, para não piscar) -->
   <script>try{var t=JSON.parse(localStorage.getItem("bembem-tema"))}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
   <!-- Idioma: escolha salva ou ?lang=en. Em inglês a página fica oculta até a tradução entrar (no máximo 1,5 s) -->
@@ -37,7 +39,6 @@
   <script defer src="assets/js/efeitos.js"></script>
   <script defer src="assets/js/como-funciona.js"></script>
   <script defer src="assets/js/depoimentos.js"></script>
-  <script defer src="assets/js/contato.js"></script>
 </head>
 <body data-page="inicio">
 <main>
@@ -58,7 +59,7 @@
         </div>
         <div class="botoes" data-reveal="up" style="--d:280ms">
           <a class="btn" href="#projetos">Ver projetos <i data-lucide="arrow-right"></i></a>
-          <a class="btn btn--indigo" href="#contato">Entrar em contato <i data-lucide="send"></i></a>
+          <a class="btn btn--indigo" href="chat.html">Entrar em contato <i data-lucide="send"></i></a>
         </div>
       </div>
 
@@ -136,7 +137,7 @@
 
       <div class="faixa" data-reveal="zoom">
         <h3>Nós fazemos do jeito que você quiser.</h3>
-        <a class="btn" href="#contato">Quero meu site <i data-lucide="arrow-right"></i></a>
+        <a class="btn" href="chat.html">Quero meu site <i data-lucide="arrow-right"></i></a>
       </div>
     </div>
   </section>
@@ -163,7 +164,7 @@
             <li><i data-lucide="circle-check"></i> Galeria de fotos dos trabalhos</li>
             <li><i data-lucide="circle-check"></i> Agendamento pelo WhatsApp</li>
           </ul>
-          <a class="btn" href="#contato">Quero esse <i data-lucide="arrow-right"></i></a>
+          <a class="btn" href="chat.html">Quero esse <i data-lucide="arrow-right"></i></a>
         </article>
 
         <article class="card card--varre tilt servico" data-reveal="up">
@@ -175,7 +176,7 @@
             <li><i data-lucide="circle-check"></i> Preços e descrições</li>
             <li><i data-lucide="circle-check"></i> Pedido direto pelo WhatsApp</li>
           </ul>
-          <a class="btn" href="#contato">Quero esse <i data-lucide="arrow-right"></i></a>
+          <a class="btn" href="chat.html">Quero esse <i data-lucide="arrow-right"></i></a>
         </article>
 
         <article class="card card--varre tilt servico" data-reveal="up">
@@ -188,7 +189,7 @@
             <li><i data-lucide="circle-check"></i> Horários de funcionamento</li>
             <li><i data-lucide="circle-check"></i> Contato rápido</li>
           </ul>
-          <a class="btn" href="#contato">Quero esse <i data-lucide="arrow-right"></i></a>
+          <a class="btn" href="chat.html">Quero esse <i data-lucide="arrow-right"></i></a>
         </article>
 
         <article class="card card--varre tilt servico" data-reveal="up">
@@ -201,7 +202,7 @@
             <li><i data-lucide="circle-check"></i> Estoque</li>
             <li><i data-lucide="circle-check"></i> E o que o seu negócio precisar</li>
           </ul>
-          <a class="btn" href="#contato">Quero esse <i data-lucide="arrow-right"></i></a>
+          <a class="btn" href="chat.html">Quero esse <i data-lucide="arrow-right"></i></a>
         </article>
 
         <article class="card card--varre tilt servico" data-reveal="up">
@@ -213,7 +214,7 @@
             <li><i data-lucide="circle-check"></i> Para o seu negócio ou projeto</li>
             <li><i data-lucide="circle-check"></i> Do jeito que você imaginar</li>
           </ul>
-          <a class="btn" href="#contato">Quero esse <i data-lucide="arrow-right"></i></a>
+          <a class="btn" href="chat.html">Quero esse <i data-lucide="arrow-right"></i></a>
         </article>
 
         <article class="card card--varre tilt servico" data-reveal="up">
@@ -225,7 +226,7 @@
             <li><i data-lucide="circle-check"></i> Página de divulgação</li>
             <li><i data-lucide="circle-check"></i> Me conta, que a gente dá um jeito</li>
           </ul>
-          <a class="btn" href="#contato">Quero esse <i data-lucide="arrow-right"></i></a>
+          <a class="btn" href="chat.html">Quero esse <i data-lucide="arrow-right"></i></a>
         </article>
 
       </div>
@@ -255,7 +256,7 @@
       </div>
       <div class="valor__lado valor__lado--dir" data-reveal="right">
         <p>Clientes encontram seus serviços, preços e contato em poucos segundos.</p>
-        <a class="btn" href="#contato">Quero meu site <i data-lucide="arrow-right"></i></a>
+        <a class="btn" href="chat.html">Quero meu site <i data-lucide="arrow-right"></i></a>
       </div>
     </div>
   </section>
@@ -336,7 +337,7 @@
       <div class="encerramento">
         <div class="parabens" id="parabens" role="status"><i data-lucide="trophy"></i> Pronto! Mais um degrau que você subiu!</div>
         <div class="botoes" style="justify-content:center;margin-top:28px">
-          <a class="btn btn--indigo" href="#contato">Começar agora <i data-lucide="arrow-right"></i></a>
+          <a class="btn btn--indigo" href="chat.html">Começar agora <i data-lucide="arrow-right"></i></a>
         </div>
       </div>
     </div>
@@ -348,7 +349,7 @@
       <div class="pagina-topo" data-reveal="up">
         <span class="selo"><i data-lucide="message-square-quote"></i> Feedbacks</span>
         <h2 class="titulo-feedback">Quem já tirou a ideia do papel com a <span class="destaque" data-letras>Bembem Dev</span></h2>
-        <p class="chamada-feedback">Quer ter o seu feedback aqui também? <a href="#contato">Comece seu projeto agora! <i data-lucide="arrow-right"></i></a></p>
+        <p class="chamada-feedback">Quer ter o seu feedback aqui também? <a href="chat.html">Comece seu projeto agora! <i data-lucide="arrow-right"></i></a></p>
       </div>
 
       <!--
@@ -418,7 +419,7 @@
 
       <div class="faixa" data-reveal="zoom">
         <h3>Comece o seu projeto agora!</h3>
-        <a class="btn" href="#contato">Fale comigo <i data-lucide="arrow-right"></i></a>
+        <a class="btn" href="chat.html">Fale comigo <i data-lucide="arrow-right"></i></a>
       </div>
     </div>
   </section>
@@ -432,22 +433,8 @@
         <p>Responda algumas perguntas rápidas para o meu assistente. Isso facilita nosso trabalho e nos ajuda a economizar tempo.</p>
       </div>
 
-      <!-- Assistente: as perguntas ficam em assets/js/contato.js (lista PASSOS) -->
-      <div class="chat" id="chat" data-reveal="zoom">
-        <div class="chat__topo">
-          <span class="chat__avatar"><img src="assets/img/mascote/notebook.webp" alt="" width="44" height="60"></span>
-          <div class="chat__quem"><strong>Assistente Bembem Dev</strong><span>online agora</span></div>
-          <button class="chat__anterior" type="button" id="anterior" disabled><i data-lucide="arrow-left"></i> Anterior</button>
-          <button class="icone-btn chat__recomecar" type="button" id="recomecar" aria-label="Recomeçar conversa"><i data-lucide="rotate-ccw"></i></button>
-        </div>
-        <div class="chat__msgs" id="msgs" role="log" aria-live="polite"></div>
-        <div class="chat__opcoes" id="opcoes"></div>
-        <form class="chat__entrada" id="entrada" novalidate>
-          <label class="sr-only" for="resposta">Sua resposta</label>
-          <input id="resposta" type="text" autocomplete="off" maxlength="200" placeholder="Escreva aqui...">
-          <button class="chat__enviar" type="submit" aria-label="Enviar resposta"><i data-lucide="send-horizontal"></i></button>
-        </form>
-      </div>
+      <!-- O assistente fica numa página só dele (chat.html; perguntas em assets/js/contato.js) -->
+      <a class="btn btn--indigo" href="chat.html" data-reveal="zoom">Conversar com o assistente <i data-lucide="message-circle"></i></a>
     </div>
   </section>
 

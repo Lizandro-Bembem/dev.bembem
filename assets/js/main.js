@@ -5,7 +5,8 @@
    ============================================================= */
 (() => {
   const C = window.BEMBEM;
-  const pagina = document.body.dataset.page;               // "inicio" (o site é uma página só)
+  const pagina = document.body.dataset.page;               // "inicio" (o site) ou "chat" (assistente em tela cheia)
+  const base = pagina === "inicio" ? "" : "index.html";     // fora do site principal, as seções ficam no index.html
   const reduzMovimento = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* localStorage pode falhar (aba anônima, bloqueio): nunca quebra o site */
@@ -83,7 +84,7 @@
   cabecalho.className = "cabecalho";
   cabecalho.innerHTML = `
     <div class="container">
-      <a class="marca" href="#inicio" aria-label="${C.marca} Dev - início">
+      <a class="marca" href="${base}#inicio" aria-label="${C.marca} Dev - início">
         <span class="marca__simbolo"><img src="assets/img/simbolo.webp" alt="" width="34" height="33"></span>
         <span><b>${C.marca}</b> <b>Dev</b></span>
       </a>
@@ -92,11 +93,12 @@
       </button>
       <nav class="menu" id="menu" aria-label="Menu principal">
         <ul>${C.menu.map(([href, texto, icone], i) => `
-          <li style="--i:${i}"><a href="${href}">
+          <li style="--i:${i}"><a href="${base}${href}">
             <i data-lucide="${icone}"></i>${texto}</a></li>`).join("")}
         </ul>
       </nav>
       <div class="idioma" role="group" aria-label="Idioma">
+        <span class="idioma__indicador" aria-hidden="true"></span>
         <button class="idioma__opcao" type="button" data-idioma="pt" lang="pt-BR" aria-pressed="true" title="Português">${BANDEIRA.br}<span>PT</span><span class="sr-only"> Português</span></button>
         <button class="idioma__opcao" type="button" data-idioma="en" lang="en" aria-pressed="false" title="English">${BANDEIRA.us}<span>EN</span><span class="sr-only"> English</span></button>
       </div>
@@ -113,6 +115,59 @@
   cabecalho.querySelectorAll(".idioma__opcao").forEach((b) => b.addEventListener("click", () => C.trocarIdioma?.(b.dataset.idioma)));
   cabecalho.querySelectorAll(".idioma__opcao").forEach((b) => b.setAttribute("aria-pressed", b.dataset.idioma === (C.idioma?.() || "pt")));
 
+  /* ---------- SELETOR DE IDIOMA ARRASTÁVEL ----------
+     O indicador fica sob o idioma atual e pode ser arrastado (mouse ou toque) até o outro.
+     A troca só começa ao soltar mais perto do outro idioma; o clique continua valendo. */
+  const seletor = cabecalho.querySelector(".idioma");
+  const indicador = seletor.querySelector(".idioma__indicador");
+  const opcoesIdioma = [...seletor.querySelectorAll(".idioma__opcao")];
+  const idiomaAtivo = () => opcoesIdioma.find((b) => b.getAttribute("aria-pressed") === "true") || opcoesIdioma[0];
+  const moverIndicador = (b, x = b.offsetLeft) => {
+    indicador.style.width = `${b.offsetWidth}px`;
+    indicador.style.transform = `translateX(${x}px)`;
+  };
+  const posicionarIndicador = () => moverIndicador(idiomaAtivo());
+  let arrasto = null;
+  seletor.addEventListener("pointerdown", (e) => {
+    const b = e.target.closest(".idioma__opcao");
+    if (!b || b !== idiomaAtivo() || (e.pointerType === "mouse" && e.button !== 0)) return; // só o indicador (idioma atual) é arrastado
+    arrasto = { id: e.pointerId, x0: e.clientX, b, x: b.offsetLeft, moveu: false };
+  });
+  seletor.addEventListener("pointermove", (e) => {
+    if (!arrasto || e.pointerId !== arrasto.id) return;
+    const dx = e.clientX - arrasto.x0;
+    if (!arrasto.moveu) {
+      if (Math.abs(dx) < 6) return; // abaixo disso ainda é um clique
+      arrasto.moveu = true;
+      seletor.setPointerCapture(e.pointerId);
+      seletor.classList.add("arrastando");
+    }
+    const [a, z] = [opcoesIdioma[0], opcoesIdioma.at(-1)];
+    arrasto.x = Math.min(Math.max(arrasto.b.offsetLeft + dx, a.offsetLeft), z.offsetLeft + z.offsetWidth - arrasto.b.offsetWidth);
+    moverIndicador(arrasto.b, arrasto.x);
+  });
+  const soltarIndicador = (e) => {
+    if (!arrasto || e.pointerId !== arrasto.id) return;
+    const { moveu, x, b } = arrasto;
+    arrasto = null;
+    seletor.classList.remove("arrastando");
+    if (!moveu) return; // foi um toque: o "click" do botão cuida
+    seletor.dataset.arrastou = ""; // o "click" que vem depois do arrasto não conta
+    setTimeout(() => delete seletor.dataset.arrastou, 0);
+    const centro = x + b.offsetWidth / 2;
+    const alvo = e.type === "pointercancel" ? b : opcoesIdioma.reduce((m, o) =>
+      Math.abs(o.offsetLeft + o.offsetWidth / 2 - centro) < Math.abs(m.offsetLeft + m.offsetWidth / 2 - centro) ? o : m);
+    moverIndicador(alvo);
+    if (alvo !== b) C.trocarIdioma?.(alvo.dataset.idioma);
+  };
+  seletor.addEventListener("pointerup", soltarIndicador);
+  seletor.addEventListener("pointercancel", soltarIndicador);
+  seletor.addEventListener("click", (e) => { if ("arrastou" in seletor.dataset) e.stopPropagation(); }, true);
+  document.addEventListener("bembem:idioma", posicionarIndicador);
+  addEventListener("resize", posicionarIndicador);
+  document.fonts?.ready.then(posicionarIndicador);
+  posicionarIndicador();
+
   /* ---------- VOLTAR (página anterior do site) ----------
      Aparece quando o visitante chegou por outra página do site. Usa o
      histórico do navegador, que devolve a página como estava (cache). */
@@ -123,12 +178,17 @@
     } catch { return ""; }
   })();
   const voltarBtn = cabecalho.querySelector(".voltar-btn");
-  if (paginaAnterior) {
+  if (pagina === "chat") { // na página do assistente, a volta ao site fica sempre à vista, com texto
+    voltarBtn.setAttribute("aria-label", "Voltar ao site");
+    voltarBtn.title = "Voltar ao site";
+    voltarBtn.insertAdjacentHTML("beforeend", "<span>Voltar ao site</span>");
+  }
+  if (paginaAnterior || pagina === "chat") {
     voltarBtn.hidden = false;
     voltarBtn.addEventListener("click", () => {
       document.body.classList.add("saindo");
       // aba aberta direto nesta página (sem histórico): vai pelo endereço
-      setTimeout(() => (history.length > 1 ? history.back() : location.assign(paginaAnterior)), reduzMovimento ? 0 : 300);
+      setTimeout(() => (paginaAnterior && history.length > 1 ? history.back() : location.assign(paginaAnterior || "index.html#contato")), reduzMovimento ? 0 : 300);
     });
   }
   const menuBtn = cabecalho.querySelector(".menu-btn");
@@ -210,7 +270,7 @@
   flutuantes.className = "flutuantes";
   flutuantes.innerHTML = `
     <a class="flutuante flutuante--insta" href="${ig}" target="_blank" rel="noopener" aria-label="Abrir o Instagram @${C.contato.instagram}">${SVG.instagram}</a>
-    <a class="flutuante whats-flutuante" href="#contato" aria-label="Falar com o assistente e depois no WhatsApp">${SVG.whatsapp}</a>`;
+    <a class="flutuante whats-flutuante" href="chat.html" aria-label="Falar com o assistente e depois no WhatsApp">${SVG.whatsapp}</a>`;
   document.body.append(flutuantes);
 
   /* Seta para voltar ao início: aparece depois de rolar um pouco e leva suavemente ao topo
@@ -238,7 +298,7 @@
       const titulo = original(card.querySelector("h3"));
       const itens = [...card.querySelectorAll("li")].map(original);
       try { sessionStorage.setItem("bembem-servico", JSON.stringify({ titulo, itens })); } catch {}
-      C.escolherServico?.({ titulo, itens }); // o link continua: a página rola até o assistente
+      card.querySelector(".btn").href = `chat.html?servico=${encodeURIComponent(titulo)}`; // o link segue para o assistente
     });
   });
 

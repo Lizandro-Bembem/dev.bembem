@@ -3,12 +3,12 @@
    Ao publicar mudanças, aumente VERSAO para os visitantes
    receberem os arquivos novos.
    ============================================================= */
-const VERSAO = "bembem-v27";
+const VERSAO = "bembem-v28";
 const CDN = "bembem-cdn-v1";
 
 const ARQUIVOS = [
   "./",
-  "index.html", "projetos.html", "servicos.html", "como-funciona.html", "depoimentos.html", "contato.html",
+  "index.html", "projetos.html", "servicos.html", "como-funciona.html", "depoimentos.html", "contato.html", "chat.html",
   "manifest.webmanifest",
   "assets/css/style.css",
   "assets/js/config.js", "assets/js/i18n-en.js", "assets/js/i18n.js", "assets/js/main.js", "assets/js/efeitos.js", "assets/js/projetos.js",

@@ -15,9 +15,9 @@
   const PROGRESSO = "bembem-chat2"; // conversa guardada na aba (sessionStorage)
   const primeiro = (n) => n.split(" ")[0];
 
-  /* Serviço escolhido no botão "Quero esse" (na seção Serviços, via C.escolherServico)
-     ou num link antigo contato.html?servico=... (que agora abre index.html?servico=...) */
-  let servico = (() => {
+  /* Serviço escolhido no botão "Quero esse" (na seção Serviços), que abre chat.html?servico=...
+     (links antigos contato.html?servico=... e index.html?servico=... também chegam aqui) */
+  const servico = (() => {
     const titulo = new URLSearchParams(location.search).get("servico");
     if (!titulo) return null;
     let salvo = null;
@@ -701,16 +701,9 @@
   }
 
   // começa quando o chat aparece na tela (e depois da janela do nome, se ela abrir)
-  let iniciado = false;
   const iniciar = () => {
     if (document.querySelector(".boas-vindas")) return setTimeout(iniciar, 400);
-    iniciado = true;
     retomar() || comecar();
-  };
-  // "Quero esse" na seção Serviços: a conversa recomeça já com o serviço escolhido
-  C.escolherServico = (s) => {
-    servico = s;
-    if (iniciado) comecar();
   };
   new IntersectionObserver((itens, obs) => {
     if (itens[0].isIntersecting) { obs.disconnect(); iniciar(); }
