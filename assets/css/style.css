@@ -1158,8 +1158,18 @@ h1 .destaque, h2 .destaque, .destaque .ch, .destaque .palavra {
 .valor {
   --nota: 0; /* 0 a 1, vem de efeitos.js conforme a rolagem */
   position: relative; overflow: hidden; color: #fff; padding: clamp(80px, 11vw, 140px) 0 clamp(40px, 6vw, 70px);
-  background: /* a 1ª camada faz a passagem suave da seção de cima (sem linha marcada) */
-    linear-gradient(180deg, var(--bg) 0, color-mix(in srgb, var(--bg) 0%, transparent) clamp(110px, 14vw, 190px)),
+  /* a 1ª camada liga com Serviços: começa no mesmo lilás em que Serviços termina e desce
+     pelo índigo da marca até o índigo escuro (paradas explícitas: sem passar por cinza) */
+  --emenda: clamp(170px, 20vw, 280px);
+  background:
+    linear-gradient(180deg, var(--fim-servicos) 0, color-mix(in srgb, var(--indigo) 28%, var(--fim-servicos)) 22%,
+      color-mix(in srgb, var(--indigo) 75%, var(--fim-servicos)) 50%, var(--indigo) 76%, var(--indigo-escuro) 100%) top / 100% var(--emenda) no-repeat,
+    radial-gradient(55% 45% at 50% 62%, color-mix(in srgb, var(--laranja) 26%, transparent), transparent 70%),
+    radial-gradient(40% 50% at 10% 10%, color-mix(in srgb, var(--indigo) 80%, transparent), transparent 70%),
+    var(--indigo-escuro);
+  background:
+    linear-gradient(in oklab 180deg, var(--fim-servicos) 0, color-mix(in oklab, var(--indigo) 28%, var(--fim-servicos)) 22%,
+      color-mix(in oklab, var(--indigo) 75%, var(--fim-servicos)) 50%, var(--indigo) 76%, var(--indigo-escuro) 100%) top / 100% var(--emenda) no-repeat,
     radial-gradient(55% 45% at 50% 62%, color-mix(in srgb, var(--laranja) 26%, transparent), transparent 70%),
     radial-gradient(40% 50% at 10% 10%, color-mix(in srgb, var(--indigo) 80%, transparent), transparent 70%),
     var(--indigo-escuro);
@@ -1176,23 +1186,28 @@ h1 .destaque, h2 .destaque, .destaque .ch, .destaque .palavra {
   .valor__lado--dir { align-self: end; margin-bottom: 12vh; }
 }
 
-/* Fotos reais: carteira em pé sobre o toco (uma imagem só) e a nota de R$ 100 atrás dela.
-   --entrada (0 a 1) faz o conjunto subir e aparecer; --nota faz a nota sair de dentro. */
+/* Uma composição só, em três camadas do mesmo tamanho (1000 x 860), sempre alinhadas:
+   bloco de concreto, nota de R$ 100 e carteira deitada na horizontal (fotos reais).
+   --entrada (0 a 1) faz o conjunto inteiro subir e aparecer; --nota faz a nota sair de dentro. */
 .carteira {
-  --entrada: 0; position: relative; width: min(290px, 64vw); aspect-ratio: 633 / 781; margin: clamp(48px, 7vw, 70px) auto 0;
+  --entrada: 0; position: relative; width: min(440px, 88vw); aspect-ratio: 1000 / 860; margin: clamp(56px, 8vw, 84px) auto 0;
   opacity: var(--entrada); transform: translateY(calc((1 - var(--entrada)) * 70px)) scale(calc(.94 + var(--entrada) * .06));
   will-change: transform, opacity;
 }
-.carteira__brilho { position: absolute; inset: 0 -24% 18%; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--laranja) 42%, transparent), transparent); opacity: calc(.3 + var(--nota) * .5); }
-.carteira__foto { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; filter: drop-shadow(0 28px 34px rgba(0, 0, 0, .55)); }
+.carteira__brilho { position: absolute; inset: -6% -14% 30%; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--laranja) 40%, transparent), transparent); opacity: calc(.3 + var(--nota) * .5); }
+.carteira__apoio, .carteira__foto { position: absolute; inset: 0; width: 100%; height: 100%; }
+.carteira__apoio { z-index: 1; }
+.carteira__foto { z-index: 3; }
+/* a nota fica atrás da carteira e só aparece acima da borda de baixo dela (o "bolso"),
+   então nunca surge por baixo da carteira enquanto sobe */
+.carteira__bolso { position: absolute; inset: 0; z-index: 2; clip-path: polygon(0 -60%, 100% -60%, 100% 29.1%, 79% 30.2%, 76% 31.9%, 71% 35.9%, 66% 39.9%, 61% 43.8%, 56% 48.3%, 51% 52.1%, 46% 51.5%, 41% 46.6%, 36% 40.9%, 31% 35.1%, 26% 29.3%, 22.5% 26.7%, 0% 26.7%); }
 .carteira__nota {
-  /* fica atrás da carteira (que ocupa de 28% a 92% da largura) e sobe pela abertura de cima */
-  position: absolute; left: 31%; width: 58%; height: auto; top: 4%; z-index: 1; border-radius: 3px;
-  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .45));
-  transform: translateY(calc(30% - var(--nota) * 120%)) rotate(calc(-6deg + var(--nota) * 4deg));
-  transform-origin: 50% 100%; will-change: transform;
+  position: absolute; left: 31%; width: 46%; height: auto; top: 23%; border-radius: 3px;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .4));
+  transform: translateY(calc(var(--nota) * -125%)) rotate(-6deg);
+  will-change: transform;
 }
-@media (hover: hover) { .carteira:hover .carteira__nota { transform: translateY(calc(30% - var(--nota) * 120% - 8px)) rotate(calc(-6deg + var(--nota) * 4deg)); transition: transform .5s var(--ease); } }
+@media (hover: hover) { .carteira:hover .carteira__nota { transform: translateY(calc(var(--nota) * -125% - 8px)) rotate(-6deg); transition: transform .5s var(--ease); } }
 
 /* ---------- CÉU com nuvens ---------- */
 /* Sem borda no fim: o céu (cores e nuvens) se dissolve aos poucos na cor de fundo da
@@ -1204,6 +1219,12 @@ h1 .destaque, h2 .destaque, .destaque .ch, .destaque .palavra {
     color-mix(in srgb, var(--indigo) 60%, var(--claro)) 46%,
     color-mix(in srgb, var(--claro) 70%, var(--bg)) 66%,
     color-mix(in srgb, var(--claro) 25%, var(--bg)) 82%, var(--bg) 100%);
+  background: linear-gradient(in oklab 180deg,
+    var(--indigo-escuro) 0%, var(--indigo) 22%,
+    color-mix(in oklab, var(--indigo) 62%, var(--claro)) 42%,
+    color-mix(in oklab, var(--indigo) 22%, var(--claro)) 56%,
+    color-mix(in oklab, var(--claro) 60%, var(--bg)) 70%,
+    color-mix(in oklab, var(--claro) 22%, var(--bg)) 85%, var(--bg) 100%);
   -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%); mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
 }
 [data-theme="dark"] .ceu {
@@ -1211,6 +1232,10 @@ h1 .destaque, h2 .destaque, .destaque .ch, .destaque .palavra {
     var(--indigo-escuro) 0%, var(--indigo) 30%,
     color-mix(in srgb, var(--indigo) 78%, var(--claro)) 52%,
     color-mix(in srgb, var(--indigo) 55%, var(--bg)) 76%, var(--bg) 100%);
+  background: linear-gradient(in oklab 180deg,
+    var(--indigo-escuro) 0%, var(--indigo) 28%,
+    color-mix(in oklab, var(--indigo) 80%, var(--claro)) 50%,
+    color-mix(in oklab, var(--indigo) 60%, var(--bg)) 74%, var(--bg) 100%);
 }
 .ceu + .secao { z-index: 1; } /* os projetos ficam por cima do fim das nuvens */
 .ceu__estrelas {
@@ -1335,6 +1360,13 @@ h1 .destaque, h2 .destaque, .destaque .ch, .destaque .palavra {
 .destaque .ch { padding-right: .09em; margin-right: -.09em; }
 
 /* Passagem entre seções sem linha marcada: gradientes nas cores da marca (a da .valor fica na própria regra) */
+/* cor em que Serviços termina e a seção da carteira começa (o lilás das seções alternadas
+   já misturado ao fundo, para as duas emendarem sem linha) */
+:root { --fim-servicos: color-mix(in srgb, var(--bg-alt) 82%, var(--bg)); }
+#servicos {
+  --lilas: color-mix(in srgb, var(--bg-alt) 82%, transparent); /* como nas seções alternadas: deixa o "</>" do fundo aparecer */
+  background: linear-gradient(180deg, transparent, var(--lilas) 110px, var(--lilas) calc(100% - 100px), var(--fim-servicos));
+}
 .secao--alt {
   --cor-alt: color-mix(in srgb, var(--bg-alt) 82%, transparent);
   background: linear-gradient(180deg, transparent, var(--cor-alt) 110px, var(--cor-alt) calc(100% - 110px), transparent);
@@ -1383,6 +1415,97 @@ html.trocando *, html.trocando *::before, html.trocando *::after { transition: n
   #como-funciona.fixa .trilha__linha-baixo { margin-top: 44px; }
   #como-funciona.fixa .pagina-topo { padding-bottom: 2.5vh; }
   #como-funciona.fixa .encerramento { margin-top: 2.5vh; }
+}
+
+/* ---------- 17. VIDRO DISCRETO: SÓ BARRAS E BOTÕES (site e app instalado) ----------
+   Cabeçalho, menu do celular, seletor de idioma e botões ganham um vidro leve: a cor da
+   marca quase sólida (o texto mantém o contraste), um reflexo suave em cima, borda clara e
+   desfoque do que passa por trás. Cards, textos e seções continuam sólidos.
+   Sem suporte a backdrop-filter, ou com "reduzir transparência", fica o fundo sólido de antes. */
+:root {
+  --vidro-reflexo: linear-gradient(180deg, rgba(255, 255, 255, .24), rgba(255, 255, 255, .05) 50%, rgba(255, 255, 255, 0) 56%);
+  --vidro-borda-clara: rgba(255, 255, 255, .42);
+  --vidro-brilho: inset 0 1px 0 rgba(255, 255, 255, .45), inset 0 -1px 0 rgba(255, 255, 255, .06);
+  --vidro-desfoque: blur(12px) saturate(160%);
+}
+:root[data-theme="dark"] {
+  --vidro-reflexo: linear-gradient(180deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .03) 50%, rgba(255, 255, 255, 0) 56%);
+  --vidro-borda-clara: rgba(255, 255, 255, .16);
+  --vidro-brilho: inset 0 1px 0 rgba(255, 255, 255, .18), inset 0 -1px 0 rgba(255, 255, 255, .04);
+}
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  /* barras */
+  html:not(.app) .cabecalho::before, html:not(.app) .cabecalho.rolou::before {
+    background: color-mix(in srgb, var(--bg) 74%, transparent);
+    -webkit-backdrop-filter: blur(18px) saturate(170%); backdrop-filter: blur(18px) saturate(170%);
+    box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--linha) 70%, transparent);
+  }
+  .idioma {
+    background: var(--vidro-reflexo), color-mix(in srgb, var(--card) 60%, transparent);
+    border-color: var(--vidro-borda-clara); box-shadow: var(--vidro-brilho);
+    -webkit-backdrop-filter: var(--vidro-desfoque); backdrop-filter: var(--vidro-desfoque);
+  }
+  @media (max-width: 900px) {
+    html:not(.app) .menu {
+      background: color-mix(in srgb, var(--bg) 90%, transparent); /* painel grande: quase sólido, para a leitura */
+      -webkit-backdrop-filter: blur(20px) saturate(160%); backdrop-filter: blur(20px) saturate(160%);
+    }
+  }
+
+  /* botões coloridos: 90% da cor (contraste do texto continua acima de 4,5:1 em qualquer fundo) */
+  .btn, .chat__enviar {
+    background-color: color-mix(in srgb, var(--cor, var(--laranja)) 90%, transparent);
+    background-image: var(--vidro-reflexo);
+    border: 1px solid var(--vidro-borda-clara);
+    -webkit-backdrop-filter: var(--vidro-desfoque); backdrop-filter: var(--vidro-desfoque);
+  }
+  .btn { box-shadow: var(--vidro-brilho), 0 1px 2px rgba(38, 26, 102, .08), 0 10px 22px -12px color-mix(in srgb, var(--cor) 75%, transparent); }
+  .chat__enviar { box-shadow: var(--vidro-brilho); }
+  @media (hover: hover) {
+    .btn:hover { box-shadow: var(--vidro-brilho), 0 2px 4px rgba(38, 26, 102, .08), 0 18px 34px -14px color-mix(in srgb, var(--cor) 85%, transparent); }
+  }
+  .btn--claro { border-color: color-mix(in srgb, var(--linha) 70%, var(--vidro-borda-clara)); }
+
+  /* botões claros: ícones, filtros, opções, "Mostrar o Lizandro", idioma ativo */
+  .icone-btn, .filtro, .mascote__abrir, .chat__opcao {
+    background-color: color-mix(in srgb, var(--card) 64%, transparent);
+    background-image: var(--vidro-reflexo);
+    -webkit-backdrop-filter: var(--vidro-desfoque); backdrop-filter: var(--vidro-desfoque);
+  }
+  .icone-btn, .filtro, .mascote__abrir { border-color: color-mix(in srgb, var(--linha) 60%, var(--vidro-borda-clara)); box-shadow: var(--vidro-brilho); }
+  .mascote__abrir { box-shadow: var(--vidro-brilho), var(--sombra); }
+  /* botões de ícone branco sobre fundo escuro (topo do chat, catálogo, fechar a demonstração): vidro escuro */
+  .chat__recomecar, .catalogo__topo .icone-btn { background-color: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .25); }
+  .demo__fechar { background-color: rgba(16, 10, 46, .6); border-color: rgba(255, 255, 255, .25); }
+  .filtro[aria-pressed="true"], .idioma__opcao[aria-pressed="true"], .chat__opcao--atual {
+    background-color: color-mix(in srgb, var(--indigo) 92%, transparent); background-image: var(--vidro-reflexo);
+  }
+  [data-theme="dark"] .idioma__opcao[aria-pressed="true"], [data-theme="dark"] .chat__opcao--atual { background-color: color-mix(in srgb, var(--claro) 94%, transparent); }
+  .filtro[aria-pressed="true"] { box-shadow: var(--vidro-brilho), 0 10px 22px -12px rgba(38, 26, 102, .7); }
+  .chat__anterior { background-image: var(--vidro-reflexo); -webkit-backdrop-filter: var(--vidro-desfoque); backdrop-filter: var(--vidro-desfoque); box-shadow: var(--vidro-brilho); }
+  /* WhatsApp e Instagram mantêm as cores próprias: só ganham a borda e o reflexo do vidro */
+  .flutuante { border: 1px solid rgba(255, 255, 255, .35); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 14px 28px -12px rgba(23, 15, 69, .55); }
+  .flutuante::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: var(--vidro-reflexo); }
+
+  /* app instalado: os mesmos botões, no vidro que o app já usa (o cabeçalho e o menu já são de vidro) */
+  .app .btn--claro, .app .icone-btn, .app .filtro:not([aria-pressed="true"]), .app .mascote__abrir { background-color: var(--vidro); }
+}
+/* Quem pede menos transparência no sistema recebe tudo sólido, sem desfoque */
+@media (prefers-reduced-transparency: reduce) {
+  html:not(.app) .cabecalho::before, html:not(.app) .cabecalho.rolou::before, .idioma, html:not(.app) .menu,
+  .btn, .chat__enviar, .icone-btn, .filtro, .mascote__abrir, .chat__opcao, .chat__anterior,
+  .app .cabecalho, .app .menu, .app .filtro, .app .carrossel__ctrl .icone-btn, .app .mascote__abrir {
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background-image: none !important;
+  }
+  html:not(.app) .cabecalho::before, html:not(.app) .cabecalho.rolou::before, html:not(.app) .menu { background-color: var(--bg); }
+  .app .cabecalho, .app .menu { background: var(--bg) !important; }
+  .btn, .chat__enviar { background-color: var(--cor, var(--laranja)); }
+  .icone-btn, .filtro, .mascote__abrir, .chat__opcao, .idioma, .app .btn--claro, .app .icone-btn, .app .filtro:not([aria-pressed="true"]), .app .mascote__abrir { background-color: var(--card); }
+  .filtro[aria-pressed="true"], .idioma__opcao[aria-pressed="true"], .chat__opcao--atual { background-color: var(--indigo); }
+  [data-theme="dark"] .idioma__opcao[aria-pressed="true"], [data-theme="dark"] .chat__opcao--atual { background-color: var(--claro); }
+  .flutuante::before { display: none; }
+  .chat__recomecar, .catalogo__topo .icone-btn { background-color: transparent; }
+  .demo__fechar { background-color: var(--indigo-escuro); }
 }
 
 /* ---------- 11. MOVIMENTO REDUZIDO ---------- */
