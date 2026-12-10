@@ -23,6 +23,7 @@
     "Bembem Dev - início": "Bembem Dev - home",
     "Voltar para a página anterior": "Back to the previous page",
     "Voltar": "Back",
+    "Voltar ao início": "Back to top",
     "Menu principal": "Main menu",
     "Alternar modo claro e escuro": "Switch between light and dark mode",
     "Abrir menu": "Open menu",

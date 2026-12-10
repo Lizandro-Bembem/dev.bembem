@@ -213,6 +213,18 @@
     <a class="flutuante whats-flutuante" href="#contato" aria-label="Falar com o assistente e depois no WhatsApp">${SVG.whatsapp}</a>`;
   document.body.append(flutuantes);
 
+  /* Seta para voltar ao início: aparece depois de rolar um pouco e leva suavemente ao topo
+     (o html já rola suave; com "reduzir movimento" o salto é direto). */
+  const topo = document.createElement("a");
+  topo.className = "icone-btn topo-btn";
+  topo.href = "#inicio";
+  topo.setAttribute("aria-label", "Voltar ao início");
+  topo.title = "Voltar ao início";
+  topo.innerHTML = '<i data-lucide="arrow-up"></i>';
+  document.body.append(topo);
+  const mostrarTopo = () => document.body.classList.toggle("topo-visivel", scrollY > innerHeight * 0.6);
+  addEventListener("scroll", mostrarTopo, { passive: true }); mostrarTopo();
+
   /* ---------- SERVIÇOS: "Quero esse" leva o serviço escolhido ao assistente ----------
      O texto é lido do HTML original (em português), mesmo com o site em inglês:
      é o que vai na mensagem e o que o assistente reconhece. */

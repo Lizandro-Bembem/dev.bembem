@@ -57,10 +57,7 @@
   function atualizar() {
     pedido = 0;
     if (valor && (perto.has(valor) || parado)) {
-      const p = parado ? 1 : passagem(valor);
       const h = innerHeight;
-      // a nota sobe entre 20% e 55% da passagem da seção
-      valor.style.setProperty("--nota", entre((p - 0.2) / 0.35).toFixed(3));
       // o título acende enquanto sobe de baixo da tela até 60% da altura dela: todas as palavras
       // ficam acesas com o título ainda inteiro à vista
       const luz = parado || !titulo ? 1 : entre((h - titulo.getBoundingClientRect().top) / (h * 0.4));
@@ -68,6 +65,9 @@
       if (carteira) {
         const r = carteira.getBoundingClientRect();
         carteira.style.setProperty("--entrada", parado ? 1 : entre((h - r.top) / (r.height * 0.55)).toFixed(3));
+        // a nota começa encaixada e é puxada para fora enquanto a carteira sobe pela tela:
+        // começa quando o topo da carteira passa de 80% da altura da tela e termina em 35%
+        carteira.style.setProperty("--nota", parado ? 1 : entre((h * 0.8 - r.top) / (h * 0.45)).toFixed(3));
       }
       const lista = titulo?._palavras || [];
       lista.forEach((w, i) => {

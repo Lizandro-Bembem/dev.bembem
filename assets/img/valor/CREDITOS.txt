@@ -1,14 +1,15 @@
 Fotos da seção "Um bom site pode fazer sua empresa vender muito mais"
 (composição inspirada na referência enviada; as imagens abaixo são fotos de licença livre)
 
-carteira-preta.webp (carteira recortada; a mão que a segurava foi removida e o couro reconstruído)
+carteira-fundo.webp e carteira-frente.webp (a mesma carteira, separada em costas e frente para a nota ficar dentro; a mão que a segurava foi removida e o couro reconstruído)
   - "Leather bi-fold wallet by Eugene Pik (2021) 06" - Eugene Pik - CC BY-SA 4.0
     https://commons.wikimedia.org/wiki/File:Leather_bi-fold_wallet_by_Eugene_Pik_(2021)_06.jpg
   Segue a mesma licença CC BY-SA 4.0.
 
-apoio-rocha.webp (rocha recortada, com luz e sombra de contato da carteira)
-  - "Basaltic Andesite from Paricutin volcano in Mexico - Smithsonian Rock Sample" - Smithsonian Institution - CC0
-    https://commons.wikimedia.org/wiki/File:Basaltic_Andesite_from_Paricutin_volcano_in_Mexico_-_Smithsonian_Rock_Sample.jpg
+apoio-pedra.webp (pedra recortada, com luz e sombra de contato da carteira)
+  - "Basalt Volcanic Bomb from Eldfell volcano on Heimaey in Iceland - Smithsonian Rock Sample NMNH-EO 045268"
+    Andoni Alvarez, Smithsonian Institution - CC0
+    https://commons.wikimedia.org/wiki/File:Basalt_Volcanic_Bomb_from_Eldfell_volcano_on_Heimaey_in_Iceland_-_Smithsonian_Rock_Sample_NMNH-EO_045268.jpg
 
 nota-100.webp
   - "100 Brazil real Second Obverse" - domínio público (Wikimedia Commons)
