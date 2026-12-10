@@ -19,27 +19,37 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <!-- Tema salvo (antes de desenhar a página, para não piscar) -->
   <script>try{var t=JSON.parse(localStorage.getItem("bembem-tema"))}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
+  <!-- Idioma: escolha salva ou ?lang=en. Em inglês a página fica oculta até a tradução entrar (no máximo 1,5 s) -->
+  <script>try{var l=new URLSearchParams(location.search).get("lang")||JSON.parse(localStorage.getItem("bembem-idioma"))}catch(e){}if(l==="en"){document.documentElement.lang="en";document.documentElement.classList.add("traduzindo");setTimeout(function(){document.documentElement.classList.remove("traduzindo")},1500)}</script>
   <!-- 1ª visita da sessão: capa branca até a abertura (splash) entrar, para a página não piscar antes dela -->
   <script>try{if(!sessionStorage.getItem("bembem-abertura")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("abrindo");setTimeout(function(){document.documentElement.classList.remove("abrindo")},5000)}}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
   <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
   <script defer src="assets/js/config.js"></script>
+  <script defer src="assets/js/catalogos.js"></script>
+  <script defer src="assets/js/i18n-en.js"></script>
+  <script defer src="assets/js/i18n.js"></script>
+  <script defer src="assets/js/projetos.js"></script>
   <script defer src="assets/js/main.js"></script>
+  <script defer src="assets/js/efeitos.js"></script>
+  <script defer src="assets/js/como-funciona.js"></script>
+  <script defer src="assets/js/depoimentos.js"></script>
+  <script defer src="assets/js/contato.js"></script>
 </head>
 <body data-page="inicio">
 <main>
 
   <!-- HERO -->
-  <section class="hero curvas secao">
+  <section class="hero curvas secao" id="inicio" data-mascote="inicio">
     <div class="container">
       <div class="hero__texto">
         <span class="selo"><i data-lucide="code-xml"></i> Tecnologia • Inovação</span>
         <h1>
           <span class="titulo-linha"><span style="--d:100ms">Bem-vindo ao</span></span>
-          <span style="display:block"><span><span class="destaque-2" data-letras>Bembem</span> <span class="destaque" data-letras>Dev</span></span></span>
+          <span style="display:block"><span><span class="destaque-2 marca-titulo" data-letras>Bembem</span> <span class="destaque marca-titulo" data-letras>Dev</span></span></span>
         </h1>
         <p class="hero__slogan" data-reveal="up">Sua ideia ganha vida no digital.</p>
         <p data-reveal="up" style="--d:120ms">Eu sou o Lizandro, tenho 16 anos e crio sites, sistemas e aplicativos para quem quer mostrar o seu negócio ou projeto para o mundo.</p>
@@ -47,8 +57,8 @@
           <span>Sites</span><span>Sistemas</span><span>Aplicativos</span>
         </div>
         <div class="botoes" data-reveal="up" style="--d:280ms">
-          <a class="btn" href="projetos.html">Ver projetos <i data-lucide="arrow-right"></i></a>
-          <a class="btn btn--indigo" href="contato.html">Entrar em contato <i data-lucide="send"></i></a>
+          <a class="btn" href="#projetos">Ver projetos <i data-lucide="arrow-right"></i></a>
+          <a class="btn btn--indigo" href="#contato">Entrar em contato <i data-lucide="send"></i></a>
         </div>
       </div>
 
@@ -75,7 +85,7 @@
   <div class="marquee" data-marquee="Sites|Sistemas|Aplicativos|Do seu jeito|Sua ideia ganha vida no digital"></div>
 
   <!-- PARA QUEM É -->
-  <section class="secao secao--alt">
+  <section class="secao secao--alt" id="para-quem">
     <div class="container">
       <div class="secao__topo" data-reveal="up">
         <span class="selo"><i data-lucide="users"></i> Para quem é</span>
@@ -126,11 +136,348 @@
 
       <div class="faixa" data-reveal="zoom">
         <h3>Nós fazemos do jeito que você quiser.</h3>
-        <a class="btn" href="contato.html">Quero meu site <i data-lucide="arrow-right"></i></a>
+        <a class="btn" href="#contato">Quero meu site <i data-lucide="arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section class="secao curvas" id="servicos" data-mascote="servicos">
+    <div class="container">
+      <div class="pagina-topo" data-reveal="up">
+        <span class="selo"><i data-lucide="briefcase"></i> Serviços</span>
+        <h2>O que vem no <span class="destaque" data-letras>seu projeto</span></h2>
+        <p>Cada negócio tem seu jeito. Escolha o tipo e veja o que já vem incluído.</p>
+      </div>
+
+      <!-- Para adicionar um serviço, copie um bloco <article> inteiro -->
+      <div class="grade grade--3 grade--2-celular servicos" data-stagger>
+
+        <article class="card card--varre tilt servico" data-reveal="up">
+          <span class="servico__num">01</span>
+          <div class="icone-caixa icone-caixa--laranja"><i data-lucide="sparkles"></i></div>
+          <h3>Manicure ou salão</h3>
+          <ul>
+            <li><i data-lucide="circle-check"></i> Lista de serviços</li>
+            <li><i data-lucide="circle-check"></i> Tabela de preços</li>
+            <li><i data-lucide="circle-check"></i> Galeria de fotos dos trabalhos</li>
+            <li><i data-lucide="circle-check"></i> Agendamento pelo WhatsApp</li>
+          </ul>
+          <a class="btn" href="#contato">Quero esse <i data-lucide="arrow-right"></i></a>
+        </article>
+
+        <article class="card card--varre tilt servico" data-reveal="up">
+          <span class="servico__num">02</span>
+          <div class="icone-caixa"><i data-lucide="shopping-bag"></i></div>
+          <h3>Loja</h3>
+          <ul>
+            <li><i data-lucide="circle-check"></i> Catálogo de produtos com fotos</li>
+            <li><i data-lucide="circle-check"></i> Preços e descrições</li>
+            <li><i data-lucide="circle-check"></i> Pedido direto pelo WhatsApp</li>
+          </ul>
+          <a class="btn" href="#contato">Quero esse <i data-lucide="arrow-right"></i></a>
+        </article>
+
+        <article class="card card--varre tilt servico" data-reveal="up">
+          <span class="servico__num">03</span>
+          <div class="icone-caixa icone-caixa--laranja"><i data-lucide="wrench"></i></div>
+          <h3>Oficina ou escritório</h3>
+          <ul>
+            <li><i data-lucide="circle-check"></i> Serviços oferecidos</li>
+            <li><i data-lucide="circle-check"></i> Localização no mapa</li>
+            <li><i data-lucide="circle-check"></i> Horários de funcionamento</li>
+            <li><i data-lucide="circle-check"></i> Contato rápido</li>
+          </ul>
+          <a class="btn" href="#contato">Quero esse <i data-lucide="arrow-right"></i></a>
+        </article>
+
+        <article class="card card--varre tilt servico" data-reveal="up">
+          <span class="servico__num">04</span>
+          <div class="icone-caixa"><i data-lucide="database"></i></div>
+          <h3>Sistemas</h3>
+          <ul>
+            <li><i data-lucide="circle-check"></i> Controle de clientes</li>
+            <li><i data-lucide="circle-check"></i> Agendamentos</li>
+            <li><i data-lucide="circle-check"></i> Estoque</li>
+            <li><i data-lucide="circle-check"></i> E o que o seu negócio precisar</li>
+          </ul>
+          <a class="btn" href="#contato">Quero esse <i data-lucide="arrow-right"></i></a>
+        </article>
+
+        <article class="card card--varre tilt servico" data-reveal="up">
+          <span class="servico__num">05</span>
+          <div class="icone-caixa icone-caixa--laranja"><i data-lucide="smartphone"></i></div>
+          <h3>Aplicativos</h3>
+          <ul>
+            <li><i data-lucide="circle-check"></i> App sob medida</li>
+            <li><i data-lucide="circle-check"></i> Para o seu negócio ou projeto</li>
+            <li><i data-lucide="circle-check"></i> Do jeito que você imaginar</li>
+          </ul>
+          <a class="btn" href="#contato">Quero esse <i data-lucide="arrow-right"></i></a>
+        </article>
+
+        <article class="card card--varre tilt servico" data-reveal="up">
+          <span class="servico__num">06</span>
+          <div class="icone-caixa"><i data-lucide="lightbulb"></i></div>
+          <h3>Outra ideia?</h3>
+          <ul>
+            <li><i data-lucide="circle-check"></i> Projeto pessoal</li>
+            <li><i data-lucide="circle-check"></i> Página de divulgação</li>
+            <li><i data-lucide="circle-check"></i> Me conta, que a gente dá um jeito</li>
+          </ul>
+          <a class="btn" href="#contato">Quero esse <i data-lucide="arrow-right"></i></a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- VALOR: carteira com a nota (ilustração; sem números nem promessas de resultado) -->
+  <section class="valor" id="valor" aria-labelledby="valor-titulo">
+    <div class="container valor__grade">
+      <p class="valor__lado valor__lado--esq" data-reveal="left">Seu negócio passa mais confiança desde a primeira visita.</p>
+      <div class="valor__centro">
+        <h2 class="valor__titulo" id="valor-titulo" data-palavras>Um bom site pode fazer sua empresa <span class="destaque">vender muito mais</span></h2>
+        <div class="carteira" aria-hidden="true">
+          <div class="carteira__brilho"></div>
+          <div class="carteira__nota">
+            <svg viewBox="0 0 320 150" role="presentation">
+              <defs>
+                <linearGradient id="notaCor" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#9CC1DE"/><stop offset=".55" stop-color="#6E9BC4"/><stop offset="1" stop-color="#4E78A6"/>
+                </linearGradient>
+                <pattern id="notaLinhas" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+                  <path d="M0 4h8" stroke="#fff" stroke-opacity=".14" stroke-width="1"/>
+                </pattern>
+              </defs>
+              <rect x="1" y="1" width="318" height="148" rx="10" fill="url(#notaCor)"/>
+              <rect x="1" y="1" width="318" height="148" rx="10" fill="url(#notaLinhas)"/>
+              <rect x="10" y="10" width="300" height="130" rx="7" fill="none" stroke="#fff" stroke-opacity=".45"/>
+              <circle cx="232" cy="75" r="44" fill="#fff" fill-opacity=".16"/>
+              <circle cx="232" cy="75" r="34" fill="none" stroke="#fff" stroke-opacity=".5" stroke-dasharray="2 4"/>
+              <text x="26" y="52" fill="#fff" font-family="Poppins, sans-serif" font-weight="600" font-size="34">100</text>
+              <text x="26" y="72" fill="#fff" fill-opacity=".85" font-family="Poppins, sans-serif" font-size="11" letter-spacing="3">REAIS</text>
+              <text x="294" y="132" text-anchor="end" fill="#fff" font-family="Poppins, sans-serif" font-weight="600" font-size="22">100</text>
+              <text x="232" y="83" text-anchor="middle" fill="#fff" font-family="Poppins, sans-serif" font-weight="300" font-size="24">R$</text>
+            </svg>
+          </div>
+          <div class="carteira__corpo">
+            <span class="carteira__costura"></span>
+            <span class="carteira__aba"></span>
+          </div>
+          <div class="carteira__base"></div>
+        </div>
+      </div>
+      <div class="valor__lado valor__lado--dir" data-reveal="right">
+        <p>Clientes encontram seus serviços, preços e contato em poucos segundos.</p>
+        <a class="btn" href="#contato">Quero meu site <i data-lucide="arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CÉU: nuvens em camadas (decorativo) -->
+  <div class="ceu" aria-hidden="true">
+    <div class="ceu__estrelas"></div>
+    <div class="ceu__camada ceu__camada--fundo" data-nuvem="0.25">
+      <img class="nuvem n1" src="assets/img/nuvens/nuvem-2.webp" alt="" loading="lazy" decoding="async">
+      <img class="nuvem n2" src="assets/img/nuvens/nuvem-1.webp" alt="" loading="lazy" decoding="async">
+      <img class="nuvem n3" src="assets/img/nuvens/nuvem-3.webp" alt="" loading="lazy" decoding="async">
+    </div>
+    <div class="ceu__camada ceu__camada--meio" data-nuvem="0.5">
+      <img class="nuvem n4" src="assets/img/nuvens/nuvem-3.webp" alt="" loading="lazy" decoding="async">
+      <img class="nuvem n5" src="assets/img/nuvens/nuvem-1.webp" alt="" loading="lazy" decoding="async">
+    </div>
+    <div class="ceu__camada ceu__camada--frente" data-nuvem="0.9">
+      <img class="nuvem n6" src="assets/img/nuvens/nuvem-1.webp" alt="" loading="lazy" decoding="async">
+      <img class="nuvem n7" src="assets/img/nuvens/nuvem-2.webp" alt="" loading="lazy" decoding="async">
+      <img class="nuvem n8" src="assets/img/nuvens/nuvem-3.webp" alt="" loading="lazy" decoding="async">
+    </div>
+  </div>
+
+  <!-- PROJETOS -->
+  <section class="secao" id="projetos" data-mascote="projetos">
+    <div class="container">
+      <div class="pagina-topo" data-reveal="up">
+        <span class="selo"><i data-lucide="layout-grid"></i> Portfólio</span>
+        <h2>Conheça meus <span class="destaque" data-letras>projetos</span></h2>
+        <p>Assista à demonstração de cada projeto ou visite o site de verdade.</p>
+      </div>
+
+      <div class="filtros" role="group" aria-label="Filtrar projetos" data-reveal="up">
+        <button class="filtro" type="button" data-filtro="todos" aria-pressed="true"><i data-lucide="layers"></i> Todos</button>
+        <button class="filtro" type="button" data-filtro="sites" aria-pressed="false"><i data-lucide="globe"></i> Sites</button>
+        <button class="filtro" type="button" data-filtro="sistemas" aria-pressed="false"><i data-lucide="database"></i> Sistemas</button>
+        <button class="filtro" type="button" data-filtro="aplicativos" aria-pressed="false"><i data-lucide="smartphone"></i> Aplicativos</button>
+      </div>
+
+      <!-- Os projetos vêm de assets/js/config.js (lista "projetos") -->
+      <div class="projetos" id="lista-projetos"></div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section class="secao secao--alt" id="como-funciona" data-mascote="como-funciona">
+    <div class="container">
+      <div class="pagina-topo" data-reveal="up">
+        <span class="selo"><i data-lucide="route"></i> Passo a passo</span>
+        <h2>Como <span class="destaque" data-letras>funciona</span></h2>
+        <p>Da sua ideia até o site no ar, em 7 fases. Role a página e veja o caminho.</p>
+      </div>
+
+      <!-- Linha do tempo: fases 1-4 em cima, curva, 5-7 embaixo (da direita para a esquerda).
+           A linha se desenha conforme a página rola (e recua ao voltar). -->
+      <div class="trilha" id="trilha">
+        <svg class="trilha__svg" aria-hidden="true">
+          <path class="trilha__base"></path>
+          <path class="trilha__linha"></path>
+        </svg>
+        <ol class="trilha__linha-cima">
+          <li class="fase"><span class="fase__icone"><i data-lucide="lightbulb"></i></span><span class="fase__num">FASE 1</span><span class="fase__nome">Você tem uma ideia</span></li>
+          <li class="fase"><span class="fase__icone"><i data-lucide="store"></i></span><span class="fase__num">FASE 2</span><span class="fase__nome">Você cria o seu negócio</span></li>
+          <li class="fase"><span class="fase__icone"><i data-lucide="monitor-smartphone"></i></span><span class="fase__num">FASE 3</span><span class="fase__nome">Você precisa de um site</span></li>
+          <li class="fase"><span class="fase__icone"><i data-lucide="search"></i></span><span class="fase__num">FASE 4</span><span class="fase__nome">Você me procura</span></li>
+        </ol>
+        <ol class="trilha__linha-baixo" start="5">
+          <li class="fase"><span class="fase__icone"><i data-lucide="messages-square"></i></span><span class="fase__num">FASE 5</span><span class="fase__nome">Nós conversamos</span></li>
+          <li class="fase"><span class="fase__icone"><i data-lucide="code-xml"></i></span><span class="fase__num">FASE 6</span><span class="fase__nome">Seu site fica pronto</span></li>
+          <li class="fase fase--final"><span class="fase__icone"><i data-lucide="party-popper"></i></span><span class="fase__num">FASE 7</span><span class="fase__nome">Site finalizado</span></li>
+        </ol>
+      </div>
+
+      <div class="encerramento">
+        <div class="parabens" id="parabens" role="status"><i data-lucide="trophy"></i> Pronto! Mais um degrau que você subiu!</div>
+        <div class="botoes" style="justify-content:center;margin-top:28px">
+          <a class="btn btn--indigo" href="#contato">Começar agora <i data-lucide="arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPOIMENTOS -->
+  <section class="secao curvas" id="depoimentos" data-mascote="depoimentos">
+    <div class="container">
+      <div class="pagina-topo" data-reveal="up">
+        <span class="selo"><i data-lucide="message-square-quote"></i> Feedbacks</span>
+        <h2 class="titulo-feedback">Quem já tirou a ideia do papel com a <span class="destaque" data-letras>Bembem Dev</span></h2>
+        <p class="chamada-feedback">Quer ter o seu feedback aqui também? <a href="#contato">Comece seu projeto agora! <i data-lucide="arrow-right"></i></a></p>
+      </div>
+
+      <!--
+        ATENÇÃO: os depoimentos abaixo são EXEMPLOS de layout.
+        Troque pelos depoimentos reais dos seus clientes antes de publicar.
+        Para adicionar: copie um bloco <article class="caixinha"> inteiro.
+        A cor do cabeçalho alterna sozinha (vinho, verde, bege).
+      -->
+      <div class="carrossel" data-reveal="up">
+        <div class="carrossel__trilho" id="trilho" tabindex="0" aria-label="Depoimentos">
+
+          <article class="caixinha">
+            <div class="caixinha__topo">
+              <div class="caixinha__avatar">R</div>
+              <p class="caixinha__pergunta">O que você achou do seu site?</p>
+            </div>
+            <div class="caixinha__texto"><i data-lucide="quote"></i><p>[EXEMPLO] Ficou do jeitinho que eu queria. Minhas clientes agora marcam horário direto pelo WhatsApp!</p></div>
+            <div class="caixinha__rodape">
+              <div><div class="caixinha__nome">Nome do cliente</div><div class="caixinha__negocio">Manicure</div></div>
+              <div class="estrelas" aria-label="5 estrelas"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div>
+            </div>
+          </article>
+
+          <article class="caixinha">
+            <div class="caixinha__topo">
+              <div class="caixinha__avatar">L</div>
+              <p class="caixinha__pergunta">Como foi o atendimento?</p>
+            </div>
+            <div class="caixinha__texto"><i data-lucide="quote"></i><p>[EXEMPLO] Atendimento rápido e atencioso. Explicou tudo com calma e entregou antes do prazo.</p></div>
+            <div class="caixinha__rodape">
+              <div><div class="caixinha__nome">Nome do cliente</div><div class="caixinha__negocio">Loja de roupas</div></div>
+              <div class="estrelas" aria-label="5 estrelas"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div>
+            </div>
+          </article>
+
+          <article class="caixinha">
+            <div class="caixinha__topo">
+              <div class="caixinha__avatar">O</div>
+              <p class="caixinha__pergunta">Indicaria o Bembem Dev?</p>
+            </div>
+            <div class="caixinha__texto"><i data-lucide="quote"></i><p>[EXEMPLO] Indico sim! Agora meus clientes acham o endereço e o horário da oficina sem precisar ligar.</p></div>
+            <div class="caixinha__rodape">
+              <div><div class="caixinha__nome">Nome do cliente</div><div class="caixinha__negocio">Oficina mecânica</div></div>
+              <div class="estrelas" aria-label="5 estrelas"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div>
+            </div>
+          </article>
+
+          <article class="caixinha">
+            <div class="caixinha__topo">
+              <div class="caixinha__avatar">M</div>
+              <p class="caixinha__pergunta">O que mudou no seu negócio?</p>
+            </div>
+            <div class="caixinha__texto"><i data-lucide="quote"></i><p>[EXEMPLO] Meu negócio parece muito mais profissional. Mando o link e o cliente já vê tudo.</p></div>
+            <div class="caixinha__rodape">
+              <div><div class="caixinha__nome">Nome do cliente</div><div class="caixinha__negocio">Microempreendedor</div></div>
+              <div class="estrelas" aria-label="5 estrelas"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div>
+            </div>
+          </article>
+
+        </div>
+        <div class="carrossel__ctrl">
+          <button class="icone-btn" type="button" id="dep-anterior" aria-label="Depoimento anterior"><i data-lucide="chevron-left"></i></button>
+          <div class="carrossel__pontos" id="pontos"></div>
+          <button class="icone-btn" type="button" id="dep-proximo" aria-label="Próximo depoimento"><i data-lucide="chevron-right"></i></button>
+        </div>
+      </div>
+
+      <div class="faixa" data-reveal="zoom">
+        <h3>Comece o seu projeto agora!</h3>
+        <a class="btn" href="#contato">Fale comigo <i data-lucide="arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section class="secao curvas" id="contato" data-mascote="contato">
+    <div class="container contato">
+      <div class="pagina-topo" data-reveal="up">
+        <span class="selo"><i data-lucide="send"></i> Contato</span>
+        <h2>Gostou? <span class="destaque" data-letras>Entre em contato!</span></h2>
+        <p>Responda algumas perguntas rápidas para o meu assistente. Isso facilita nosso trabalho e nos ajuda a economizar tempo.</p>
+      </div>
+
+      <!-- Assistente: as perguntas ficam em assets/js/contato.js (lista PASSOS) -->
+      <div class="chat" id="chat" data-reveal="zoom">
+        <div class="chat__topo">
+          <span class="chat__avatar"><img src="assets/img/mascote/notebook.webp" alt="" width="44" height="60"></span>
+          <div class="chat__quem"><strong>Assistente Bembem Dev</strong><span>online agora</span></div>
+          <button class="chat__anterior" type="button" id="anterior" disabled><i data-lucide="arrow-left"></i> Anterior</button>
+          <button class="icone-btn chat__recomecar" type="button" id="recomecar" aria-label="Recomeçar conversa"><i data-lucide="rotate-ccw"></i></button>
+        </div>
+        <div class="chat__msgs" id="msgs" role="log" aria-live="polite"></div>
+        <div class="chat__opcoes" id="opcoes"></div>
+        <form class="chat__entrada" id="entrada" novalidate>
+          <label class="sr-only" for="resposta">Sua resposta</label>
+          <input id="resposta" type="text" autocomplete="off" maxlength="200" placeholder="Escreva aqui...">
+          <button class="chat__enviar" type="submit" aria-label="Enviar resposta"><i data-lucide="send-horizontal"></i></button>
+        </form>
       </div>
     </div>
   </section>
 
 </main>
+
+<!-- Demonstração em vídeo de um projeto (montada pelo projetos.js) -->
+<dialog class="demo" id="demo" aria-labelledby="demo-titulo">
+  <div class="demo__caixa">
+    <button class="icone-btn demo__fechar" type="button" aria-label="Fechar demonstração"><i data-lucide="x"></i></button>
+    <div class="demo__moldura"></div>
+    <div class="demo__info">
+      <div>
+        <span class="projeto__cat demo__cat"></span>
+        <h3 id="demo-titulo" class="demo__titulo"></h3>
+        <p class="demo__descricao texto-suave"></p>
+      </div>
+      <a class="btn btn--indigo demo__visitar" target="_blank" rel="noopener">Visitar projeto <i data-lucide="external-link"></i></a>
+    </div>
+  </div>
+</dialog>
 </body>
 </html>

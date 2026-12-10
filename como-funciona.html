@@ -2,67 +2,14 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Como funciona | Bembem - Da ideia ao site pronto</title>
-  <meta name="description" content="Veja em 7 passos como funciona criar seu site com a Bembem: da sua ideia até o site finalizado. Arraste e descubra como é fácil.">
-  <meta name="theme-color" content="#261A66">
-  <link rel="icon" href="assets/img/favicon.png">
-  <!-- PWA (instalar como app) -->
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="apple-touch-icon" href="assets/img/icons/apple-touch-icon.png">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Bembem">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <script>try{var t=JSON.parse(localStorage.getItem("bembem-tema"))}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
-  <script defer src="assets/js/config.js"></script>
-  <script defer src="assets/js/main.js"></script>
-  <script defer src="assets/js/como-funciona.js"></script>
+  <title>Como funciona | Bembem Dev</title>
+  <!-- O site virou uma página só: este endereço antigo leva à seção "Como funciona" (mantendo ?servico=... e outros parâmetros) -->
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="index.html#como-funciona">
+  <meta http-equiv="refresh" content="0; url=index.html#como-funciona">
+  <script>location.replace("index.html" + location.search + "#como-funciona")</script>
 </head>
-<body data-page="como-funciona">
-<main>
-  <section class="secao curvas">
-    <div class="container">
-      <div class="pagina-topo" data-reveal="up">
-        <span class="selo"><i data-lucide="route"></i> Passo a passo</span>
-        <h1>Como <span class="destaque" data-letras>funciona</span></h1>
-        <p>Da sua ideia até o site no ar, em 7 fases. Arraste a barra e veja o caminho.</p>
-      </div>
-
-      <!-- Linha do tempo: fases 1-4 em cima, curva, 5-7 embaixo (da direita para a esquerda) -->
-      <div class="trilha" id="trilha" data-reveal="zoom">
-        <svg class="trilha__svg" aria-hidden="true">
-          <path class="trilha__base"></path>
-          <path class="trilha__linha"></path>
-        </svg>
-        <div class="trilha__linha-cima">
-          <div class="fase"><span class="fase__icone"><i data-lucide="lightbulb"></i></span><span class="fase__num">FASE 1</span><span class="fase__nome">Você tem uma ideia</span></div>
-          <div class="fase"><span class="fase__icone"><i data-lucide="store"></i></span><span class="fase__num">FASE 2</span><span class="fase__nome">Você cria o seu negócio</span></div>
-          <div class="fase"><span class="fase__icone"><i data-lucide="monitor-smartphone"></i></span><span class="fase__num">FASE 3</span><span class="fase__nome">Você precisa de um site</span></div>
-          <div class="fase"><span class="fase__icone"><i data-lucide="search"></i></span><span class="fase__num">FASE 4</span><span class="fase__nome">Você me procura</span></div>
-        </div>
-        <div class="trilha__linha-baixo">
-          <div class="fase"><span class="fase__icone"><i data-lucide="messages-square"></i></span><span class="fase__num">FASE 5</span><span class="fase__nome">Nós conversamos</span></div>
-          <div class="fase"><span class="fase__icone"><i data-lucide="code-xml"></i></span><span class="fase__num">FASE 6</span><span class="fase__nome">Seu site fica pronto</span></div>
-          <div class="fase fase--final"><span class="fase__icone"><i data-lucide="party-popper"></i></span><span class="fase__num">FASE 7</span><span class="fase__nome">Site finalizado</span></div>
-        </div>
-      </div>
-
-      <div class="arrastar" data-reveal="up">
-        <label class="arrastar__rotulo" for="slider">Arraste para o lado <i data-lucide="hand"></i></label>
-        <input class="slider" id="slider" type="range" min="0" max="1000" value="0" aria-valuetext="Nenhuma fase">
-        <div class="parabens" id="parabens" role="status"><i data-lucide="trophy"></i> Pronto! Mais um degrau que você subiu!</div>
-        <div class="botoes" style="justify-content:center;margin-top:28px">
-          <a class="btn btn--indigo" href="contato.html">Começar agora <i data-lucide="arrow-right"></i></a>
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
+<body>
+  <p><a href="index.html#como-funciona">Ir para Como funciona</a></p>
 </body>
 </html>

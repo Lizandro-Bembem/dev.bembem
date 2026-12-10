@@ -1,16 +1,17 @@
 /* =============================================================
-   COMO FUNCIONA - desenha a linha das fases conforme o slider
-   e solta confete na fase 7.
+   COMO FUNCIONA - a linha das fases se desenha conforme a página
+   rola (e recua ao voltar). Sem prender a rolagem: só acompanha.
+   No fim, a mensagem "Pronto!" aparece e o mascote comemora.
    ============================================================= */
 (() => {
   const trilha = document.getElementById("trilha");
   const svg = trilha.querySelector("svg");
   const [base, linha] = svg.querySelectorAll("path");
-  const slider = document.getElementById("slider");
   const parabens = document.getElementById("parabens");
   // ordem do caminho: 1,2,3,4 (em cima) e 5,6,7 (embaixo)
   const fases = [...trilha.querySelectorAll(".fase")];
-  let total = 0, marcos = [], concluido = false;
+  const parado = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let total = 0, marcos = [], concluido = false, pedido = 0;
 
   /* Monta o caminho passando pelo centro de cada ícone */
   function desenharCaminho() {
@@ -39,57 +40,40 @@
     atualizar();
   }
 
+  /* Progresso: começa quando o topo da trilha passa de 80% da tela
+     e termina quando a base dela chega a 55% (sempre visível enquanto desenha). */
+  function progresso() {
+    if (parado) return 1;
+    const r = trilha.getBoundingClientRect(), h = innerHeight;
+    const ini = h * 0.8, fim = h * 0.55 - r.height;
+    return Math.min(1, Math.max(0, (ini - r.top) / (ini - fim)));
+  }
+
   function atualizar() {
-    const p = slider.value / slider.max;
-    const desenhado = p * total;
+    pedido = 0;
+    if (!total) return;
+    const desenhado = progresso() * total;
     linha.style.strokeDashoffset = total - desenhado;
-    slider.style.setProperty("--p", `${p * 100}%`);
     let acesas = 0;
     fases.forEach((f, i) => {
-      const acesa = p > 0 && desenhado >= marcos[i] - 2;
+      const acesa = desenhado > 0 && desenhado >= marcos[i] - 2;
       f.classList.toggle("acesa", acesa);
       if (acesa) acesas = i + 1;
     });
-    slider.setAttribute("aria-valuetext", acesas ? `Fase ${acesas}: ${fases[acesas - 1].querySelector(".fase__nome").textContent}` : "Nenhuma fase");
-
     const final = acesas === fases.length;
-    if (final && !concluido) celebrar();
+    if (final && !concluido) {
+      parabens.classList.add("visivel");
+      BEMBEM.mascoteDiz?.("comemorando", BEMBEM.mascote.comemorando, 5000);
+    }
     if (!final && concluido) {
       parabens.classList.remove("visivel");
-      BEMBEM.mascoteVolta();
+      BEMBEM.mascoteVolta?.();
     }
     concluido = final;
   }
 
-  /* Mini explosão de confete nas cores da marca (sem brilho) */
-  function celebrar() {
-    parabens.classList.add("visivel");
-    BEMBEM.vibrar([80, 50, 160]);
-    if (!navigator.vibrate) setTimeout(() => BEMBEM.vibrar(), 130); // iPhone: 2º toque
-    BEMBEM.mascoteDiz("comemorando", BEMBEM.mascote.comemorando, 5000);
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const cores = ["#7B1726", "#261A66", "#F3D3AE", "#FFFFFF", "#5a0f1b"];
-    const origem = fases[fases.length - 1].querySelector(".fase__icone").getBoundingClientRect();
-    for (let i = 0; i < 70; i++) {
-      const c = document.createElement("span");
-      c.className = "confete";
-      c.style.background = cores[i % cores.length];
-      c.style.left = `${origem.left + origem.width / 2}px`;
-      c.style.top = `${origem.top + origem.height / 2}px`;
-      if (i % 3 === 0) c.style.borderRadius = "50%";
-      document.body.append(c);
-      const ang = Math.random() * Math.PI * 2;
-      const forca = 80 + Math.random() * 160;
-      const x = Math.cos(ang) * forca, y = Math.sin(ang) * forca - 80;
-      c.animate([
-        { transform: "translate(0,0) rotate(0deg) scale(1)", opacity: 1 },
-        { transform: `translate(${x}px, ${y}px) rotate(${Math.random() * 360}deg) scale(1)`, opacity: 1, offset: 0.45 },
-        { transform: `translate(${x * 1.2}px, ${y + 220}px) rotate(${Math.random() * 720}deg) scale(.6)`, opacity: 0 },
-      ], { duration: 1400 + Math.random() * 600, easing: "cubic-bezier(.2,.7,.4,1)" }).onfinish = () => c.remove();
-    }
-  }
-
-  slider.addEventListener("input", atualizar);
+  // um cálculo por quadro, no máximo (rolagem leve)
+  addEventListener("scroll", () => { pedido ||= requestAnimationFrame(atualizar); }, { passive: true });
   new ResizeObserver(desenharCaminho).observe(trilha);
   document.fonts?.ready.then(desenharCaminho);
 })();

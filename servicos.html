@@ -2,118 +2,14 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Serviços | Bembem - Sites para salão, loja, oficina, sistemas e apps</title>
-  <meta name="description" content="Veja o que vem em cada projeto da Bembem: sites para manicure e salão, lojas, oficinas e escritórios, sistemas de gestão e aplicativos sob medida.">
-  <meta name="theme-color" content="#261A66">
-  <link rel="icon" href="assets/img/favicon.png">
-  <!-- PWA (instalar como app) -->
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="apple-touch-icon" href="assets/img/icons/apple-touch-icon.png">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Bembem">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <script>try{var t=JSON.parse(localStorage.getItem("bembem-tema"))}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
-  <script defer src="assets/js/config.js"></script>
-  <script defer src="assets/js/main.js"></script>
+  <title>Serviços | Bembem Dev</title>
+  <!-- O site virou uma página só: este endereço antigo leva à seção "Serviços" (mantendo ?servico=... e outros parâmetros) -->
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="index.html#servicos">
+  <meta http-equiv="refresh" content="0; url=index.html#servicos">
+  <script>location.replace("index.html" + location.search + "#servicos")</script>
 </head>
-<body data-page="servicos">
-<main>
-  <section class="secao curvas">
-    <div class="container">
-      <div class="pagina-topo" data-reveal="up">
-        <span class="selo"><i data-lucide="briefcase"></i> Serviços</span>
-        <h1>O que vem no <span class="destaque" data-letras>seu projeto</span></h1>
-        <p>Cada negócio tem seu jeito. Escolha o tipo e veja o que já vem incluído.</p>
-      </div>
-
-      <!-- Para adicionar um serviço, copie um bloco <article> inteiro -->
-      <div class="grade grade--3 grade--2-celular servicos" data-stagger>
-
-        <article class="card card--varre tilt servico" data-reveal="up">
-          <span class="servico__num">01</span>
-          <div class="icone-caixa icone-caixa--laranja"><i data-lucide="sparkles"></i></div>
-          <h3>Manicure ou salão</h3>
-          <ul>
-            <li><i data-lucide="circle-check"></i> Lista de serviços</li>
-            <li><i data-lucide="circle-check"></i> Tabela de preços</li>
-            <li><i data-lucide="circle-check"></i> Galeria de fotos dos trabalhos</li>
-            <li><i data-lucide="circle-check"></i> Agendamento pelo WhatsApp</li>
-          </ul>
-          <a class="btn" href="contato.html">Quero esse <i data-lucide="arrow-right"></i></a>
-        </article>
-
-        <article class="card card--varre tilt servico" data-reveal="up">
-          <span class="servico__num">02</span>
-          <div class="icone-caixa"><i data-lucide="shopping-bag"></i></div>
-          <h3>Loja</h3>
-          <ul>
-            <li><i data-lucide="circle-check"></i> Catálogo de produtos com fotos</li>
-            <li><i data-lucide="circle-check"></i> Preços e descrições</li>
-            <li><i data-lucide="circle-check"></i> Pedido direto pelo WhatsApp</li>
-          </ul>
-          <a class="btn" href="contato.html">Quero esse <i data-lucide="arrow-right"></i></a>
-        </article>
-
-        <article class="card card--varre tilt servico" data-reveal="up">
-          <span class="servico__num">03</span>
-          <div class="icone-caixa icone-caixa--laranja"><i data-lucide="wrench"></i></div>
-          <h3>Oficina ou escritório</h3>
-          <ul>
-            <li><i data-lucide="circle-check"></i> Serviços oferecidos</li>
-            <li><i data-lucide="circle-check"></i> Localização no mapa</li>
-            <li><i data-lucide="circle-check"></i> Horários de funcionamento</li>
-            <li><i data-lucide="circle-check"></i> Contato rápido</li>
-          </ul>
-          <a class="btn" href="contato.html">Quero esse <i data-lucide="arrow-right"></i></a>
-        </article>
-
-        <article class="card card--varre tilt servico" data-reveal="up">
-          <span class="servico__num">04</span>
-          <div class="icone-caixa"><i data-lucide="database"></i></div>
-          <h3>Sistemas</h3>
-          <ul>
-            <li><i data-lucide="circle-check"></i> Controle de clientes</li>
-            <li><i data-lucide="circle-check"></i> Agendamentos</li>
-            <li><i data-lucide="circle-check"></i> Estoque</li>
-            <li><i data-lucide="circle-check"></i> E o que o seu negócio precisar</li>
-          </ul>
-          <a class="btn" href="contato.html">Quero esse <i data-lucide="arrow-right"></i></a>
-        </article>
-
-        <article class="card card--varre tilt servico" data-reveal="up">
-          <span class="servico__num">05</span>
-          <div class="icone-caixa icone-caixa--laranja"><i data-lucide="smartphone"></i></div>
-          <h3>Aplicativos</h3>
-          <ul>
-            <li><i data-lucide="circle-check"></i> App sob medida</li>
-            <li><i data-lucide="circle-check"></i> Para o seu negócio ou projeto</li>
-            <li><i data-lucide="circle-check"></i> Do jeito que você imaginar</li>
-          </ul>
-          <a class="btn" href="contato.html">Quero esse <i data-lucide="arrow-right"></i></a>
-        </article>
-
-        <article class="card card--varre tilt servico" data-reveal="up">
-          <span class="servico__num">06</span>
-          <div class="icone-caixa"><i data-lucide="lightbulb"></i></div>
-          <h3>Outra ideia?</h3>
-          <ul>
-            <li><i data-lucide="circle-check"></i> Projeto pessoal</li>
-            <li><i data-lucide="circle-check"></i> Página de divulgação</li>
-            <li><i data-lucide="circle-check"></i> Me conta, que a gente dá um jeito</li>
-          </ul>
-          <a class="btn" href="contato.html">Quero esse <i data-lucide="arrow-right"></i></a>
-        </article>
-
-      </div>
-    </div>
-  </section>
-</main>
+<body>
+  <p><a href="index.html#servicos">Ir para Serviços</a></p>
 </body>
 </html>

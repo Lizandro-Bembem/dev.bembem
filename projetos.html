@@ -2,54 +2,14 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Projetos | Bembem - Sites, sistemas e aplicativos</title>
-  <meta name="description" content="Conheça os projetos da Bembem: sites, sistemas e aplicativos feitos pelo Lizandro. Navegue pelos sites de exemplo direto na página.">
-  <meta name="theme-color" content="#261A66">
-  <link rel="icon" href="assets/img/favicon.png">
-  <!-- PWA (instalar como app) -->
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="apple-touch-icon" href="assets/img/icons/apple-touch-icon.png">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Bembem">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <script>try{var t=JSON.parse(localStorage.getItem("bembem-tema"))}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
-  <script defer src="assets/js/config.js"></script>
-  <script defer src="assets/js/projetos.js"></script>
-  <script defer src="assets/js/main.js"></script>
+  <title>Projetos | Bembem Dev</title>
+  <!-- O site virou uma página só: este endereço antigo leva à seção "Projetos" (mantendo ?servico=... e outros parâmetros) -->
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="index.html#projetos">
+  <meta http-equiv="refresh" content="0; url=index.html#projetos">
+  <script>location.replace("index.html" + location.search + "#projetos")</script>
 </head>
-<body data-page="projetos">
-<main>
-  <section class="secao curvas">
-    <div class="container">
-      <div class="pagina-topo" data-reveal="up">
-        <span class="selo"><i data-lucide="layout-grid"></i> Portfólio</span>
-        <h1>Conheça meus <span class="destaque" data-letras>projetos</span></h1>
-        <p>Navegue de verdade pelos sites dentro da janela, ou abra em tela cheia.</p>
-      </div>
-
-      <div class="filtros" role="group" aria-label="Filtrar projetos" data-reveal="up">
-        <button class="filtro" type="button" data-filtro="todos" aria-pressed="true"><i data-lucide="layers"></i> Todos</button>
-        <button class="filtro" type="button" data-filtro="sites" aria-pressed="false"><i data-lucide="globe"></i> Sites</button>
-        <button class="filtro" type="button" data-filtro="sistemas" aria-pressed="false"><i data-lucide="database"></i> Sistemas</button>
-        <button class="filtro" type="button" data-filtro="aplicativos" aria-pressed="false"><i data-lucide="smartphone"></i> Aplicativos</button>
-      </div>
-
-      <!-- Os projetos vêm de assets/js/config.js (lista "projetos") -->
-      <div class="projetos" id="projetos"></div>
-    </div>
-  </section>
-</main>
-
-<!-- Visualização em tela cheia -->
-<div class="tela-cheia" id="tela-cheia" role="dialog" aria-modal="true" aria-label="Projeto em tela cheia">
-  <button class="btn" type="button" id="voltar"><i data-lucide="arrow-left"></i> Voltar ao portfólio</button>
-</div>
+<body>
+  <p><a href="index.html#projetos">Ir para Projetos</a></p>
 </body>
 </html>

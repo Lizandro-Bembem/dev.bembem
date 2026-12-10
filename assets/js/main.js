@@ -5,8 +5,7 @@
    ============================================================= */
 (() => {
   const C = window.BEMBEM;
-  const pagina = document.body.dataset.page;               // ex.: "inicio"
-  const arquivoAtual = location.pathname.split("/").pop() || "index.html";
+  const pagina = document.body.dataset.page;               // "inicio" (o site é uma página só)
   const reduzMovimento = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* localStorage pode falhar (aba anônima, bloqueio): nunca quebra o site */
@@ -63,12 +62,18 @@
     guardar.salvar("bembem-tema", novo);
   }
 
+  /* Bandeiras do seletor de idioma (desenho simplificado; o nome do idioma vai junto) */
+  const BANDEIRA = {
+    br: '<svg class="bandeira" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="3" fill="#009C3B"/><path d="M14 3 25 10 14 17 3 10Z" fill="#FFDF00"/><circle cx="14" cy="10" r="4.2" fill="#002776"/><path d="M10 9.2q4-1.4 8 .9" stroke="#fff" stroke-width=".9" fill="none"/></svg>',
+    us: '<svg class="bandeira" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="3" fill="#B22234"/><path d="M0 3.1h28M0 6.2h28M0 9.3h28M0 12.4h28M0 15.5h28M0 18.6h28" stroke="#fff" stroke-width="1.55"/><rect width="12.5" height="10.8" fill="#3C3B6E"/><g fill="#fff"><circle cx="2.5" cy="2.3" r=".7"/><circle cx="6.2" cy="2.3" r=".7"/><circle cx="9.9" cy="2.3" r=".7"/><circle cx="4.3" cy="5.4" r=".7"/><circle cx="8.1" cy="5.4" r=".7"/><circle cx="2.5" cy="8.5" r=".7"/><circle cx="6.2" cy="8.5" r=".7"/><circle cx="9.9" cy="8.5" r=".7"/></g></svg>',
+  };
+
   /* ---------- CABEÇALHO ---------- */
   const cabecalho = document.createElement("header");
   cabecalho.className = "cabecalho";
   cabecalho.innerHTML = `
     <div class="container">
-      <a class="marca" href="index.html" aria-label="${C.marca} Dev - início">
+      <a class="marca" href="#inicio" aria-label="${C.marca} Dev - início">
         <span class="marca__simbolo"><img src="assets/img/simbolo.webp" alt="" width="34" height="33"></span>
         <span><b>${C.marca}</b> <b>Dev</b></span>
       </a>
@@ -77,10 +82,14 @@
       </button>
       <nav class="menu" id="menu" aria-label="Menu principal">
         <ul>${C.menu.map(([href, texto, icone], i) => `
-          <li style="--i:${i}"><a href="${href}"${href === arquivoAtual ? ' aria-current="page"' : ""}>
+          <li style="--i:${i}"><a href="${href}">
             <i data-lucide="${icone}"></i>${texto}</a></li>`).join("")}
         </ul>
       </nav>
+      <div class="idioma" role="group" aria-label="Idioma">
+        <button class="idioma__opcao" type="button" data-idioma="pt" lang="pt-BR" aria-pressed="true" title="Português">${BANDEIRA.br}<span>PT</span><span class="sr-only"> Português</span></button>
+        <button class="idioma__opcao" type="button" data-idioma="en" lang="en" aria-pressed="false" title="English">${BANDEIRA.us}<span>EN</span><span class="sr-only"> English</span></button>
+      </div>
       <button class="icone-btn tema-btn" type="button" aria-label="Alternar modo claro e escuro">
         <i data-lucide="moon" class="lua"></i><i data-lucide="sun" class="sol"></i>
       </button>
@@ -91,6 +100,8 @@
   document.body.prepend(cabecalho);
 
   cabecalho.querySelector(".tema-btn").addEventListener("click", alternarTema);
+  cabecalho.querySelectorAll(".idioma__opcao").forEach((b) => b.addEventListener("click", () => C.trocarIdioma?.(b.dataset.idioma)));
+  cabecalho.querySelectorAll(".idioma__opcao").forEach((b) => b.setAttribute("aria-pressed", b.dataset.idioma === (C.idioma?.() || "pt")));
 
   /* ---------- VOLTAR (página anterior do site) ----------
      Aparece quando o visitante chegou por outra página do site. Usa o
@@ -117,6 +128,23 @@
     menuBtn.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu");
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && document.body.classList.contains("menu-aberto")) menuBtn.click(); });
+  // tocar num item do menu do celular fecha o painel (a página rola até a seção)
+  cabecalho.querySelector(".menu").addEventListener("click", (e) => {
+    if (e.target.closest("a") && document.body.classList.contains("menu-aberto")) menuBtn.click();
+  });
+
+  /* ---------- SEÇÃO ATUAL NO MENU ----------
+     A seção que cruza o meio da tela fica marcada no menu. */
+  const linksMenu = [...cabecalho.querySelectorAll(".menu a")];
+  const marcarSecao = (id) => linksMenu.forEach((a) => (a.getAttribute("href") === `#${id}` ? a.setAttribute("aria-current", "location") : a.removeAttribute("aria-current")));
+  if ("IntersectionObserver" in window) {
+    const doMenu = new Set(C.menu.map(([href]) => href.slice(1)));
+    const espia = new IntersectionObserver((itens) => itens.forEach((it) => {
+      if (it.isIntersecting) marcarSecao(it.target.id);
+    }), { rootMargin: "-45% 0px -50% 0px" });
+    document.querySelectorAll("main section[id]").forEach((s) => doMenu.has(s.id) && espia.observe(s));
+  }
+  marcarSecao("inicio");
   addEventListener("scroll", () => cabecalho.classList.toggle("rolou", scrollY > 10), { passive: true });
 
   /* ---------- RODAPÉ ---------- */
@@ -154,17 +182,19 @@
   flutuantes.className = "flutuantes";
   flutuantes.innerHTML = `
     <a class="flutuante flutuante--insta" href="${ig}" target="_blank" rel="noopener" aria-label="Abrir o Instagram @${C.contato.instagram}">${SVG.instagram}</a>
-    <a class="flutuante whats-flutuante" href="contato.html#chat" aria-label="Falar com o assistente e depois no WhatsApp">${SVG.whatsapp}</a>`;
+    <a class="flutuante whats-flutuante" href="#contato" aria-label="Falar com o assistente e depois no WhatsApp">${SVG.whatsapp}</a>`;
   document.body.append(flutuantes);
 
-  /* ---------- SERVIÇOS: "Quero esse" leva o serviço escolhido ao assistente ---------- */
+  /* ---------- SERVIÇOS: "Quero esse" leva o serviço escolhido ao assistente ----------
+     O texto é lido do HTML original (em português), mesmo com o site em inglês:
+     é o que vai na mensagem e o que o assistente reconhece. */
   document.querySelectorAll(".servico").forEach((card) => {
-    const titulo = card.querySelector("h3").textContent.trim();
-    const botao = card.querySelector(".btn");
-    botao.href = `contato.html?servico=${encodeURIComponent(titulo)}#chat`;
-    botao.addEventListener("click", () => {
-      const itens = [...card.querySelectorAll("li")].map((li) => li.textContent.trim());
+    const original = (el) => (C.paraPT || String)(el.textContent.trim());
+    card.querySelector(".btn").addEventListener("click", () => {
+      const titulo = original(card.querySelector("h3"));
+      const itens = [...card.querySelectorAll("li")].map(original);
       try { sessionStorage.setItem("bembem-servico", JSON.stringify({ titulo, itens })); } catch {}
+      C.escolherServico?.({ titulo, itens }); // o link continua: a página rola até o assistente
     });
   });
 
@@ -191,8 +221,13 @@
   // Filhos de [data-stagger] entram em sequência
   document.querySelectorAll("[data-stagger]").forEach((pai) =>
     [...pai.querySelectorAll("[data-reveal]")].forEach((el, i) => el.style.setProperty("--d", `${i * 90}ms`)));
+  // Entra ao rolar para baixo; ao voltar para cima, quando o elemento sai pela parte de baixo
+  // da tela, volta ao estado inicial (e entra de novo na próxima descida).
   const observador = "IntersectionObserver" in window && new IntersectionObserver((itens) => {
-    itens.forEach((it) => { if (it.isIntersecting) { it.target.classList.add("visivel"); observador.unobserve(it.target); } });
+    itens.forEach((it) => {
+      if (it.isIntersecting) it.target.classList.add("visivel");
+      else if (it.boundingClientRect.top > 0) it.target.classList.remove("visivel");
+    });
   }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
   C.revelar = (raiz = document) => raiz.querySelectorAll("[data-reveal]:not(.visivel)").forEach((el) =>
     observador ? observador.observe(el) : el.classList.add("visivel"));
@@ -200,16 +235,21 @@
   /* ---------- LETRAS QUE SOBEM (estilo Ohana) ----------
      Cada [data-letras] vira uma letra por <span>; a contagem continua
      entre os [data-letras] do mesmo título, para a onda seguir em sequência. */
+  const letras = (el, i = 0) => {
+    el.setAttribute("aria-label", el.textContent);
+    // cada palavra fica inteira (não quebra no meio); as letras animam dentro dela
+    el.innerHTML = el.textContent.split(" ").map((palavra) =>
+      `<span aria-hidden="true" style="display:inline-block;white-space:nowrap">${[...palavra].map((c) =>
+        `<span class="ch" style="--i:${i++}">${c}</span>`).join("")}</span>`).join(" ");
+    return i;
+  };
   document.querySelectorAll("h1, h2").forEach((titulo) => {
     let i = 0;
-    titulo.querySelectorAll("[data-letras]").forEach((el) => {
-      el.setAttribute("aria-label", el.textContent);
-      // cada palavra fica inteira (não quebra no meio); as letras animam dentro dela
-      el.innerHTML = el.textContent.split(" ").map((palavra) =>
-        `<span aria-hidden="true" style="display:inline-block;white-space:nowrap">${[...palavra].map((c) =>
-          `<span class="ch" style="--i:${i++}">${c}</span>`).join("")}</span>`).join(" ");
-    });
+    titulo.querySelectorAll("[data-letras]").forEach((el) => { i = letras(el, i); });
   });
+  // troca de idioma: o i18n devolve o texto original e pede para separar de novo
+  const redividirAntes = C.redividir;
+  C.redividir = (el) => (el.matches("[data-letras]") ? letras(el) : redividirAntes?.(el));
 
   /* ---------- FAIXA DE PALAVRAS (marquee) ----------
      <div class="marquee" data-marquee="Palavra|Outra|..."></div>
@@ -307,11 +347,13 @@
     });
   }
 
+  let falaAtual = "";
   function falar(texto, ms = 6500) {
+    falaAtual = texto;
     clearTimeout(timerBalao);
     balao.classList.remove("visivel");
     setTimeout(() => {
-      balao.textContent = C.fala(texto);
+      balao.textContent = C.fala(C.t ? C.t(texto) : texto);
       balao.classList.add("visivel");
     }, 120);
     timerBalao = setTimeout(() => balao.classList.remove("visivel"), ms);
@@ -331,6 +373,7 @@
     timerVolta = setTimeout(() => trocarPose(poseBase), 2800);
   });
   balao.addEventListener("click", () => balao.classList.remove("visivel"));
+  document.addEventListener("bembem:idioma", () => { if (balao.classList.contains("visivel")) balao.textContent = C.fala(C.t(falaAtual)); });
 
   function minimizar(sim) {
     document.body.classList.toggle("mascote-min", sim);
@@ -340,9 +383,24 @@
   abrir.addEventListener("click", () => { minimizar(false); falar(M.voltar, 3500); });
 
   function iniciarMascote() {
+    mascotePronto = true;
     if (guardar.ler("bembem-mascote-min", false)) { document.body.classList.add("mascote-min"); return; }
     mascote.classList.add("entrando");
     setTimeout(() => falar(falaBase), reduzMovimento ? 0 : 900);
+  }
+
+  /* Cada seção tem a sua fala, dita na 1ª vez que o visitante chega nela
+     (como antes era a 1ª visita a cada página). */
+  let mascotePronto = false;
+  if ("IntersectionObserver" in window) {
+    const falouSecao = new IntersectionObserver((itens) => itens.forEach((it) => {
+      const chave = it.target.dataset.mascote;
+      if (!it.isIntersecting || !mascotePronto || !M.paginas[chave] || visitas[chave]) return;
+      visitas[chave] = true;
+      guardar.salvar("bembem-visitas", visitas);
+      if (!document.body.classList.contains("mascote-min")) C.mascoteDiz(...M.paginas[chave]);
+    }), { threshold: 0.35 });
+    document.querySelectorAll("[data-mascote]").forEach((s) => s.dataset.mascote !== pagina && falouSecao.observe(s));
   }
 
   /* ---------- JANELA "POSSO SABER SEU NOME?" (só na 1ª visita) ---------- */

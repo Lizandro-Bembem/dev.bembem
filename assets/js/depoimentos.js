@@ -36,8 +36,8 @@
 
   trilho.addEventListener("scroll", marcar, { passive: true });
   new ResizeObserver(montar).observe(trilho);
-  document.getElementById("anterior").addEventListener("click", () => ir(atual - 1));
-  document.getElementById("proximo").addEventListener("click", () => ir(atual + 1));
+  document.getElementById("dep-anterior").addEventListener("click", () => ir(atual - 1));
+  document.getElementById("dep-proximo").addEventListener("click", () => ir(atual + 1));
 
   const iniciar = () => { clearInterval(auto); auto = setInterval(() => ir(atual + 1), 5000); };
   const parar = () => clearInterval(auto);

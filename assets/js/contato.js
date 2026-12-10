@@ -15,8 +15,9 @@
   const PROGRESSO = "bembem-chat"; // conversa guardada na aba (sessionStorage)
   const primeiro = (n) => n.split(" ")[0];
 
-  /* Serviço escolhido no botão "Quero esse" (servicos.html → contato.html?servico=...) */
-  const servico = (() => {
+  /* Serviço escolhido no botão "Quero esse" (na seção Serviços, via C.escolherServico)
+     ou num link antigo contato.html?servico=... (que agora abre index.html?servico=...) */
+  let servico = (() => {
     const titulo = new URLSearchParams(location.search).get("servico");
     if (!titulo) return null;
     let salvo = null;
@@ -489,7 +490,8 @@
       lista.innerHTML = "";
       let achou = 0;
       o.grupos.forEach((g) => {
-        const itens = g.itens.filter((it) => it.sempre || !q || normalizar(`${it.rotulo} ${it.busca || ""} ${g.nome || ""}`).includes(q));
+        // busca pelo nome em português e pelo nome no idioma da tela
+        const itens = g.itens.filter((it) => it.sempre || !q || normalizar(`${it.rotulo} ${C.t(it.rotulo)} ${it.busca || ""} ${g.nome || ""} ${C.t(g.nome || "")}`).includes(q));
         if (!itens.length) return;
         achou += itens.filter((it) => !it.sempre).length;
         if (g.nome) {
@@ -597,7 +599,7 @@
   function finalizar() {
     limpar();
     marcarEtapa();
-    const texto = mensagem(r);
+    const texto = C.t(mensagem(r)); // no idioma em que a pessoa está conversando
     assistente("Confira o resumo do seu pedido:")
       .then(() => { balao(texto, "resumo"); return assistente("Pronto! Agora é só entrar em contato."); })
       .then(() => {
@@ -651,7 +653,7 @@
   opcoes.addEventListener("click", (e) => {
     const b = e.target.closest("[data-envio]");
     if (!b) return;
-    const texto = mensagem(r);
+    const texto = C.t(mensagem(r));
     if (b.dataset.envio === "whats") {
       const num = C.contato.whatsapp, txt = encodeURIComponent(texto);
       abrir(`https://wa.me/${num}?text=${txt}`, `whatsapp://send?phone=${num}&text=${txt}`);
@@ -698,7 +700,17 @@
   }
 
   // começa quando o chat aparece na tela (e depois da janela do nome, se ela abrir)
-  const iniciar = () => (document.querySelector(".boas-vindas") ? setTimeout(iniciar, 400) : retomar() || comecar());
+  let iniciado = false;
+  const iniciar = () => {
+    if (document.querySelector(".boas-vindas")) return setTimeout(iniciar, 400);
+    iniciado = true;
+    retomar() || comecar();
+  };
+  // "Quero esse" na seção Serviços: a conversa recomeça já com o serviço escolhido
+  C.escolherServico = (s) => {
+    servico = s;
+    if (iniciado) comecar();
+  };
   new IntersectionObserver((itens, obs) => {
     if (itens[0].isIntersecting) { obs.disconnect(); iniciar(); }
   }).observe(chat);

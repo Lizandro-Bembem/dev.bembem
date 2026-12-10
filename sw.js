@@ -3,7 +3,7 @@
    Ao publicar mudanças, aumente VERSAO para os visitantes
    receberem os arquivos novos.
    ============================================================= */
-const VERSAO = "bembem-v18";
+const VERSAO = "bembem-v19";
 const CDN = "bembem-cdn-v1";
 
 const ARQUIVOS = [
@@ -11,10 +11,11 @@ const ARQUIVOS = [
   "index.html", "projetos.html", "servicos.html", "como-funciona.html", "depoimentos.html", "contato.html",
   "manifest.webmanifest",
   "assets/css/style.css",
-  "assets/js/config.js", "assets/js/main.js", "assets/js/projetos.js",
+  "assets/js/config.js", "assets/js/i18n-en.js", "assets/js/i18n.js", "assets/js/main.js", "assets/js/efeitos.js", "assets/js/projetos.js",
   "assets/js/como-funciona.js", "assets/js/depoimentos.js", "assets/js/catalogos.js", "assets/js/contato.js",
   "assets/img/logo.webp", "assets/img/simbolo.webp", "assets/img/favicon.png",
   "assets/img/icons/icon-192.png", "assets/img/icons/icon-512.png",
+  "assets/img/nuvens/nuvem-1.webp", "assets/img/nuvens/nuvem-2.webp", "assets/img/nuvens/nuvem-3.webp",
   ...["boas-vindas", "apontando", "notebook", "pensativo", "joinha", "vem-ca", "bracos-cruzados",
       "cintura", "piscando", "acenando", "rindo", "comemorando"].map((p) => `assets/img/mascote/${p}.webp`),
 ];
@@ -37,6 +38,8 @@ self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
+  // vídeos chegam em pedaços (Range): o cache não guarda resposta parcial, então passam direto
+  if (req.headers.has("range") || url.pathname.endsWith(".mp4")) return;
 
   // Páginas: tenta a internet primeiro (sempre atualizado); sem internet, usa a cópia
   if (req.mode === "navigate" && url.origin === location.origin) {

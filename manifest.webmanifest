@@ -18,7 +18,7 @@
     { "src": "assets/img/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "Projetos", "url": "./projetos.html", "icons": [{ "src": "assets/img/icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "Contato", "url": "./contato.html", "icons": [{ "src": "assets/img/icons/icon-192.png", "sizes": "192x192" }] }
+    { "name": "Projetos", "url": "./index.html#projetos", "icons": [{ "src": "assets/img/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Contato", "url": "./index.html#contato", "icons": [{ "src": "assets/img/icons/icon-192.png", "sizes": "192x192" }] }
   ]
 }

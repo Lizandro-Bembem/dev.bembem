@@ -2,109 +2,14 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Depoimentos | Bembem - O que os clientes dizem</title>
-  <meta name="description" content="Veja o que os clientes falam sobre os sites, sistemas e aplicativos feitos pelo Lizandro na Bembem.">
-  <meta name="theme-color" content="#261A66">
-  <link rel="icon" href="assets/img/favicon.png">
-  <!-- PWA (instalar como app) -->
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="apple-touch-icon" href="assets/img/icons/apple-touch-icon.png">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Bembem">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <script>try{var t=JSON.parse(localStorage.getItem("bembem-tema"))}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
-  <script defer src="assets/js/config.js"></script>
-  <script defer src="assets/js/main.js"></script>
-  <script defer src="assets/js/depoimentos.js"></script>
+  <title>Depoimentos | Bembem Dev</title>
+  <!-- O site virou uma página só: este endereço antigo leva à seção "Depoimentos" (mantendo ?servico=... e outros parâmetros) -->
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="index.html#depoimentos">
+  <meta http-equiv="refresh" content="0; url=index.html#depoimentos">
+  <script>location.replace("index.html" + location.search + "#depoimentos")</script>
 </head>
-<body data-page="depoimentos">
-<main>
-  <section class="secao curvas">
-    <div class="container">
-      <div class="pagina-topo" data-reveal="up">
-        <span class="selo"><i data-lucide="message-square-quote"></i> Feedbacks</span>
-        <h1 class="titulo-feedback">Quem já tirou a ideia do papel com a <span class="destaque" data-letras>Bembem Dev</span></h1>
-        <p class="chamada-feedback">Quer ter o seu feedback aqui também? <a href="contato.html#chat">Comece seu projeto agora! <i data-lucide="arrow-right"></i></a></p>
-      </div>
-
-      <!--
-        ATENÇÃO: os depoimentos abaixo são EXEMPLOS de layout.
-        Troque pelos depoimentos reais dos seus clientes antes de publicar.
-        Para adicionar: copie um bloco <article class="caixinha"> inteiro.
-        A cor do cabeçalho alterna sozinha (vinho, verde, bege).
-      -->
-      <div class="carrossel" data-reveal="up">
-        <div class="carrossel__trilho" id="trilho" tabindex="0" aria-label="Depoimentos">
-
-          <article class="caixinha">
-            <div class="caixinha__topo">
-              <div class="caixinha__avatar">R</div>
-              <p class="caixinha__pergunta">O que você achou do seu site?</p>
-            </div>
-            <div class="caixinha__texto"><i data-lucide="quote"></i><p>[EXEMPLO] Ficou do jeitinho que eu queria. Minhas clientes agora marcam horário direto pelo WhatsApp!</p></div>
-            <div class="caixinha__rodape">
-              <div><div class="caixinha__nome">Nome do cliente</div><div class="caixinha__negocio">Manicure</div></div>
-              <div class="estrelas" aria-label="5 estrelas"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div>
-            </div>
-          </article>
-
-          <article class="caixinha">
-            <div class="caixinha__topo">
-              <div class="caixinha__avatar">L</div>
-              <p class="caixinha__pergunta">Como foi o atendimento?</p>
-            </div>
-            <div class="caixinha__texto"><i data-lucide="quote"></i><p>[EXEMPLO] Atendimento rápido e atencioso. Explicou tudo com calma e entregou antes do prazo.</p></div>
-            <div class="caixinha__rodape">
-              <div><div class="caixinha__nome">Nome do cliente</div><div class="caixinha__negocio">Loja de roupas</div></div>
-              <div class="estrelas" aria-label="5 estrelas"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div>
-            </div>
-          </article>
-
-          <article class="caixinha">
-            <div class="caixinha__topo">
-              <div class="caixinha__avatar">O</div>
-              <p class="caixinha__pergunta">Indicaria o Bembem Dev?</p>
-            </div>
-            <div class="caixinha__texto"><i data-lucide="quote"></i><p>[EXEMPLO] Indico sim! Agora meus clientes acham o endereço e o horário da oficina sem precisar ligar.</p></div>
-            <div class="caixinha__rodape">
-              <div><div class="caixinha__nome">Nome do cliente</div><div class="caixinha__negocio">Oficina mecânica</div></div>
-              <div class="estrelas" aria-label="5 estrelas"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div>
-            </div>
-          </article>
-
-          <article class="caixinha">
-            <div class="caixinha__topo">
-              <div class="caixinha__avatar">M</div>
-              <p class="caixinha__pergunta">O que mudou no seu negócio?</p>
-            </div>
-            <div class="caixinha__texto"><i data-lucide="quote"></i><p>[EXEMPLO] Meu negócio parece muito mais profissional. Mando o link e o cliente já vê tudo.</p></div>
-            <div class="caixinha__rodape">
-              <div><div class="caixinha__nome">Nome do cliente</div><div class="caixinha__negocio">Microempreendedor</div></div>
-              <div class="estrelas" aria-label="5 estrelas"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div>
-            </div>
-          </article>
-
-        </div>
-        <div class="carrossel__ctrl">
-          <button class="icone-btn" type="button" id="anterior" aria-label="Depoimento anterior"><i data-lucide="chevron-left"></i></button>
-          <div class="carrossel__pontos" id="pontos"></div>
-          <button class="icone-btn" type="button" id="proximo" aria-label="Próximo depoimento"><i data-lucide="chevron-right"></i></button>
-        </div>
-      </div>
-
-      <div class="faixa" data-reveal="zoom">
-        <h3>Comece o seu projeto agora!</h3>
-        <a class="btn" href="contato.html">Fale comigo <i data-lucide="arrow-right"></i></a>
-      </div>
-    </div>
-  </section>
-</main>
+<body>
+  <p><a href="index.html#depoimentos">Ir para Depoimentos</a></p>
 </body>
 </html>
