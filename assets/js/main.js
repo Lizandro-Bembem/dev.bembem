@@ -131,24 +131,32 @@
   seletor.addEventListener("pointerdown", (e) => {
     const b = e.target.closest(".idioma__opcao");
     if (!b || b !== idiomaAtivo() || (e.pointerType === "mouse" && e.button !== 0)) return; // só o indicador (idioma atual) é arrastado
-    arrasto = { id: e.pointerId, x0: e.clientX, b, x: b.offsetLeft, moveu: false };
+    // medidas lidas uma vez só: ler o layout a cada movimento deixava o arrasto com travadinhas
+    const [a, z] = [opcoesIdioma[0], opcoesIdioma.at(-1)];
+    arrasto = { id: e.pointerId, x0: e.clientX, b, x: b.offsetLeft, ini: b.offsetLeft, min: a.offsetLeft,
+                max: z.offsetLeft + z.offsetWidth - b.offsetWidth, moveu: false, quadro: 0 };
   });
   seletor.addEventListener("pointermove", (e) => {
     if (!arrasto || e.pointerId !== arrasto.id) return;
     const dx = e.clientX - arrasto.x0;
     if (!arrasto.moveu) {
-      if (Math.abs(dx) < 6) return; // abaixo disso ainda é um clique
+      if (Math.abs(dx) < 4) return; // abaixo disso ainda é um clique
       arrasto.moveu = true;
       seletor.setPointerCapture(e.pointerId);
       seletor.classList.add("arrastando");
     }
-    const [a, z] = [opcoesIdioma[0], opcoesIdioma.at(-1)];
-    arrasto.x = Math.min(Math.max(arrasto.b.offsetLeft + dx, a.offsetLeft), z.offsetLeft + z.offsetWidth - arrasto.b.offsetWidth);
-    moverIndicador(arrasto.b, arrasto.x);
+    arrasto.x = Math.min(Math.max(arrasto.ini + dx, arrasto.min), arrasto.max);
+    // no máximo uma mudança por quadro de tela (o mouse manda eventos mais rápido que isso)
+    if (!arrasto.quadro) arrasto.quadro = requestAnimationFrame(() => {
+      if (!arrasto) return;
+      arrasto.quadro = 0;
+      indicador.style.transform = `translateX(${arrasto.x}px)`;
+    });
   });
   const soltarIndicador = (e) => {
     if (!arrasto || e.pointerId !== arrasto.id) return;
-    const { moveu, x, b } = arrasto;
+    const { moveu, x, b, quadro } = arrasto;
+    cancelAnimationFrame(quadro);
     arrasto = null;
     seletor.classList.remove("arrastando");
     if (!moveu) return; // foi um toque: o "click" do botão cuida
@@ -221,7 +229,7 @@
   if (matchMedia("(pointer: fine)").matches) {
     const vidros = ".btn, .icone-btn, .filtro, .idioma, .chat__opcao, .chat__enviar, .mascote__abrir";
     document.addEventListener("pointermove", (e) => {
-      const el = e.target.closest?.(vidros); if (!el) return;
+      const el = e.target.closest?.(vidros); if (!el || el.classList.contains("arrastando")) return;
       const r = el.getBoundingClientRect();
       el.style.setProperty("--mx", `${((e.clientX - r.left) / r.width) * 100}%`);
       el.style.setProperty("--my", `${((e.clientY - r.top) / r.height) * 100}%`);

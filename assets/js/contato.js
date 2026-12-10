@@ -110,6 +110,9 @@
   let r, passo, historico = [], conversa = 0;
 
   const rolar = () => msgs.scrollTo({ top: msgs.scrollHeight, behavior: lento ? "smooth" : "auto" });
+  // as opções e o campo aparecem depois da mensagem (e o teclado do celular encolhe a tela):
+  // a conversa encolhe junto, então desce de novo para a última mensagem não ficar escondida
+  if ("ResizeObserver" in window) new ResizeObserver(() => msgs.scrollTo({ top: msgs.scrollHeight })).observe(msgs);
 
   function balao(texto, quem) {
     const b = document.createElement("div");
@@ -213,7 +216,11 @@
       }
       if (p.opcoes) return mostrarOpcoes(p.opcoes, escolherPrazo, r[p.chave]);
       if (p.multi) return escolherVarios(p.multi);
-      if (p.paleta) { montarPaleta(); return mostrarOpcoes(p.sugestoes, responder, r[p.chave]); }
+      if (p.paleta) { // "Ainda não sei" em destaque, logo acima da paleta
+        montarPaleta();
+        p.sugestoes.forEach((t) => opcoes.prepend(botao(t, `btn btn--bloco btn--claro chat__nao-sei${t === r[p.chave] ? " chat__opcao--atual" : ""}`, () => responder(t))));
+        return C.icones();
+      }
       if (p.catalogo) {
         const b = botao("Ver catálogo de nichos", "btn btn--bloco chat__catalogo-btn", () => catalogoNichos(b));
         b.insertAdjacentHTML("afterbegin", '<i data-lucide="layout-grid"></i>');

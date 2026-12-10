@@ -387,10 +387,15 @@ body.saindo main, body.saindo .rodape { animation: paginaSai .35s var(--ease) fo
 .menu-aberto .topo-btn { opacity: 0; visibility: hidden; }
 @media (max-width: 1099px) { .chat-visivel .topo-btn { bottom: 16px; } }
 @media (max-width: 759px) {
-  .topo-btn { --base: calc(12px + 48px * 2 + 10px * 2); right: 14px; width: 44px; height: 44px; }
-  .rodape-visivel .topo-btn { bottom: 12px; }
+  .topo-btn { --base: calc(var(--flut-baixo) + 48px * 2 + 10px * 2); right: 14px; width: 44px; height: 44px; }
+  .rodape-visivel .topo-btn { bottom: var(--flut-baixo); }
 }
-@media (max-width: 759px) and (max-width: 1099px) { .chat-visivel .topo-btn { bottom: 12px; } }
+@media (max-width: 759px) and (max-width: 1099px) { .chat-visivel .topo-btn { bottom: var(--flut-baixo); } }
+/* celular: botões flutuantes e "Mostrar o Lizandro" mais afastados da borda (e da barra de navegação) */
+@media (max-width: 759px) {
+  :root { --flut-baixo: calc(26px + env(safe-area-inset-bottom)); }
+  .mascote__abrir { bottom: var(--flut-baixo); }
+}
 .flutuantes {
   position: fixed; right: 16px; bottom: 16px; z-index: 55; display: grid; gap: 12px;
   transition: transform .5s var(--ease);
@@ -406,7 +411,7 @@ body.saindo main, body.saindo .rodape { animation: paginaSai .35s var(--ease) fo
 /* cores reconhecíveis do Instagram */
 .flutuante--insta { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); animation-delay: .75s; }
 .whats-flutuante { background: #1f8f4e; animation: whatsEntra .8s var(--ease) .6s both, pulo 4s ease-in-out 2s infinite; }
-@media (max-width: 759px) { .flutuante { width: 48px; height: 48px; } .flutuante svg { width: 25px; height: 25px; } .flutuantes { right: 12px; bottom: 12px; gap: 10px; } }
+@media (max-width: 759px) { .flutuante { width: 48px; height: 48px; } .flutuante svg { width: 25px; height: 25px; } .flutuantes { right: 12px; bottom: var(--flut-baixo); gap: 10px; } }
 .whats-flutuante::after { /* anel que se expande (sólido, sem brilho) */
   content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #1f8f4e;
   animation: anel 2.6s ease-out infinite;
@@ -1164,10 +1169,11 @@ h1 .destaque, h2 .destaque, .destaque .ch, .destaque .palavra {
 /* Indicador do idioma atual: desliza para o outro idioma (main.js posiciona e deixa arrastar) */
 .idioma__indicador {
   position: absolute; left: 0; top: 3px; bottom: 3px; width: 0; border-radius: 99px; background: var(--indigo); pointer-events: none;
-  box-shadow: 0 2px 8px -3px rgba(0, 0, 0, .35); transition: transform .3s var(--ease), width .3s var(--ease);
+  box-shadow: 0 2px 8px -3px rgba(0, 0, 0, .35); transition: transform .3s var(--ease), width .3s var(--ease); will-change: transform;
 }
 [data-theme="dark"] .idioma__indicador { background: var(--claro); }
 .idioma.arrastando .idioma__indicador { transition: none; }
+.idioma.arrastando .idioma__opcao { transition: none; pointer-events: none; }
 .idioma.arrastando, .idioma.arrastando .idioma__opcao { cursor: grabbing; }
 .idioma__opcao {
   display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 10px 0 7px; border: 0; border-radius: 99px;
@@ -1411,8 +1417,8 @@ h1 .destaque, h2 .destaque, .destaque .ch, .destaque .palavra {
 .rodape { background: var(--indigo-escuro); }
 /* Bloco do rodapé (abaixo da faixa de palavras): marca e frase à esquerda, links em colunas,
    linha de direitos embaixo. Fundo sólido, espaçamento folgado, hierarquia clara. */
-.rodape__conteudo { margin-top: 0; padding-top: clamp(36px, 5vw, 56px); }
-.rodape__grid { gap: 32px; }
+.rodape__conteudo { margin-top: 0; padding-top: clamp(28px, 4vw, 44px); }
+.rodape__grid { gap: 26px; }
 .rodape__marca { flex-direction: column; align-items: flex-start; gap: 14px; }
 .rodape__nome { display: inline-flex; align-items: center; gap: 12px; min-height: 0; font-family: var(--fonte-titulo); font-weight: 800; font-size: 1.3rem; letter-spacing: -.02em; color: #fff; }
 .rodape__nome:hover { transform: none; color: #fff; }
@@ -1423,13 +1429,13 @@ h1 .destaque, h2 .destaque, .destaque .ch, .destaque .palavra {
 .rodape__duplas { gap: 4px 28px; }
 .rodape__duplas a { color: rgba(237, 235, 250, .88); }
 .rodape__duplas a:hover { color: var(--laranja); }
-.rodape__base { margin-top: clamp(32px, 4vw, 44px); padding: 18px 0 6px; border-top-color: rgba(255, 255, 255, .1); color: rgba(237, 235, 250, .5); letter-spacing: .01em; }
+.rodape__base { margin-top: clamp(24px, 3vw, 34px); padding: 14px 0 4px; border-top-color: rgba(255, 255, 255, .1); color: rgba(237, 235, 250, .5); letter-spacing: .01em; }
 @media (max-width: 759px) {
-  .rodape__grid { gap: 26px; }
+  .rodape__grid { gap: 20px; }
   .rodape h4 { display: block; margin-bottom: 8px; }
   .rodape__duplas { grid-template-columns: 1fr 1fr; gap: 0 16px; }
 }
-@media (min-width: 760px) { .rodape__grid { grid-template-columns: 1.4fr auto auto; gap: clamp(40px, 6vw, 88px); } }
+@media (min-width: 760px) { .rodape__grid { grid-template-columns: 1.4fr auto auto; gap: clamp(36px, 5vw, 76px); } }
 
 /* Troca de tema e de idioma: a página inteira passa de uma versão para a outra num
    esmaecer curto (View Transitions). Durante a troca as transições de cada elemento
@@ -1540,10 +1546,10 @@ html.trocando *, html.trocando *::before, html.trocando *::after { transition: n
   /* botões de ícone branco sobre fundo escuro (topo do chat, catálogo, fechar a demonstração): vidro escuro */
   .chat__recomecar, .catalogo__topo .icone-btn { background-color: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .25); }
   .demo__fechar { background-color: rgba(16, 10, 46, .6); border-color: rgba(255, 255, 255, .25); }
-  .filtro[aria-pressed="true"], .idioma__opcao[aria-pressed="true"], .chat__opcao--atual {
+  .filtro[aria-pressed="true"], .idioma__indicador, .chat__opcao--atual {
     background-color: color-mix(in srgb, var(--indigo) 92%, transparent); background-image: var(--vidro-reflexo);
   }
-  [data-theme="dark"] .idioma__opcao[aria-pressed="true"], [data-theme="dark"] .chat__opcao--atual { background-color: color-mix(in srgb, var(--claro) 94%, transparent); }
+  [data-theme="dark"] .idioma__indicador, [data-theme="dark"] .chat__opcao--atual { background-color: color-mix(in srgb, var(--claro) 94%, transparent); }
   .filtro[aria-pressed="true"] { box-shadow: var(--vidro-brilho), var(--vidro-sombra); }
   .chat__anterior { background-image: var(--vidro-reflexo); -webkit-backdrop-filter: var(--vidro-desfoque); backdrop-filter: var(--vidro-desfoque); box-shadow: var(--vidro-brilho); }
   /* WhatsApp e Instagram mantêm as cores próprias: só ganham a borda e o reflexo do vidro */
@@ -1564,8 +1570,8 @@ html.trocando *, html.trocando *::before, html.trocando *::after { transition: n
   .app .cabecalho, .app .menu { background: var(--bg) !important; }
   .btn, .chat__enviar { background-color: var(--cor, var(--laranja)); }
   .icone-btn, .filtro, .mascote__abrir, .chat__opcao, .idioma, .app .btn--claro, .app .icone-btn, .app .filtro:not([aria-pressed="true"]), .app .mascote__abrir { background-color: var(--card); }
-  .filtro[aria-pressed="true"], .idioma__opcao[aria-pressed="true"], .chat__opcao--atual { background-color: var(--indigo); }
-  [data-theme="dark"] .idioma__opcao[aria-pressed="true"], [data-theme="dark"] .chat__opcao--atual { background-color: var(--claro); }
+  .filtro[aria-pressed="true"], .idioma__indicador, .chat__opcao--atual { background-color: var(--indigo); }
+  [data-theme="dark"] .idioma__indicador, [data-theme="dark"] .chat__opcao--atual { background-color: var(--claro); }
   .flutuante::before { display: none; }
   .btn:active, .icone-btn:active, .filtro:active, .chat__opcao:active, .chat__enviar:active, .mascote__abrir:active { filter: none; }
   .chat__recomecar, .catalogo__topo .icone-btn { background-color: transparent; }
@@ -1590,10 +1596,41 @@ body[data-page="chat"] .voltar-btn:not([hidden]) ~ .idioma { margin-left: 8px; }
 .chat-pagina { flex: 1; min-height: 0; display: flex; padding: 16px 16px max(16px, env(safe-area-inset-bottom)); }
 .chat-pagina .chat { flex: 1; min-height: 0; width: 100%; max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; }
 .chat-pagina .chat__msgs { flex: 1; height: auto; min-height: 0; }
-.chat-pagina .chat__opcoes { flex-shrink: 0; max-height: 50%; overflow-y: auto; overscroll-behavior: contain; }
+.chat-pagina .chat__opcoes { flex-shrink: 0; max-height: 62%; overflow-y: auto; overscroll-behavior: contain; }
 @media (max-width: 759px) {
   .chat-pagina { padding: 0; }
   .chat-pagina .chat { margin: 0; border: 0; border-radius: 0; box-shadow: none; }
   .chat-pagina .chat__entrada { padding-bottom: max(12px, env(safe-area-inset-bottom)); }
 }
 @media (max-width: 420px) { body[data-page="chat"] .voltar-btn span { display: none; } body[data-page="chat"] .voltar-btn { padding: 0; width: 36px; justify-content: center; } }
+@media (max-width: 759px) {
+  /* área de escrever um pouco acima da borda de baixo, respeitando a barra de navegação do aparelho */
+  .chat-pagina .chat__entrada { padding: 12px 12px calc(22px + env(safe-area-inset-bottom)); }
+}
+/* "Ainda não sei" (cores): botão inteiro, bem visível, acima da paleta */
+.chat__nao-sei { min-height: 46px; padding: 10px 18px; font-size: .95rem; border: 1.5px solid var(--indigo); }
+[data-theme="dark"] .chat__nao-sei { border-color: var(--claro); }
+
+/* ---------- "Comece o seu projeto agora!" mais perto de "Gostou? Entre em contato!" ---------- */
+#depoimentos { padding-bottom: clamp(36px, 5vw, 64px); }
+#contato { padding-top: clamp(36px, 5vw, 64px); }
+
+/* ---------- PROJETOS NO CELULAR: dois por linha ---------- */
+@media (max-width: 859px) {
+  .projetos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .projeto { gap: 10px; padding: 8px; border-radius: 18px; }
+  .projeto__capa { border-radius: 12px; }
+  .projeto__capa--celular img { border-radius: 14px 14px 0 0; box-shadow: 0 0 0 4px #120B3A, 0 16px 28px -14px rgba(23, 15, 69, .7); }
+  .projeto__play { width: 44px; height: 44px; }
+  .projeto__play svg { width: 18px; height: 18px; }
+  .projeto__info { padding: 0 4px 4px; }
+  .projeto__cat { font-size: .64rem; letter-spacing: .06em; margin-bottom: 4px; }
+  .projeto__titulo { font-size: .98rem; line-height: 1.25; margin-bottom: .35em; overflow-wrap: anywhere; }
+  /* o texto completo aparece na janela da demonstração */
+  .projeto__info .texto-suave { font-size: .8rem; line-height: 1.45; margin-bottom: .6em; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  .projeto .tags { gap: 4px; margin-bottom: 10px; }
+  .projeto .tags li { font-size: .66rem; padding: 3px 7px; }
+  .projeto__info .btn { width: 100%; min-height: 40px; padding: 8px 10px; font-size: .8rem; gap: 6px; white-space: nowrap; }
+  .projeto__info .btn svg { display: none; } /* a capa já tem o "play": o texto cabe numa linha só */
+}
+
