@@ -201,6 +201,7 @@
     "Voltar ao site": "Back to the site",
     "online agora": "online now",
     "Anterior": "Previous",
+    "Sair do chat": "Leave chat",
     "Recomeçar conversa": "Restart conversation",
     "Sua resposta": "Your answer",
     "Escreva aqui...": "Type here...",

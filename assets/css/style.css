@@ -186,9 +186,9 @@ body.saindo main, body.saindo .rodape { animation: paginaSai .35s var(--ease) fo
 .menu-btn { display: none; }
 .menu-btn span { display: block; width: 20px; height: 2px; background: currentColor; border-radius: 2px; transition: transform .35s var(--ease), opacity .2s; }
 .menu-btn span + span { margin-top: 5px; }
-.menu-aberto .menu-btn span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-.menu-aberto .menu-btn span:nth-child(2) { opacity: 0; }
-.menu-aberto .menu-btn span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.menu-aberto .menu-btn span:nth-child(1) { transform: translateY(3.5px) rotate(45deg); }
+.menu-aberto .menu-btn span:nth-child(2) { transform: translateY(-3.5px) rotate(-45deg); }
+.menu-fundo { display: none; }
 .menu-btn { display: none; flex-direction: column; align-items: center; justify-content: center; }
 
 /* Menu do celular: painel que desce com links em cascata */
@@ -201,15 +201,22 @@ body.saindo main, body.saindo .rodape { animation: paginaSai .35s var(--ease) fo
   .menu-btn { display: flex; }
   .tema-btn { margin-left: auto; }
   .menu {
-    position: fixed; inset: var(--header-h) 0 0 0; background: var(--bg);
-    padding: 24px 16px 40px; overflow-y: auto;
+    position: fixed; inset: calc(var(--header-h) + 8px) 12px auto 12px; max-height: calc(100dvh - var(--header-h) - 24px);
+    background: var(--bg); border: 1px solid var(--linha); border-radius: 22px; box-shadow: var(--sombra-forte);
+    padding: 12px; overflow-y: auto;
     /* abre em círculo a partir do botão do menu (estilo Ohana) */
-    clip-path: circle(0 at calc(100% - 38px) calc(var(--header-h) / -2)); visibility: hidden;
+    clip-path: circle(0 at calc(100% - 26px) -30px); visibility: hidden;
     transition: clip-path .7s var(--ease), visibility 0s .7s;
   }
-  .menu-aberto .menu { clip-path: circle(150% at calc(100% - 38px) calc(var(--header-h) / -2)); visibility: visible; transition: clip-path .7s var(--ease); }
+  .menu-aberto .menu { clip-path: circle(150% at calc(100% - 26px) -30px); visibility: visible; transition: clip-path .7s var(--ease); }
   .menu a::after { display: none; }
-  .menu { padding: 14px 16px 28px; }
+  /* o resto da página fica desfocado atrás do painel; tocar nele fecha o menu (main.js) */
+  .menu-fundo {
+    display: block; position: fixed; inset: 0; z-index: 49; cursor: pointer;
+    background: rgba(16, 10, 46, .22); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    opacity: 0; visibility: hidden; transition: opacity .4s, visibility 0s .4s;
+  }
+  .menu-aberto .menu-fundo { opacity: 1; visibility: visible; transition: opacity .4s; }
   .menu ul { flex-direction: column; gap: 6px; }
   .menu li { opacity: 0; transform: translateX(-30px); transition: opacity .4s, transform .5s var(--ease); }
   .menu-aberto .menu li { opacity: 1; transform: none; transition-delay: calc(var(--i) * 60ms + 120ms); }
@@ -874,13 +881,16 @@ html.abrindo::before { content: ""; position: fixed; inset: 0; z-index: 101; bac
 .chat__pensamento {
   grid-column: 1 / -1; justify-self: end; position: relative; margin-top: 12px; display: inline-flex; align-items: center; gap: 8px;
   padding: 12px 20px; border-radius: 26px; border: 2px solid var(--laranja); background: var(--card); color: var(--texto);
-  font-weight: 700; font-size: .95rem; animation: pensamentoEntra .45s var(--ease) both;
+  font-weight: 700; font-size: .95rem; transform-origin: 85% 0; animation: pensamentoEntra .55s cubic-bezier(.34, 1.56, .64, 1) both;
 }
 .chat__pensamento svg { width: 18px; height: 18px; color: var(--laranja); }
 .chat__pensamento::before, .chat__pensamento::after { content: ""; position: absolute; border-radius: 50%; border: 2px solid var(--laranja); background: var(--card); }
 .chat__pensamento::before { width: 12px; height: 12px; top: -12px; right: 34px; }
 .chat__pensamento::after { width: 7px; height: 7px; top: -20px; right: 26px; }
-@keyframes pensamentoEntra { from { opacity: 0; transform: translateY(-10px) scale(.85); } }
+.chat__pensamento::before { animation: bolhaEntra .3s var(--ease) .25s both; }
+.chat__pensamento::after { animation: bolhaEntra .3s var(--ease) .35s both; }
+@keyframes pensamentoEntra { 0% { opacity: 0; transform: translateY(-14px) scale(.4); } 60% { opacity: 1; } }
+@keyframes bolhaEntra { from { opacity: 0; transform: scale(0); } }
 
 /* Janela "Posso saber seu nome?" */
 .boas-vindas { position: fixed; inset: 0; z-index: 98; display: grid; place-items: center; padding: 16px; background: rgba(16, 10, 46, .55); animation: fundoEntra .35s both; }
@@ -1122,7 +1132,7 @@ html:not(.app) .cabecalho.rolou::before {
 }
 .faixa {
   background: linear-gradient(135deg, var(--laranja) 45%, var(--laranja-escuro));
-  box-shadow: 0 24px 50px -28px color-mix(in srgb, var(--laranja) 90%, transparent);
+  box-shadow: 0 16px 30px -20px color-mix(in srgb, var(--laranja) 90%, transparent);
 }
 .parabens { background: linear-gradient(135deg, var(--laranja) 45%, var(--laranja-escuro)); }
 .rodape { background: var(--indigo-escuro); }
@@ -1202,7 +1212,7 @@ h1 .destaque, h2 .destaque, .destaque .ch, .destaque .palavra {
   background:
     radial-gradient(44% 36% at 50% 58%, rgba(40, 100, 200, .26), transparent 72%),
     radial-gradient(70% 40% at 50% 100%, rgba(0, 170, 255, .08), transparent 70%),
-    linear-gradient(180deg, #05070f 0%, #070d1f 45%, #0a1430 75%, var(--indigo-escuro) 100%);
+    linear-gradient(180deg, #05070f 0%, #070d1f 45%, #0a1430 75%, var(--ceu) 100%);
 }
 .valor__grade { display: grid; gap: 28px; align-items: center; text-align: center; }
 .valor__titulo { color: #fff; max-width: 15ch; margin: 0 auto 10px; font-size: clamp(2.2rem, 6vw, 4.4rem); }
@@ -1254,30 +1264,32 @@ h1 .destaque, h2 .destaque, .destaque .ch, .destaque .palavra {
 /* ---------- CÉU com nuvens ---------- */
 /* Sem borda no fim: o céu (cores e nuvens) se dissolve aos poucos na cor de fundo da
    seção seguinte, e as nuvens de baixo invadem um pouco os projetos antes de sumir. */
+/* mesmo azul-marinho do fundo da carteira (sem o roxo do índigo) */
+:root { --ceu: #0c1838; --ceu-medio: #17306a; --ceu-claro: #b9cdee; }
 .ceu {
   position: relative; z-index: 0; height: clamp(420px, 66vw, 760px); margin-bottom: clamp(-160px, -12vw, -90px); overflow: hidden; pointer-events: none;
   background: linear-gradient(180deg,
-    var(--indigo-escuro) 0%, var(--indigo) 24%,
-    color-mix(in srgb, var(--indigo) 60%, var(--claro)) 46%,
-    color-mix(in srgb, var(--claro) 70%, var(--bg)) 66%,
-    color-mix(in srgb, var(--claro) 25%, var(--bg)) 82%, var(--bg) 100%);
+    var(--ceu) 0%, var(--ceu-medio) 24%,
+    color-mix(in srgb, var(--ceu-medio) 60%, var(--ceu-claro)) 46%,
+    color-mix(in srgb, var(--ceu-claro) 70%, var(--bg)) 66%,
+    color-mix(in srgb, var(--ceu-claro) 25%, var(--bg)) 82%, var(--bg) 100%);
   background: linear-gradient(in oklab 180deg,
-    var(--indigo-escuro) 0%, var(--indigo) 22%,
-    color-mix(in oklab, var(--indigo) 62%, var(--claro)) 42%,
-    color-mix(in oklab, var(--indigo) 22%, var(--claro)) 56%,
-    color-mix(in oklab, var(--claro) 60%, var(--bg)) 70%,
-    color-mix(in oklab, var(--claro) 22%, var(--bg)) 85%, var(--bg) 100%);
+    var(--ceu) 0%, var(--ceu-medio) 22%,
+    color-mix(in oklab, var(--ceu-medio) 62%, var(--ceu-claro)) 42%,
+    color-mix(in oklab, var(--ceu-medio) 22%, var(--ceu-claro)) 56%,
+    color-mix(in oklab, var(--ceu-claro) 60%, var(--bg)) 70%,
+    color-mix(in oklab, var(--ceu-claro) 22%, var(--bg)) 85%, var(--bg) 100%);
   -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%); mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
 }
 [data-theme="dark"] .ceu {
   background: linear-gradient(180deg,
-    var(--indigo-escuro) 0%, var(--indigo) 30%,
-    color-mix(in srgb, var(--indigo) 78%, var(--claro)) 52%,
-    color-mix(in srgb, var(--indigo) 55%, var(--bg)) 76%, var(--bg) 100%);
+    var(--ceu) 0%, var(--ceu-medio) 30%,
+    color-mix(in srgb, var(--ceu-medio) 78%, var(--ceu-claro)) 52%,
+    color-mix(in srgb, var(--ceu-medio) 55%, var(--bg)) 76%, var(--bg) 100%);
   background: linear-gradient(in oklab 180deg,
-    var(--indigo-escuro) 0%, var(--indigo) 28%,
-    color-mix(in oklab, var(--indigo) 80%, var(--claro)) 50%,
-    color-mix(in oklab, var(--indigo) 60%, var(--bg)) 74%, var(--bg) 100%);
+    var(--ceu) 0%, var(--ceu-medio) 28%,
+    color-mix(in oklab, var(--ceu-medio) 80%, var(--ceu-claro)) 50%,
+    color-mix(in oklab, var(--ceu-medio) 60%, var(--bg)) 74%, var(--bg) 100%);
 }
 .ceu + .secao { z-index: 1; } /* os projetos ficam por cima do fim das nuvens */
 .ceu__estrelas {
@@ -1590,22 +1602,23 @@ html.trocando *, html.trocando *::before, html.trocando *::after { transition: n
    O chat ocupa a tela toda abaixo do cabeçalho. Sem menu, rodapé, mascote nem botões flutuantes;
    no cabeçalho ficam "Voltar ao site", idioma e tema. */
 body[data-page="chat"] { height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
-body[data-page="chat"] :is(.menu, .menu-btn, .rodape, .flutuantes, .topo-btn, .mascote, .mascote__abrir, .rolagem) { display: none; }
-body[data-page="chat"] .voltar-btn { width: auto; display: inline-flex; gap: 6px; padding: 0 14px 0 10px; border: 1px solid var(--linha); border-radius: 99px; color: var(--texto); font-weight: 600; font-size: .9rem; }
-body[data-page="chat"] .voltar-btn:not([hidden]) ~ .idioma { margin-left: 8px; }
-.chat-pagina { flex: 1; min-height: 0; display: flex; padding: 16px 16px max(16px, env(safe-area-inset-bottom)); }
-.chat-pagina .chat { flex: 1; min-height: 0; width: 100%; max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; }
+body[data-page="chat"] :is(.cabecalho, .menu-fundo, .rodape, .flutuantes, .topo-btn, .mascote, .mascote__abrir, .rolagem) { display: none; }
+.app body[data-page="chat"] { padding-top: 0; }
+.chat-pagina { flex: 1; min-height: 0; display: flex; }
+.chat-pagina .chat { flex: 1; min-height: 0; width: 100%; margin: 0; border: 0; border-radius: 0; box-shadow: none; display: flex; flex-direction: column; }
+.chat-pagina .chat__topo { padding-top: max(12px, env(safe-area-inset-top)); }
 .chat-pagina .chat__msgs { flex: 1; height: auto; min-height: 0; }
+/* folga em cima: a opção que sobe no hover não é cortada pela rolagem */
 .chat-pagina .chat__opcoes { flex-shrink: 0; max-height: 62%; overflow-y: auto; overscroll-behavior: contain; }
+.chat-pagina .chat__opcoes:not(:empty) { padding-top: 6px; }
+.chat-pagina .chat__entrada { padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+/* "Anterior" com "Sair do chat" logo abaixo */
+.chat__acoes { display: grid; gap: 6px; flex-shrink: 0; }
+.chat__acoes .chat__anterior { justify-content: center; }
 @media (max-width: 759px) {
-  .chat-pagina { padding: 0; }
-  .chat-pagina .chat { margin: 0; border: 0; border-radius: 0; box-shadow: none; }
-  .chat-pagina .chat__entrada { padding-bottom: max(12px, env(safe-area-inset-bottom)); }
-}
-@media (max-width: 420px) { body[data-page="chat"] .voltar-btn span { display: none; } body[data-page="chat"] .voltar-btn { padding: 0; width: 36px; justify-content: center; } }
-@media (max-width: 759px) {
-  /* área de escrever um pouco acima da borda de baixo, respeitando a barra de navegação do aparelho */
+  /* área de escrever e botões finais um pouco acima da borda de baixo, respeitando a barra de navegação do aparelho */
   .chat-pagina .chat__entrada { padding: 12px 12px calc(22px + env(safe-area-inset-bottom)); }
+  .chat-pagina .chat:has(.chat__entrada[hidden]) .chat__opcoes:not(:empty) { padding-bottom: calc(36px + env(safe-area-inset-bottom)); }
 }
 /* "Ainda não sei" (cores): botão inteiro, bem visível, acima da paleta */
 .chat__nao-sei { min-height: 46px; padding: 10px 18px; font-size: .95rem; border: 1.5px solid var(--indigo); }

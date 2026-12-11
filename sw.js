@@ -3,7 +3,7 @@
    Ao publicar mudanças, aumente VERSAO para os visitantes
    receberem os arquivos novos.
    ============================================================= */
-const VERSAO = "bembem-v29";
+const VERSAO = "bembem-v30";
 const CDN = "bembem-cdn-v1";
 
 const ARQUIVOS = [

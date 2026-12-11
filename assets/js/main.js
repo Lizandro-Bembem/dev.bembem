@@ -106,10 +106,12 @@
         <i data-lucide="moon" class="lua"></i><i data-lucide="sun" class="sol"></i>
       </button>
       <button class="icone-btn menu-btn" type="button" aria-label="Abrir menu" aria-controls="menu" aria-expanded="false">
-        <span></span><span></span><span></span>
+        <span></span><span></span>
       </button>
     </div>`;
   document.body.prepend(cabecalho);
+  // fundo desfocado atrás do menu do celular
+  cabecalho.insertAdjacentHTML("afterend", '<div class="menu-fundo" aria-hidden="true"></div>');
 
   cabecalho.querySelector(".tema-btn").addEventListener("click", alternarTema);
   cabecalho.querySelectorAll(".idioma__opcao").forEach((b) => b.addEventListener("click", () => C.trocarIdioma?.(b.dataset.idioma)));
@@ -186,11 +188,6 @@
     } catch { return ""; }
   })();
   const voltarBtn = cabecalho.querySelector(".voltar-btn");
-  if (pagina === "chat") { // na página do assistente, a volta ao site fica sempre à vista, com texto
-    voltarBtn.setAttribute("aria-label", "Voltar ao site");
-    voltarBtn.title = "Voltar ao site";
-    voltarBtn.insertAdjacentHTML("beforeend", "<span>Voltar ao site</span>");
-  }
   if (paginaAnterior || pagina === "chat") {
     voltarBtn.hidden = false;
     voltarBtn.addEventListener("click", () => {
@@ -199,6 +196,8 @@
       setTimeout(() => (paginaAnterior && history.length > 1 ? history.back() : location.assign(paginaAnterior || "index.html#contato")), reduzMovimento ? 0 : 300);
     });
   }
+  // página do assistente: sem cabeçalho, o "Sair do chat" faz a mesma volta
+  document.getElementById("sair-chat")?.addEventListener("click", () => voltarBtn.click());
   const menuBtn = cabecalho.querySelector(".menu-btn");
   menuBtn.addEventListener("click", () => {
     const aberto = document.body.classList.toggle("menu-aberto");
@@ -206,6 +205,10 @@
     menuBtn.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu");
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && document.body.classList.contains("menu-aberto")) menuBtn.click(); });
+  // tocar fora do painel do menu fecha
+  document.addEventListener("click", (e) => {
+    if (document.body.classList.contains("menu-aberto") && !e.target.closest(".menu, .menu-btn")) menuBtn.click();
+  });
   // tocar num item do menu do celular fecha o painel (a página rola até a seção)
   cabecalho.querySelector(".menu").addEventListener("click", (e) => {
     if (e.target.closest("a") && document.body.classList.contains("menu-aberto")) menuBtn.click();
