@@ -1211,7 +1211,7 @@ h1 .destaque, h2 .destaque, .destaque .ch, .destaque .palavra {
      termina no índigo escuro, onde começa o céu das nuvens */
   background:
     radial-gradient(44% 36% at 50% 58%, rgba(40, 100, 200, .26), transparent 72%),
-    radial-gradient(70% 40% at 50% 100%, rgba(0, 170, 255, .08), transparent 70%),
+    radial-gradient(70% 26% at 50% 78%, rgba(0, 170, 255, .08), transparent 70%), /* termina antes da borda: sem emenda com o céu */
     linear-gradient(180deg, #05070f 0%, #070d1f 45%, #0a1430 75%, var(--ceu) 100%);
 }
 .valor__grade { display: grid; gap: 28px; align-items: center; text-align: center; }
@@ -1269,12 +1269,12 @@ h1 .destaque, h2 .destaque, .destaque .ch, .destaque .palavra {
 .ceu {
   position: relative; z-index: 0; height: clamp(420px, 66vw, 760px); margin-bottom: clamp(-160px, -12vw, -90px); overflow: hidden; pointer-events: none;
   background: linear-gradient(180deg,
-    var(--ceu) 0%, var(--ceu-medio) 24%,
+    var(--ceu) 0%, color-mix(in srgb, var(--ceu) 85%, var(--ceu-medio)) 10%, var(--ceu-medio) 30%,
     color-mix(in srgb, var(--ceu-medio) 60%, var(--ceu-claro)) 46%,
     color-mix(in srgb, var(--ceu-claro) 70%, var(--bg)) 66%,
     color-mix(in srgb, var(--ceu-claro) 25%, var(--bg)) 82%, var(--bg) 100%);
   background: linear-gradient(in oklab 180deg,
-    var(--ceu) 0%, var(--ceu-medio) 22%,
+    var(--ceu) 0%, color-mix(in oklab, var(--ceu) 85%, var(--ceu-medio)) 10%, var(--ceu-medio) 28%,
     color-mix(in oklab, var(--ceu-medio) 62%, var(--ceu-claro)) 42%,
     color-mix(in oklab, var(--ceu-medio) 22%, var(--ceu-claro)) 56%,
     color-mix(in oklab, var(--ceu-claro) 60%, var(--bg)) 70%,
@@ -1283,11 +1283,11 @@ h1 .destaque, h2 .destaque, .destaque .ch, .destaque .palavra {
 }
 [data-theme="dark"] .ceu {
   background: linear-gradient(180deg,
-    var(--ceu) 0%, var(--ceu-medio) 30%,
+    var(--ceu) 0%, color-mix(in srgb, var(--ceu) 85%, var(--ceu-medio)) 12%, var(--ceu-medio) 34%,
     color-mix(in srgb, var(--ceu-medio) 78%, var(--ceu-claro)) 52%,
     color-mix(in srgb, var(--ceu-medio) 55%, var(--bg)) 76%, var(--bg) 100%);
   background: linear-gradient(in oklab 180deg,
-    var(--ceu) 0%, var(--ceu-medio) 28%,
+    var(--ceu) 0%, color-mix(in oklab, var(--ceu) 85%, var(--ceu-medio)) 12%, var(--ceu-medio) 32%,
     color-mix(in oklab, var(--ceu-medio) 80%, var(--ceu-claro)) 50%,
     color-mix(in oklab, var(--ceu-medio) 60%, var(--bg)) 74%, var(--bg) 100%);
 }
