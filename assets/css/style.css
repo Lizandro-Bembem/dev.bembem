@@ -131,6 +131,8 @@ body.saindo main, body.saindo .rodape { animation: paginaSai .35s var(--ease) fo
 }
 .cabecalho.rolou { border-bottom-color: var(--linha); box-shadow: 0 8px 24px -18px rgba(0,0,0,.4); }
 .cabecalho .container { height: 100%; display: flex; align-items: center; gap: 12px; }
+/* computador: o cabeçalho só ocupa a largura do conteúdo, sem vão entre a marca e o menu */
+@media (min-width: 901px) { html:not(.app) .cabecalho .container { width: fit-content; max-width: calc(100% - 32px); } html:not(.app) :is(.menu, .voltar-btn) { margin-left: clamp(12px, 3vw, 40px); } }
 .marca { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.35rem; letter-spacing: -.02em; }
 .marca__simbolo {
   width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
@@ -1302,8 +1304,8 @@ h1 .destaque, h2 .destaque, .destaque .ch, .destaque .palavra {
 }
 @keyframes brilhar { to { opacity: .3; } }
 .ceu__camada { position: absolute; inset: 0; will-change: transform; }
-.nuvem { position: absolute; height: auto; max-width: none; user-select: none; animation: deriva var(--t, 70s) ease-in-out infinite alternate; }
-@keyframes deriva { from { translate: -4vw 0; } to { translate: 4vw 0; } }
+.nuvem { position: absolute; height: auto; max-width: none; user-select: none; animation: deriva calc(var(--t, 70s) * .35) ease-in-out infinite alternate; }
+@keyframes deriva { from { translate: -10vw 0; } 50% { translate: 0 -1.2vw; } to { translate: 10vw 0; } }
 .ceu__camada--fundo .nuvem { opacity: .5; filter: blur(1.5px); }
 .ceu__camada--meio .nuvem { opacity: .8; }
 .n1 { width: 26vw; left: -4%; top: 20%; --t: 90s; }
