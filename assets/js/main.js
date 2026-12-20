@@ -579,8 +579,11 @@
   C.abrir = (web) => {
     if (!C.noApp()) return window.open(web, "_blank", "noopener");
     const u = new URL(web);
-    // o Instagram não tem link de aplicativo para o direct: abre o perfil (botão "Mensagem")
-    // shortcut: sem o Instagram instalado nada abre; o link https de reserva traria a tela branca de volta
+    // direct: só o link ig.me abre a conversa. No iPhone ele vai pelo Safari (x-safari-https), fora do
+    // app, e o Safari passa para o Instagram; no Android a janela normal já funciona
+    // shortcut: x-safari-https não é documentado pela Apple (iOS 17+); se parar, voltar ao instagram://user
+    if (u.hostname === "ig.me") return navigator.standalone ? (location.href = `x-safari-${web}`) : window.open(web, "_blank", "noopener");
+    // perfil. shortcut: sem o Instagram instalado nada abre; o link https traria a tela branca de volta
     if (u.hostname !== "wa.me") return (location.href = `instagram://user?username=${C.contato.instagram}`);
     location.href = `whatsapp://send?phone=${u.pathname.slice(1)}&${u.search.slice(1)}`;
     // sem o WhatsApp instalado a página continua visível: usa o link normal. Se a pessoa saiu,

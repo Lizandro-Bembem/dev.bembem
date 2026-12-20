@@ -673,7 +673,7 @@ Talvez este ainda não seja o momento ideal, e está tudo bem! Quando você esti
       const ok = copiar(texto);
       C.aviso(ok ? "Mensagem copiada! Agora é só colar e enviar" : "Não deu para copiar. Escreva a mensagem no direct.", !ok);
       C.abrir(`https://ig.me/m/${C.contato.instagram}`);
-      return assistente(ok ? (C.noApp() ? "Perfeito! Copiei a sua mensagem e abri o Instagram. Toque em \"Mensagem\" no perfil, cole e envie." : "Perfeito! Copiei a sua mensagem e abri o Instagram. É só colar e enviar.") : "Abri o Instagram. Não deu para copiar a mensagem, então escreva no direct.").then(mostrarFinais);
+      return assistente(ok ? "Perfeito! Copiei a sua mensagem e abri o Instagram. É só colar e enviar." : "Abri o Instagram. Não deu para copiar a mensagem, então escreva no direct.").then(mostrarFinais);
     }
     assistente(bloqueio(r)).then(() => {
       opcoes.innerHTML = '<div class="chat__finais"></div>';

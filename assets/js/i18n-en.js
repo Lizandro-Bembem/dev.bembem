@@ -272,7 +272,6 @@
     "o seu sistema": "your system",
     "o seu aplicativo": "your app",
     "Perfeito! Copiei a sua mensagem e abri o Instagram. É só colar e enviar.": "Perfect! I copied your message and opened Instagram. Just paste and send.",
-    "Perfeito! Copiei a sua mensagem e abri o Instagram. Toque em \"Mensagem\" no perfil, cole e envie.": "Perfect! I copied your message and opened Instagram. Tap \"Message\" on the profile, then paste and send.",
     "Abri o Instagram. Não deu para copiar a mensagem, então escreva no direct.": "I opened Instagram. I couldn't copy the message, so please type it in the DM.",
     "Escolher outro valor": "Choose another amount",
     "Rever serviços": "Review services",
