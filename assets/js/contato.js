@@ -666,15 +666,14 @@ Talvez este ainda não seja o momento ideal, e está tudo bem! Quando você esti
       // copia/abre ainda dentro do clique (senão o navegador bloqueia a nova aba e a cópia)
       const texto = C.t(`${mensagem(r)}\n• Investimento previsto: ${o.rotulo}`);
       if (canal === "whats") {
-        const txt = encodeURIComponent(texto), num = C.contato.whatsapp;
-        abrir(`https://wa.me/${num}?text=${txt}`, `whatsapp://send?phone=${num}&text=${txt}`);
+        C.abrir(`https://wa.me/${C.contato.whatsapp}?text=${encodeURIComponent(texto)}`);
         return assistente("Perfeito! Abri o WhatsApp com a sua mensagem.").then(mostrarFinais);
       }
       // o direct do Instagram não aceita texto pronto: copiamos para a pessoa só colar e enviar
       const ok = copiar(texto);
       C.aviso(ok ? "Mensagem copiada! Agora é só colar e enviar" : "Não deu para copiar. Escreva a mensagem no direct.", !ok);
-      abrir(`https://ig.me/m/${C.contato.instagram}`);
-      return assistente(ok ? "Perfeito! Copiei a sua mensagem e abri o Instagram. É só colar e enviar." : "Abri o Instagram. Não deu para copiar a mensagem, então escreva no direct.").then(mostrarFinais);
+      C.abrir(`https://ig.me/m/${C.contato.instagram}`);
+      return assistente(ok ? (C.noApp() ? "Perfeito! Copiei a sua mensagem e abri o Instagram. Toque em \"Mensagem\" no perfil, cole e envie." : "Perfeito! Copiei a sua mensagem e abri o Instagram. É só colar e enviar.") : "Abri o Instagram. Não deu para copiar a mensagem, então escreva no direct.").then(mostrarFinais);
     }
     assistente(bloqueio(r)).then(() => {
       opcoes.innerHTML = '<div class="chat__finais"></div>';
@@ -708,27 +707,6 @@ Talvez este ainda não seja o momento ideal, e está tudo bem! Quando você esti
     t.remove();
     if (!ok && navigator.clipboard) { navigator.clipboard.writeText(texto).catch(() => {}); ok = true; }
     return ok;
-  }
-
-  const noApp = () => document.documentElement.classList.contains("app") && matchMedia("(pointer: coarse)").matches;
-
-  // No app instalado (iPhone), abrir um link https deixa uma janela branca com "X" por cima
-  // quando a pessoa volta. Por isso: abre direto pelo link do aplicativo, quando existe,
-  // e fecha a janela extra assim que a pessoa volta para o app.
-  function abrir(web, app) {
-    if (!noApp()) return window.open(web, "_blank", "noopener");
-    if (app) {
-      location.href = app;
-      // sem o aplicativo instalado a página continua visível: usa o link normal
-      return setTimeout(() => { if (!document.hidden) location.href = web; }, 1500);
-    }
-    const janela = window.open(web, "_blank");
-    const aoVoltar = () => {
-      if (document.hidden) return;
-      try { janela?.close(); } catch {}
-      document.removeEventListener("visibilitychange", aoVoltar);
-    };
-    document.addEventListener("visibilitychange", aoVoltar);
   }
 
   opcoes.addEventListener("click", (e) => {

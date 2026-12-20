@@ -572,11 +572,32 @@
     setTimeout(() => campo.focus(), 350);
   }
 
+  /* ---------- ABRIR WHATSAPP / INSTAGRAM ----------
+     No app instalado (iPhone), um link https abre uma janela extra que fica branca quando a
+     pessoa volta. Por isso lá só usamos o link do próprio aplicativo, que não cria janela. */
+  C.noApp = () => document.documentElement.classList.contains("app") && matchMedia("(pointer: coarse)").matches;
+  C.abrir = (web) => {
+    if (!C.noApp()) return window.open(web, "_blank", "noopener");
+    const u = new URL(web);
+    // o Instagram não tem link de aplicativo para o direct: abre o perfil (botão "Mensagem")
+    // shortcut: sem o Instagram instalado nada abre; o link https de reserva traria a tela branca de volta
+    if (u.hostname !== "wa.me") return (location.href = `instagram://user?username=${C.contato.instagram}`);
+    location.href = `whatsapp://send?phone=${u.pathname.slice(1)}&${u.search.slice(1)}`;
+    // sem o WhatsApp instalado a página continua visível: usa o link normal. Se a pessoa saiu,
+    // cancela: o iPhone pausa o relógio e ele dispararia na volta, abrindo a janela branca
+    const reserva = setTimeout(() => { if (!document.hidden) location.href = web; }, 1500);
+    document.addEventListener("visibilitychange", () => clearTimeout(reserva), { once: true });
+  };
+
   /* Sem nome, não há contato por nenhum caminho (WhatsApp ou Instagram): a janela do nome abre de novo.
      O assistente também só mostra os botões de contato depois do nome. */
   document.addEventListener("click", (e) => {
     const link = e.target.closest('a[href*="wa.me"], a[href*="whatsapp"], a[href*="instagram.com"], a[href*="ig.me"]');
-    if (!link || C.nome()) return;
+    if (!link) return;
+    if (C.nome()) {
+      if (C.noApp()) { e.preventDefault(); C.abrir(link.href); } // no app instalado, nada de janela extra
+      return;
+    }
     e.preventDefault();
     C.aviso(C.t("Para entrar em contato, primeiro digite o seu nome."), true);
     perguntarNome(() => {}, true);
