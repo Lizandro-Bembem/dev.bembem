@@ -59,6 +59,19 @@ window.BEMBEM = {
     comemorando: "Pronto! Mais um degrau que você subiu, {nome}!",
   },
 
+  /* ---------- ORÇAMENTO (chat, antes de abrir o WhatsApp) ----------
+     opcoes: botões mostrados (valor em reais, usado na regra).
+     minimo: menor investimento aceito com 1 serviço e com 2 ou mais. */
+  orcamento: {
+    opcoes: [
+      { rotulo: "Até R$ 500", valor: 500 },
+      { rotulo: "R$ 1.500", valor: 1500 },
+      { rotulo: "R$ 2.500", valor: 2500 },
+      { rotulo: "R$ 3.000+", valor: 3000 },
+    ],
+    minimo: { umServico: 1500, variosServicos: 2500 },
+  },
+
   /* ---------- PROJETOS ----------
      categoria: "sites" | "sistemas" | "aplicativos"
      url: endereço do projeto (só aparece como texto na barra da janela; não vira link).
@@ -73,7 +86,7 @@ window.BEMBEM = {
       descricao: "Site para manicure em Salvador: serviços, preços, galeria e agendamento pelo WhatsApp.",
       tags: ["Manicure", "Salvador", "Agendamento"],
       url: "https://studio-rebeca-cristina.vercel.app/",
-      video: "assets/video/studio-rebeca-cristina.mp4", poster: "assets/video/studio-rebeca-cristina.webp", formato: "tela",
+      video: "assets/video/studio-rebeca.mp4", poster: "assets/video/studio-rebeca.webp", formato: "tela",
     },
     {
       categoria: "sites",
@@ -81,7 +94,7 @@ window.BEMBEM = {
       descricao: "Site oficial da igreja: dias de culto, localização, fotos, pastores, departamentos com seus líderes e página de doações.",
       tags: ["Igreja", "Cultos", "Doações"],
       url: "https://adbocadamata.netlify.app/",
-      video: "assets/video/ad-boca-da-mata.mp4", poster: "assets/video/ad-boca-da-mata.webp", formato: "tela",
+      video: "assets/video/assembleia-de-deus.mp4", poster: "assets/video/assembleia-de-deus.webp", formato: "tela",
     },
     {
       categoria: "sistemas",
@@ -89,7 +102,7 @@ window.BEMBEM = {
       descricao: "Central de chamados para a sua empresa: a equipe abre pedidos com foto, o técnico assume e acompanha até resolver. Tem painel com resumo do dia, controle de equipamentos por patrimônio, base de conhecimento com checklists. Pode testar à vontade: o que você fizer fica salvo só no seu navegador.",
       tags: ["Chamados", "Equipamentos", "Equipe"],
       url: "https://chamadosti-seven.vercel.app/",
-      video: "assets/video/sistema-de-gestao.mp4", poster: "assets/video/sistema-de-gestao.webp", formato: "tela",
+      video: "assets/video/chamados.mp4", poster: "assets/video/chamados.webp", formato: "tela",
     },
     {
       categoria: "aplicativos",
@@ -97,7 +110,7 @@ window.BEMBEM = {
       descricao: "App para organizar a vida de estudante: notas e médias, atividades, projetos e calendário em um só lugar, com assistente de voz. Ótimo para escola, cursos e faculdade!",
       tags: ["Estudos", "Notas", "Calendário"],
       url: "https://nota-up.vercel.app/",
-      video: "assets/video/nota-up.mp4", poster: "assets/video/nota-up.webp", formato: "celular",
+      video: "assets/video/nota-up.mp4", poster: "assets/video/nota-up.webp", formato: "tela",
     },
   ],
 };

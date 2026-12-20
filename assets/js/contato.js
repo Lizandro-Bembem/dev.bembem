@@ -38,7 +38,7 @@
   const PASSOS = [
     { chave: "servico", info: true, pular: () => !servico, pergunta: () => `${ola()} Já anotei o serviço que você escolheu:` },
     { chave: "nicho", catalogo: true, pular: () => !!servico, pergunta: () => `${ola()} Qual é o seu nicho?` },
-    { chave: "tipos", multi: ["Site", "Aplicativo", "Sistema"], pular: () => !!servico, pergunta: () => "E o que você precisa? Pode escolher mais de um." },
+    { chave: "tipos", multi: ["Site", "Aplicativo", "Sistema"], pergunta: () => "E o que você precisa? Pode escolher mais de um." },
     { chave: "prazo", opcoes: ["O quanto antes", UM_MES, "Sem pressa"],
       pergunta: () => (servico ? "Qual prazo você deseja para o projeto?" : "Para quando você precisa?") },
     { chave: "cor", paleta: true, sugestoes: [SEM_COR],
@@ -63,6 +63,7 @@
     if (r.servico) {
       linhas.push(`• Serviço: ${r.servico.titulo}`);
       if (r.servico.itens.length) linhas.push(`• Inclui: ${r.servico.itens.join(", ")}`);
+      if (r.tipos) linhas.push(`• Serviços: ${r.tipos.join(", ")}`);
     } else {
       linhas.push(`• Nicho: ${r.nicho}`, `• Serviços: ${r.tipos.join(", ")}`);
     }
@@ -90,8 +91,8 @@
     && saudacao(12) === "boa tarde" && saudacao(17) === "boa tarde" && saudacao(18) === "boa noite" && saudacao(0) === "boa noite", "saudação errada");
   console.assert(mensagem({ nome: "Ana Lima", nicho: "Barbearia", tipos: ["Site", "Aplicativo", "Sistema"], prazo: UM_MES, periodo: "05/12/2026 até 20/12/2026", cor: "paleta", paleta: [azul, branco, laranja, null], detalhes: SEM_DETALHES }, 9)
     === "Olá Bembem Dev, bom dia! Me chamo Ana Lima e queria criar um site, um aplicativo e um sistema para o meu negócio.\n\n• Nicho: Barbearia\n• Serviços: Site, Aplicativo, Sistema\n• Prazo: Em até 1 mês\n• Período: 05/12/2026 até 20/12/2026\n• Cores principais: Azul-marinho (#000080), Branco (#FFFFFF), Laranja (#FFA500)", "mensagem errada");
-  console.assert(mensagem({ nome: "Bia", servico: { titulo: "Loja", itens: ["Catálogo", "Preços"] }, prazo: "Sem pressa", periodo: "antigo", cor: SEM_COR, paleta: [azul, branco, laranja, azul], detalhes: "Quero logo" }, 14)
-    === "Olá Bembem Dev, boa tarde! Me chamo Bia e tenho interesse no serviço \"Loja\".\n\n• Serviço: Loja\n• Inclui: Catálogo, Preços\n• Prazo: Sem pressa\n• Cores: Ainda não sei\n• Sugestões: Quero logo", "mensagem do serviço errada");
+  console.assert(mensagem({ nome: "Bia", servico: { titulo: "Loja", itens: ["Catálogo", "Preços"] }, tipos: ["Site"], prazo: "Sem pressa", periodo: "antigo", cor: SEM_COR, paleta: [azul, branco, laranja, azul], detalhes: "Quero logo" }, 14)
+    === "Olá Bembem Dev, boa tarde! Me chamo Bia e tenho interesse no serviço \"Loja\".\n\n• Serviço: Loja\n• Inclui: Catálogo, Preços\n• Serviços: Site\n• Prazo: Sem pressa\n• Cores: Ainda não sei\n• Sugestões: Quero logo", "mensagem do serviço errada");
   console.assert(mensagem({ nome: "Cai", nicho: "Blog", tipos: ["Site"], prazo: "Sem pressa", cor: "paleta", paleta: [azul, branco, laranja, azul] }, 20).endsWith("• Cor opcional: Azul-marinho (#000080)"), "cor opcional errada");
   console.assert(dataBR("2026-12-05") === "05/12/2026", "data errada");
   console.assert(maisUmMes("2026-12-06") === "2027-01-06" && maisUmMes("2026-12-31") === "2027-01-31"
@@ -247,6 +248,8 @@
     r[p.chave] = typeof valor === "string" ? valor.trim().replace(/\s+/g, " ") : valor;
     if (p.chave === "nome") { C.salvarNome(r.nome); r.nomeNovo = true; }
     passo++;
+    // veio do "Rever serviços" do orçamento: as outras respostas continuam valendo, volta direto ao resumo
+    if (p.chave === "tipos" && r.revendo) { delete r.revendo; passo = PASSOS.length; }
     perguntar();
   }
 
@@ -611,14 +614,84 @@
     assistente("Confira o resumo do seu pedido:")
       .then(() => { balao(texto, "resumo"); return assistente("Pronto! Agora é só entrar em contato."); })
       .then(() => {
-        opcoes.innerHTML = `
-          <div class="chat__finais">
-            <button class="btn btn--whats" type="button" data-envio="whats">${C.svg.whatsapp} Falar pelo WhatsApp</button>
-            <button class="btn btn--insta" type="button" data-envio="insta">${C.svg.instagram} Falar pelo Instagram</button>
-          </div>`;
-        rolar();
+        mostrarFinais();
         C.mascoteDiz("joinha", "Ficou top, {nome}! Agora é só enviar.", 4000);
       });
+  }
+
+  function mostrarFinais() {
+    opcoes.innerHTML = `
+      <div class="chat__finais">
+        <button class="btn btn--whats" type="button" data-envio="whats">${C.svg.whatsapp} Falar pelo WhatsApp</button>
+        <button class="btn btn--insta" type="button" data-envio="insta">${C.svg.instagram} Falar pelo Instagram</button>
+      </div>`;
+    rolar();
+  }
+
+  /* ---------- ORÇAMENTO: pergunta antes de abrir o WhatsApp ou o Instagram ----------
+     Valores e mínimos ficam em BEMBEM.orcamento (config.js). */
+  const ORC = C.orcamento;
+  let canal = "whats"; // para onde a mensagem vai quando o valor for aceito
+  const qtdServicos = (r) => (r.tipos || []).length;
+  const cabe = (qtd, valor) => qtd > 0 && valor >= (qtd > 1 ? ORC.minimo.variosServicos : ORC.minimo.umServico);
+  const seus = (r) => juntar(["Site", "Sistema", "Aplicativo"].filter((t) => r.tipos.includes(t)).map((t) => `o seu ${t.toLowerCase()}`));
+  const bloqueio = (r) => `Agradecemos muito o seu interesse! 😊
+Para entregar ${seus(r)} com a qualidade que o seu negócio merece, o investimento indicado ainda não cobre o desenvolvimento.
+Talvez este ainda não seja o momento ideal, e está tudo bem! Quando você estiver pronto, vamos adorar tirar esse projeto do papel com você.`;
+
+  // autoteste das regras (os 9 casos combinados)
+  const V = Object.fromEntries(ORC.opcoes.map((o) => [o.rotulo, o.valor]));
+  const caso = (tipos, rotulo) => cabe(tipos.length, V[rotulo]);
+  console.assert(!caso(["Site"], "Até R$ 500") && caso(["Site"], "R$ 1.500") && caso(["Sistema"], "R$ 3.000+")
+    && !caso(["Site", "Sistema"], "R$ 1.500") && !caso(["Aplicativo", "Sistema"], "Até R$ 500") && caso(["Site", "Aplicativo"], "R$ 2.500")
+    && !caso(["Site", "Aplicativo", "Sistema"], "R$ 1.500") && caso(["Site", "Aplicativo", "Sistema"], "R$ 3.000+") && !cabe(0, 3000), "orçamento errado");
+  console.assert(seus({ tipos: ["Sistema", "Site"] }) === "o seu site e o seu sistema"
+    && seus({ tipos: ["Site", "Aplicativo", "Sistema"] }) === "o seu site, o seu sistema e o seu aplicativo", "nomes do bloqueio errados");
+
+  function perguntarOrcamento() {
+    limpar();
+    assistente("Para direcionarmos a melhor solução para o seu negócio, qual é o investimento previsto para este projeto?").then(() => {
+      const grade = document.createElement("div");
+      grade.className = "chat__orcamento";
+      opcoes.append(grade);
+      ORC.opcoes.forEach((o) => grade.append(botao(o.rotulo, `chat__opcao${o.rotulo === r.investimento ? " chat__opcao--atual" : ""}`, () => escolherOrcamento(o))));
+    });
+  }
+
+  function escolherOrcamento(o) {
+    limpar();
+    balao(o.rotulo, "eu");
+    r.investimento = o.rotulo;
+    if (cabe(qtdServicos(r), o.valor)) {
+      // copia/abre ainda dentro do clique (senão o navegador bloqueia a nova aba e a cópia)
+      const texto = C.t(`${mensagem(r)}\n• Investimento previsto: ${o.rotulo}`);
+      if (canal === "whats") {
+        const txt = encodeURIComponent(texto), num = C.contato.whatsapp;
+        abrir(`https://wa.me/${num}?text=${txt}`, `whatsapp://send?phone=${num}&text=${txt}`);
+        return assistente("Perfeito! Abri o WhatsApp com a sua mensagem.").then(mostrarFinais);
+      }
+      // o direct do Instagram não aceita texto pronto: copiamos para a pessoa só colar e enviar
+      const ok = copiar(texto);
+      C.aviso(ok ? "Mensagem copiada! Agora é só colar e enviar" : "Não deu para copiar. Escreva a mensagem no direct.", !ok);
+      abrir(`https://ig.me/m/${C.contato.instagram}`);
+      return assistente(ok ? "Perfeito! Copiei a sua mensagem e abri o Instagram. É só colar e enviar." : "Abri o Instagram. Não deu para copiar a mensagem, então escreva no direct.").then(mostrarFinais);
+    }
+    assistente(bloqueio(r)).then(() => {
+      opcoes.innerHTML = '<div class="chat__finais"></div>';
+      const caixa = opcoes.firstChild;
+      caixa.append(botao("Escolher outro valor", "btn btn--bloco", perguntarOrcamento));
+      caixa.append(botao("Rever serviços", "btn btn--bloco btn--claro", reverServicos));
+      rolar();
+    });
+  }
+
+  // volta para a escolha de Site / Sistema / Aplicativo
+  function reverServicos() {
+    const i = historico.findIndex((h) => PASSOS[h.passo]?.chave === "tipos" && !h.outro);
+    if (i < 0) return;
+    historico.length = i + 1;
+    r.revendo = true;
+    reabrirUltima();
   }
 
   /* ---------- ENVIO ---------- */
@@ -661,24 +734,9 @@
   opcoes.addEventListener("click", (e) => {
     const b = e.target.closest("[data-envio]");
     if (!b) return;
-    const texto = C.t(mensagem(r));
-    if (b.dataset.envio === "whats") {
-      const num = C.contato.whatsapp, txt = encodeURIComponent(texto);
-      abrir(`https://wa.me/${num}?text=${txt}`, `whatsapp://send?phone=${num}&text=${txt}`);
-    } else if (b.dataset.envio === "insta") {
-      // mostra (ou esconde) o balãozinho "Copiar mensagem" em cima do botão
-      const aberto = opcoes.querySelector(".chat__pensamento");
-      if (aberto) return aberto.remove();
-      b.parentElement.insertAdjacentHTML("beforeend", '<button class="chat__pensamento" type="button" data-envio="copiar"><i data-lucide="copy"></i> Copiar mensagem</button>');
-      C.icones();
-      opcoes.lastElementChild.scrollIntoView({ block: "nearest", behavior: lento ? "smooth" : "auto" });
-    } else {
-      // o direct do Instagram não aceita texto pronto: copiamos para a pessoa só colar e enviar
-      const ok = copiar(texto);
-      C.aviso(ok ? "Mensagem copiada! Agora é só colar e enviar" : "Não deu para copiar. Escreva a mensagem no direct.", !ok);
-      b.remove();
-      abrir(`https://ig.me/m/${C.contato.instagram}`);
-    }
+    canal = b.dataset.envio;
+    balao(canal === "whats" ? "Falar pelo WhatsApp" : "Falar pelo Instagram", "eu");
+    perguntarOrcamento();
   });
 
   /* ---------- COMEÇO / RECOMEÇO / RETOMADA ---------- */

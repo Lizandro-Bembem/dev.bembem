@@ -714,6 +714,9 @@ html.abrindo::before { content: ""; position: fixed; inset: 0; z-index: 101; bac
 .chat__finais { display: grid; gap: 10px; width: 100%; }
 .chat__finais svg { width: 22px; height: 22px; }
 @media (min-width: 520px) { .chat__finais { grid-template-columns: 1fr 1fr; } }
+/* orçamento: 4 valores em grade 2×2, botões altos para o dedo */
+.chat__orcamento { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+.chat__orcamento .chat__opcao { min-height: 52px; font-size: 1rem; }
 .chat__entrada { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--linha); background: var(--card); }
 .chat__entrada[hidden] { display: none; }
 .chat__entrada input {
@@ -878,21 +881,6 @@ html.abrindo::before { content: ""; position: fixed; inset: 0; z-index: 101; bac
 }
 /* arrastando: a alça engrossa um pouco (a posição segue a página a cada quadro, sem atraso) */
 .rolagem.arrastando i { width: 7px; right: 3px; }
-
-/* Balão "Copiar mensagem" do Instagram, em forma de pensamento */
-.chat__pensamento {
-  grid-column: 1 / -1; justify-self: end; position: relative; margin-top: 12px; display: inline-flex; align-items: center; gap: 8px;
-  padding: 12px 20px; border-radius: 26px; border: 2px solid var(--laranja); background: var(--card); color: var(--texto);
-  font-weight: 700; font-size: .95rem; transform-origin: 85% 0; animation: pensamentoEntra .55s cubic-bezier(.34, 1.56, .64, 1) both;
-}
-.chat__pensamento svg { width: 18px; height: 18px; color: var(--laranja); }
-.chat__pensamento::before, .chat__pensamento::after { content: ""; position: absolute; border-radius: 50%; border: 2px solid var(--laranja); background: var(--card); }
-.chat__pensamento::before { width: 12px; height: 12px; top: -12px; right: 34px; }
-.chat__pensamento::after { width: 7px; height: 7px; top: -20px; right: 26px; }
-.chat__pensamento::before { animation: bolhaEntra .3s var(--ease) .25s both; }
-.chat__pensamento::after { animation: bolhaEntra .3s var(--ease) .35s both; }
-@keyframes pensamentoEntra { 0% { opacity: 0; transform: translateY(-14px) scale(.4); } 60% { opacity: 1; } }
-@keyframes bolhaEntra { from { opacity: 0; transform: scale(0); } }
 
 /* Janela "Posso saber seu nome?" */
 .boas-vindas { position: fixed; inset: 0; z-index: 98; display: grid; place-items: center; padding: 16px; background: rgba(16, 10, 46, .55); animation: fundoEntra .35s both; }
